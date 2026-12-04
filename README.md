@@ -4,15 +4,15 @@ Backend Flask modular untuk bot pemandu belajar Python: retrieval **SBERT** + ja
 
 ## Stack
 
-| Bagian | Teknologi |
-|---|---|
-| Web framework | Flask 3 + flask-smorest (OpenAPI 3 / Swagger UI) |
-| Database | MySQL 8.4, SQLAlchemy 2 + Alembic (Flask-Migrate) |
-| Auth | JWT access 15 menit + refresh 7 hari, bcrypt |
-| Rate limit | Flask-Limiter (Redis di container) |
-| AI retrieval | Sentence-Transformers fine-tuned, embedding `.npy`, fallback leksikal |
-| AI generator | Qwen3-4B via endpoint OpenAI-compatible di Instabox |
-| Container | Docker Compose: `api`, `db`, `phpmyadmin`, `redis` |
+| Bagian        | Teknologi                                                             |
+| ------------- | --------------------------------------------------------------------- |
+| Web framework | Flask 3 + flask-smorest (OpenAPI 3 / Swagger UI)                      |
+| Database      | MySQL 8.4, SQLAlchemy 2 + Alembic (Flask-Migrate)                     |
+| Auth          | JWT access 15 menit + refresh 7 hari, bcrypt                          |
+| Rate limit    | Flask-Limiter (Redis di container)                                    |
+| AI retrieval  | Sentence-Transformers fine-tuned, embedding `.npy`, fallback leksikal |
+| AI generator  | Qwen3-4B via endpoint OpenAI-compatible di Instabox                   |
+| Container     | Docker Compose: `api`, `db`, `phpmyadmin`, `redis`                    |
 
 ## Struktur
 
@@ -98,52 +98,62 @@ Tanpa `sentence-transformers`, retrieval otomatis memakai fallback leksikal. Tan
 
 Salin `.env.example` menjadi `.env`. Kunci penting:
 
-| Variabel | Fungsi |
-|---|---|
-| `DATABASE_URL` | DSN MySQL, mis. `mysql+pymysql://user:pass@db:3306/pyjourney?charset=utf8mb4` |
-| `SECRET_KEY`, `JWT_SECRET_KEY` | wajib diganti di produksi |
+| Variabel                                   | Fungsi                                                                                       |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                             | DSN MySQL, mis. `mysql+pymysql://user:pass@db:3306/pyjourney?charset=utf8mb4`                |
+| `SECRET_KEY`, `JWT_SECRET_KEY`             | wajib diganti di produksi                                                                    |
 | `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | endpoint Qwen di Instabox (alias lama `BASE_URL`, `API_KEY_LLM_SERVER`, `MODEL` juga dibaca) |
-| `AI_ARTIFACTS_DIR` | folder `output_artifacts` (model + embedding) |
-| `AI_TOP_K`, `AI_MIN_SCORE` | jumlah section dan ambang skor retrieval |
-| `LLM_MOCK` | `true` = tidak memanggil server LLM |
-| `CORS_ORIGINS` | origin frontend, pisahkan dengan koma |
+| `AI_ARTIFACTS_DIR`                         | folder `output_artifacts` (model + embedding)                                                |
+| `AI_TOP_K`, `AI_MIN_SCORE`                 | jumlah section dan ambang skor retrieval                                                     |
+| `LLM_MOCK`                                 | `true` = tidak memanggil server LLM                                                          |
+| `CORS_ORIGINS`                             | origin frontend, pisahkan dengan koma                                                        |
 
 **Jangan commit `.env`.** API key yang pernah tertulis di kode lama sebaiknya di-rotate.
 
 ## Endpoint
 
-| Method | Path | Auth | Keterangan |
-|---|---|---|---|
-| GET | `/healthz` | — | liveness |
-| GET | `/readyz` | — | cek DB + status AI |
-| POST | `/auth/register` | — | daftar mahasiswa (NPM, email, nama, kelas), langsung dapat token |
-| POST | `/auth/login` | — | login pakai `identifier` (email/NPM), atau `email`/`npm` |
-| POST | `/auth/refresh` | refresh token | access token baru |
-| GET | `/auth/me` | JWT | profil |
-| GET | `/materi/chapters` | — | daftar bab + jumlah section |
-| GET | `/materi/chapters/{slug}` | — | detail bab + section |
-| GET | `/materi/sections/{label}` | — | detail section (label `bab::section`) |
-| POST | `/chat/sessions` | JWT | buat sesi |
-| GET | `/chat/sessions` | JWT | daftar sesi (paginasi) |
-| GET | `/chat/sessions/{id}` | JWT | detail sesi |
-| GET | `/chat/sessions/{id}/messages` | JWT | riwayat pesan |
-| POST | `/chat/sessions/{id}/messages` | JWT | kirim pertanyaan, dapat jawaban + sumber |
-| POST | `/feedback` | JWT | rating 1–5 untuk jawaban asisten |
+| Method | Path                           | Auth                    | Keterangan                                                                                                                                                                                                     |
+| ------ | ------------------------------ | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/healthz`                     | —                       | liveness                                                                                                                                                                                                       |
+| GET    | `/readyz`                      | —                       | cek DB + status AI                                                                                                                                                                                             |
+| POST   | `/auth/register`               | —                       | daftar mahasiswa (NPM, email, nama, kelas), langsung dapat token                                                                                                                                               |
+| POST   | `/auth/login`                  | —                       | login pakai `identifier` (email/NPM), atau `email`/`npm`                                                                                                                                                       |
+| POST   | `/auth/refresh`                | refresh token           | access token baru                                                                                                                                                                                              |
+| GET    | `/auth/me`                     | JWT                     | profil                                                                                                                                                                                                         |
+| GET    | `/materi/chapters`             | —                       | daftar bab + jumlah section                                                                                                                                                                                    |
+| GET    | `/materi/chapters/{slug}`      | —                       | detail bab + section                                                                                                                                                                                           |
+| GET    | `/materi/sections/{label}`     | —                       | detail section (label `bab::section`)                                                                                                                                                                          |
+| POST   | `/chat/sessions`               | JWT                     | buat sesi                                                                                                                                                                                                      |
+| GET    | `/chat/sessions`               | JWT                     | daftar sesi (paginasi)                                                                                                                                                                                         |
+| GET    | `/chat/sessions/{id}`          | JWT                     | detail sesi                                                                                                                                                                                                    |
+| GET    | `/chat/sessions/{id}/messages` | JWT                     | riwayat pesan                                                                                                                                                                                                  |
+| POST   | `/chat/sessions/{id}/messages` | JWT                     | kirim pertanyaan, dapat jawaban + sumber                                                                                                                                                                       |
+| POST   | `/execution/run`               | JWT (30/menit per user) | jalankan + nilai kode Python di sandbox; body `{code, chapterSlug?}`; `chapterSlug` opsional — jika diisi, backend mengambil `requiredNodes` & `expectedOutputSnippet` dari quest internal (bukan dari client) |
+| POST   | `/feedback`                    | JWT                     | rating 1–5 untuk jawaban asisten                                                                                                                                                                               |
 
 Semua response memakai envelope:
 
 ```json
-{"success": true, "data": {}, "meta": {}}
+{ "success": true, "data": {}, "meta": {} }
 ```
 
 ```json
-{"success": false, "error": {"code": "not_found", "message": "...", "details": null}}
+{
+  "success": false,
+  "error": { "code": "not_found", "message": "...", "details": null }
+}
 ```
 
 Registrasi mahasiswa:
 
 ```json
-{"npm": "22123456", "email": "siswa@example.com", "name": "Siswa", "kelas": "TI-3A", "password": "rahasia123"}
+{
+  "npm": "22123456",
+  "email": "siswa@example.com",
+  "name": "Siswa",
+  "kelas": "TI-3A",
+  "password": "rahasia123"
+}
 ```
 
 - NPM wajib unik, format `^\d{8,12}$` (8–12 digit).
@@ -167,9 +177,13 @@ curl -X POST http://localhost:5000/chat/sessions/1/messages \
     "message_id": 2,
     "answer": "If dipakai waktu kamu butuh memilih jalur kode...",
     "sources": [
-      {"label": "percabangan::if-statements", "section_title": "Statements if",
-       "chapter_title": "Percabangan", "url": "/home/materi/percabangan/if-statements",
-       "score": 0.87}
+      {
+        "label": "percabangan::if-statements",
+        "section_title": "Statements if",
+        "chapter_title": "Percabangan",
+        "url": "/home/materi/percabangan/if-statements",
+        "score": 0.87
+      }
     ],
     "status": "ok",
     "latency_ms": 1840,
@@ -210,6 +224,19 @@ flask --app wsgi seed-corpus             # perbarui tabel chapters/sections
 Di devcontainer folder frontend di-mount read-only ke `/corpus_src`
 (`CORPUS_SOURCE_DIR`). Kalau hanya mengubah metadata/judul tanpa perlu retrieval,
 pakai `--no-embed` untuk melewati hitung ulang vektor.
+
+## Sandbox Eksekusi Kode (`/execution/run`)
+
+Kode mahasiswa dijalankan di subprocess terisolasi, **bukan** sandbox keras:
+
+- `ulimit`: CPU 4 detik, memori virtual 256 MB, file-size 1 MB, `nproc` dibatasi, plus wall-clock timeout 3,5 detik dengan pembunuhan process-group.
+- `python -I -S` dengan environment minimal (tanpa `HOME` asli, tanpa network helper) dan `cwd` direktori sementara yang dihapus setelah selesai.
+- Import dibatasi allowlist (`math`, `random`, `string`, `itertools`, `collections`, `functools`, `fractions`, `decimal`, `statistics`, `datetime`, `json`, `re`, `typing`); builtin berbahaya (`eval`, `exec`, `open`, `__import__`, dll.) dan atribut `__dunder__` ditolak di level AST sebelum eksekusi.
+- Output dibatasi 20.000 karakter.
+
+**Ini batas isolasi untuk development, bukan jaminan keamanan produksi.** Celah di modul C/CPython masih mungkin lolos. Sebelum produksi, ganti dengan container sandbox (mis. gVisor/Firecracker/nsjail) tanpa network dan dengan kuota CPU/memori yang ketat.
+
+Data penilaian (`required_nodes`, `expected_output_snippet` per `chapterSlug`) disimpan di `app/modules/execution/quests.py` — diduplikasi dari `frontend/lib/quests.ts` dan backend yang menjadi sumber kebenaran. Kalau quest di frontend berubah, **edit dua tempat** sampai ada generator bersama.
 
 ## Database
 

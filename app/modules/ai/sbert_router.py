@@ -72,6 +72,16 @@ class SbertRouter:
     def available(self) -> bool:
         return self._available
 
+    def reload(self) -> bool:
+        """Paksa muat ulang model + embeddings pada pencarian berikutnya."""
+        with self._lock:
+            self._loaded = False
+            self._available = False
+            self._model = None
+            self._embeddings = None
+            self._corpus = []
+        return self.load()
+
     def search(self, query: str, top_k: int = 3) -> list[Source]:
         if not self.load():
             return []

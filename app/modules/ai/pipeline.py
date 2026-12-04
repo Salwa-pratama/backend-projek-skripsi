@@ -34,6 +34,8 @@ class AIPipeline:
         self.top_k = top_k
         self.min_score = min_score
         self.max_context_chars = max_context_chars
+        self.corpus_path = corpus_path
+        self.artifacts_dir = artifacts_dir
 
         corpus = load_corpus(corpus_path) if enabled else []
         self.sbert = SbertRouter(artifacts_dir) if enabled else None
@@ -69,6 +71,13 @@ class AIPipeline:
         if not self.sbert:
             return False
         return self.sbert.load()
+
+    def reload(self) -> dict:
+        """Muat ulang korpus + model setelah artefak retrieval diperbarui."""
+        self.lexical = LexicalRouter(load_corpus(self.corpus_path))
+        if self.sbert is not None:
+            self.sbert.reload()
+        return self.status()
 
     def status(self) -> dict:
         return {

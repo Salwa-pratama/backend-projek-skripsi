@@ -65,6 +65,9 @@ class BaseConfig:
     CORPUS_METADATA_PATH = str(
         Path(os.getenv("CORPUS_METADATA_PATH", BASE_DIR / "training_model" / "output_artifacts" / "corpus_metadata_v2.json"))
     )
+    CORPUS_SOURCE_DIR = os.getenv(
+        "CORPUS_SOURCE_DIR", str(BASE_DIR.parent / "frontend" / "content" / "corpus")
+    )
     SBERT_PRELOAD = _bool("SBERT_PRELOAD", False)
 
     # Dukung nama env lama dari .env training (BASE_URL / MODEL / API_KEY_LLM_SERVER).

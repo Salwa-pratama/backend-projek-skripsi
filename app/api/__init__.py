@@ -5,6 +5,8 @@ from flask import Blueprint, current_app, jsonify
 from ..extensions import api, db
 from ..modules.auth.router import blp as auth_blp
 from ..modules.chat.router import blp as chat_blp
+from ..modules.corpus_sync.router import blp as admin_corpus_blp
+from ..modules.execution.router import blp as execution_blp
 from ..modules.feedback.router import blp as feedback_blp
 from ..modules.materi.router import blp as materi_blp
 
@@ -35,5 +37,5 @@ def readyz():
 
 def register_blueprints(app) -> None:
     app.register_blueprint(health_bp)
-    for blueprint in (auth_blp, materi_blp, chat_blp, feedback_blp):
+    for blueprint in (auth_blp, materi_blp, chat_blp, feedback_blp, admin_corpus_blp, execution_blp):
         api.register_blueprint(blueprint)

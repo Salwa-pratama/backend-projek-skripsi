@@ -3,6 +3,7 @@
 from .chat import AiCallLog, ChatMessage, ChatSession, RetrievalEvent
 from .content import Chapter, Section
 from .feedback import Feedback
+from .quest import Quest
 from .user import User
 
 __all__ = [
@@ -11,6 +12,7 @@ __all__ = [
     "ChatMessage",
     "ChatSession",
     "Feedback",
+    "Quest",
     "RetrievalEvent",
     "Section",
     "User",

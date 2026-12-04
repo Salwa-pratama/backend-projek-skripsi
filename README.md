@@ -55,6 +55,31 @@ Port: API `5000`, phpMyAdmin `8081`, MySQL hanya `127.0.0.1:3306` (tidak terbuka
 
 > Artefak model (~466 MB) sengaja tidak di-bake ke image agar build cepat; devcontainer me-mount `backend/` sehingga `training_model/output_artifacts` tetap terbaca. Untuk deploy tanpa bind mount, mount folder itu ke `/app/training_model/output_artifacts:ro`.
 
+### Stage image
+
+- **`base`** (default devcontainer): hanya dependency core. Build cepat, tidak mengunduh torch. Retrieval memakai fallback leksikal.
+- **`ai`**: menambah torch CPU + sentence-transformers untuk SBERT asli.
+
+Aktifkan SBERT di devcontainer yang sedang jalan:
+
+```bash
+bash scripts/install_ai_deps.sh
+```
+
+Atau build image penuh dari host:
+
+```bash
+API_BUILD_TARGET=ai docker compose -f .devcontainer/docker-compose.yml build
+```
+
+Untuk VS Code **Reopen in Container**, target dibaca dari `.devcontainer/.env` (lokal, tidak di-commit). Ubah satu baris:
+
+```dotenv
+API_BUILD_TARGET=base   # atau ai untuk SBERT
+```
+
+Versi `sentence-transformers` di `requirements-ai.txt` disamakan dengan versi yang dipakai saat model di-finetune; kalau artefak diganti, cek `finetuned_sbert/modules.json` lalu sesuaikan versinya.
+
 ### Lokal tanpa Docker
 
 ```bash
@@ -170,6 +195,21 @@ query
 - **Fallback berlapis.** SBERT gagal → retrieval leksikal. LLM gagal → jawaban dari section teratas + URL, bukan HTTP 500.
 - **Data evaluasi tersimpan** di `retrieval_events` dan `ai_call_logs` (skor, rank, latency, token, status).
 - Prompt menolak instruksi yang disisipkan lewat pertanyaan atau isi materi.
+
+### Sinkron materi dari frontend
+
+Sumber kebenaran materi ada di `../frontend/content/corpus/`. Setelah admin mengedit
+materi, artefak backend tidak berubah otomatis. Jalankan:
+
+```bash
+python scripts/sync_corpus.py            # dry-run: tampilkan section yang berubah
+python scripts/sync_corpus.py --apply    # tulis metadata + embeddings (backup .bak)
+flask --app wsgi seed-corpus             # perbarui tabel chapters/sections
+```
+
+Di devcontainer folder frontend di-mount read-only ke `/corpus_src`
+(`CORPUS_SOURCE_DIR`). Kalau hanya mengubah metadata/judul tanpa perlu retrieval,
+pakai `--no-embed` untuk melewati hitung ulang vektor.
 
 ## Database
 

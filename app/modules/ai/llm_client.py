@@ -45,9 +45,12 @@ class LLMClient:
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            "max_tokens": 300,
+            "max_tokens": 400,
             "temperature": 0.7,
             "top_p": 0.9,
+            # Qwen3 adalah model thinking: tanpa flag ini seluruh token habis
+            # untuk reasoning_content dan content final kosong.
+            "chat_template_kwargs": {"enable_thinking": False},
         }
         headers = {
             "Authorization": f"Bearer {self.api_key}",
@@ -69,7 +72,9 @@ class LLMClient:
                     )
                 response.raise_for_status()
                 data = response.json()
-                content = data["choices"][0]["message"]["content"].strip()
+                content = (data["choices"][0]["message"].get("content") or "").strip()
+                if not content:
+                    raise ValueError("LLM mengembalikan content kosong")
                 usage = data.get("usage") or {}
                 self._failures = 0
                 return content, "ok", usage, None

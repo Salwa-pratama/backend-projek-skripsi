@@ -1,4 +1,6 @@
 # Dipasang di image Docker / devcontainer. Torch CPU dipasang terpisah lewat
 # index https://download.pytorch.org/whl/cpu (lihat .devcontainer/Dockerfile).
-sentence-transformers==3.3.1
+# Samakan dengan versi yang dipakai saat model di-finetune (modules.json),
+# agar artefak finetuned_sbert bisa dimuat tanpa error import.
+sentence-transformers==6.3.0
 numpy==2.1.3

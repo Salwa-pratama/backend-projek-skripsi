@@ -7,7 +7,7 @@ Semua error keluar dengan bentuk yang sama:
 import logging
 
 from flask import Flask, jsonify
-from werkzeug.exceptions import HTTPException
+from werkzeug.exceptions import BadRequest, HTTPException
 
 from ..extensions import jwt
 
@@ -88,6 +88,16 @@ def register_error_handlers(app: Flask) -> None:
             "Data yang dikirim tidak valid.",
             422,
             details,
+        )
+
+    @app.errorhandler(BadRequest)
+    def handle_bad_request(exc: BadRequest):
+        # Werkzeug memberi pesan generik saat body bukan JSON valid; beri petunjuk.
+        return error_response(
+            "bad_request",
+            "Body request bukan JSON yang valid. Periksa koma terakhir, tanda kutip, "
+            "dan pastikan header Content-Type: application/json.",
+            400,
         )
 
     @app.errorhandler(HTTPException)

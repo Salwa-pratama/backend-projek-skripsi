@@ -5,6 +5,7 @@ services:
     build:
       context: ..
       dockerfile: .devcontainer/Dockerfile
+      target: ${API_BUILD_TARGET:-base}
     command: >
       sh -c "flask --app wsgi run --host 0.0.0.0 --port 5000 --debug"
     env_file:
@@ -19,9 +20,12 @@ services:
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
       AI_ARTIFACTS_DIR: /app/training_model/output_artifacts
       CORPUS_METADATA_PATH: /app/training_model/output_artifacts/corpus_metadata_v2.json
+      # sumber kebenaran materi untuk scripts/sync_corpus.py (read-only)
+      CORPUS_SOURCE_DIR: /corpus_src
       LLM_MOCK: ${LLM_MOCK:-false}
     volumes:
       - ..:/app
+      - ../../frontend/content/corpus:/corpus_src:ro
     ports:
       - "5000:5000"
     depends_on:

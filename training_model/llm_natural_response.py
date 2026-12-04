@@ -96,9 +96,11 @@ def generate_natural_response(query: str, context: str = "", system_prompt: str 
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ],
-        "max_tokens": 300,
+        "max_tokens": 400,
         "temperature": 0.7,
         "top_p": 0.9,
+        # Qwen3 thinking mode: tanpa flag ini content final bisa kosong
+        "chat_template_kwargs": {"enable_thinking": False},
     }
 
     try:

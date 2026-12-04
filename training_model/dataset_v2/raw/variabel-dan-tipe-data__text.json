@@ -1,0 +1,65 @@
+{
+  "chapter_slug": "variabel-dan-tipe-data",
+  "chapter_title": "Variabel & Tipe Data",
+  "section_id": "text",
+  "section_title": "Teks (String)",
+  "label": "variabel-dan-tipe-data::text",
+  "url": "/home/materi/variabel-dan-tipe-data/text",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara mendefinisikan string menggunakan tanda kutip tunggal di Python?",
+      "Apa perbedaan antara tanda kutip tunggal dan ganda saat membuat string?",
+      "Bagaimana mengeluarkan karakter khusus seperti newline dalam string mentah?",
+      "Mengapa string dalam Python bersifat immutable dan tidak bisa diubah setelah dibuat?",
+      "Bagaimana cara menggabungkan dua string menggunakan operator penjumlahan?"
+    ],
+    "santai": [
+      "Gimana sih bikin string pake kutip satu doang?",
+      "Kenapa kalo pake backslash di string kadang error?",
+      "Raw string itu buat apa sih, beda sama string biasa?",
+      "String bisa diindex kayak list gak?",
+      "Cara nge-slice string biar dapet substring gimana?"
+    ],
+    "error-based": [
+      "Mengapa muncul SyntaxError saat lupa menutup tanda kutip pada string?",
+      "Apa penyebab TypeError saat mencoba menambahkan string dengan integer?",
+      "Kenapa raw string tidak boleh diakhiri backslash ganjil?",
+      "Apa yang terjadi jika indeks string melebihi panjangnya?",
+      "Mengapa concatenation dengan + gagal jika salah satu operand bukan string?"
+    ],
+    "confusion": [
+      "Apakah string dan list memiliki cara indexing yang sama?",
+      "Bagaimana cara membedakan karakter escape dan karakter biasa?",
+      "Kenapa triple quote kadang menambahkan baris baru otomatis?",
+      "Apakah slice string mengembalikan string baru atau referensi?"
+    ],
+    "perbandingan": [
+      "Apa bedanya single quote dan double quote untuk string?",
+      "Perbedaan antara raw string dan string biasa saat memuat backslash?",
+      "Bagaimana perbandingan kecepatan indexing versus slicing pada string?",
+      "Apakah triple quote sama dengan single quote untuk string satu baris?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 23,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Teks (String)\nBab 1: Variabel & Tipe Data\nPoin kunci: Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.; Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.; Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.; Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy.\nTujuan bab: Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.; Mengenali tipe data dasar: int, float, str, dan bool.; Melakukan operasi aritmetika, perbandingan, dan operasi boolean.; Memahami konsep truth value serta konversi tipe dasar.\nRingkasan bab: Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.\nMateri: Python bisa memanipulasi teks (direpresentasikan oleh tipe `str`, yang disebut 'string') sebagaimana bilangan. Ini mencakup karakter '`!`', kata '`rabbit`', nama '`Paris`', kalimat '`Got your back.`', dan sebagainya. '`Yay! :)`'. Teks bisa diapit tanda kutip tunggal (`'...'`) atau tanda kutip ganda (`\"...\"`) dengan hasil yang sama.\n\nUntuk mengutip sebuah kutipan, kita perlu 'meloloskan' (escape) karakter itu dengan mendahuluinya memakai `\\`. Sebagai alternatif, kita bisa memakai jenis tanda kutip yang lain:\n\nDi shell Python, definisi string dan string keluaran bisa terlihat berbeda. Fungsi `print()` menghasilkan keluaran yang lebih mudah dibaca, dengan menghilangkan tanda kutip pembungkus dan mencetak karakter escaped serta karakter khusus:\n\nJika kamu tidak ingin karakter yang didahului `\\` ditafsirkan sebagai karakter khusus, kamu bisa memakai *raw string* dengan menambahkan `r` sebelum tanda kutip pertama:\n\nAda satu aspek halus pada raw string: raw string tidak boleh berakhir dengan jumlah karakter `\\` yang ganjil; lihat entri FAQ untuk informasi lebih lanjut dan solusinya.\n\nLiteral string bisa merentang beberapa baris. Salah satu caranya memakai kutip tiga: `\"\"\"...\"\"\"` atau `'''...'''`. Karakter akhir baris otomatis disertakan dalam string, tetapi hal ini bisa dicegah dengan menambahkan `\\` di akhir baris. Pada contoh berikut, baris baru di awal tidak disertakan:\n\nString bisa digabungkan (disambung) dengan operator `+`, dan diulang dengan `*`:\n\nDua atau lebih *literal string* (yaitu yang diapit tanda kutip) yang bersebelahan otomatis digabungkan.\n\nFitur ini sangat berguna saat kamu ingin memecah string panjang:\n\nNamun ini hanya berlaku untuk dua literal, bukan untuk variabel atau ekspresi:\n\nJika kamu ingin menggabungkan variabel, atau variabel dengan literal, gunakan `+`:\n\nString bisa *diindeks* (disubskrip), dengan karakter pertama berindeks 0. Tidak ada tipe karakter terpisah; karakter hanyalah string berukuran satu:\n\nIndeks juga bisa berupa bilangan negatif, untuk mulai menghitung dari kanan:\n\nPerhatikan bahwa karena -0 sama dengan 0, indeks negatif dimulai dari -1.\n\nSelain pengindeksan, *slicing* juga didukung. Jika pengindeksan dipakai untuk memperoleh karakter individual, *slicing* memungkinkan kamu memperoleh substring:\n\nIndeks slice memiliki nilai bawaan yang berguna; indeks pertama yang dihilangkan bernilai nol, indeks kedua yang dihilangkan bernilai ukuran string yang di-slice.\n\nPerhatikan bagaimana awal selalu disertakan, dan akhir selalu dikecualikan. Ini memastikan bahwa `s[:i] + s[i:]` selalu sama dengan `s`:\n\nSalah satu cara mengingat cara kerja slice adalah membayangkan indeks menunjuk *di antara* karakter, dengan tepi kiri karakter pertama bernomor 0. Maka tepi kanan karakter terakhir dari string berpanjang *n* karakter memiliki indeks *n*, misalnya:\n\nBaris angka pertama memberikan posisi indeks 0…6 dalam string; baris kedua memberikan indeks negatif yang bersesuaian. Slice dari *i* ke *j* terdiri dari semua karakter di antara\nContoh kode (konteks, jangan disalin ke pertanyaan):\nkata1 = \"telur spam\"  # tanda kutip tunggal\nprint(kata1)\n\nkata2 = \"Kelinci Paris mendukungmu :)! Hore!\"  # tanda kutip ganda\nprint(kata2)\n\nangka_teks = \"1975\"  # digit yang diapit tanda kutip tetap berupa string\nprint(angka_teks)\n\nprint('doesn\\'t')  # gunakan \\' untuk meloloskan tanda kutip tunggal\nprint(\"doesn't\")   # atau pakai tanda kutip ganda saja\nprint('\"Ya,\" kata mereka.')\nprint(\"\\\"Ya,\\\" kata mereka.\")\nprint('\"Bukankah,\" kata mereka.')\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana cara mendefinisikan string menggunakan tanda kutip tunggal di Python?\",\"category\":\"formal\"},{\"query\":\"Apa perbedaan antara tanda kutip tunggal dan ganda saat membuat string?\",\"category\":\"formal\"},{\"query\":\"Bagaimana mengeluarkan karakter khusus seperti newline dalam string mentah?\",\"category\":\"formal\"},{\"query\":\"Mengapa string dalam Python bersifat immutable dan tidak bisa diubah setelah dibuat?\",\"category\":\"formal\"},{\"query\":\"Bagaimana cara menggabungkan dua string menggunakan operator penjumlahan?\",\"category\":\"formal\"},{\"query\":\"Gimana sih bikin string pake kutip satu doang?\",\"category\":\"santai\"},{\"query\":\"Kenapa kalo pake backslash di string kadang error?\",\"category\":\"santai\"},{\"query\":\"Raw string itu buat apa sih, beda sama string biasa?\",\"category\":\"santai\"},{\"query\":\"String bisa diindex kayak list gak?\",\"category\":\"santai\"},{\"query\":\"Cara nge-slice string biar dapet substring gimana?\",\"category\":\"santai\"},{\"query\":\"Mengapa muncul SyntaxError saat lupa menutup tanda kutip pada string?\",\"category\":\"error-based\"},{\"query\":\"Apa penyebab TypeError saat mencoba menambahkan string dengan integer?\",\"category\":\"error-based\"},{\"query\":\"Kenapa raw string tidak boleh diakhiri backslash ganjil?\",\"category\":\"error-based\"},{\"query\":\"Apa yang terjadi jika indeks string melebihi panjangnya?\",\"category\":\"error-based\"},{\"query\":\"Mengapa concatenation dengan + gagal jika salah satu operand bukan string?\",\"category\":\"error-based\"},{\"query\":\"Apakah string dan list memiliki cara indexing yang sama?\",\"category\":\"confusion\"},{\"query\":\"Bagaimana cara membedakan karakter escape dan karakter biasa?\",\"category\":\"confusion\"},{\"query\":\"Kenapa triple quote kadang menambahkan baris baru otomatis?\",\"category\":\"confusion\"},{\"query\":\"Apakah slice string mengembalikan string baru atau referensi?\",\"category\":\"confusion\"},{\"query\":\"Mengapa print() menghilangkan tanda kutip di output?\",\"category\":\"confusion\"},{\"query\":\"Apa bedanya single quote dan double quote untuk string?\",\"category\":\"perbandingan\"},{\"query\":\"Mana yang lebih efisien, concatenation dengan + atau join()?\",\"category\":\"perbandingan\"},{\"query\":\"Perbedaan antara raw string dan string biasa saat memuat backslash?\",\"category\":\"perbandingan\"},{\"query\":\"Bagaimana perbandingan kecepatan indexing versus slicing pada string?\",\"category\":\"perbandingan\"},{\"query\":\"Apakah triple quote sama dengan single quote untuk string satu baris?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 1496,
+        "completion_tokens": 2829,
+        "total_tokens": 4325
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:12:06+00:00",
+      "duration_s": 59.01
+    }
+  ],
+  "warnings": []
+}

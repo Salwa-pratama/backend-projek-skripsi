@@ -1,0 +1,82 @@
+{
+  "chapter_slug": "variabel-dan-tipe-data",
+  "chapter_title": "Variabel & Tipe Data",
+  "section_id": "numbers",
+  "section_title": "Bilangan",
+  "label": "variabel-dan-tipe-data::numbers",
+  "url": "/home/materi/variabel-dan-tipe-data/numbers",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara mendeklarasikan variabel di Python?",
+      "Apa perbedaan tipe data int dan float?",
+      "Jelaskan fungsi operator floor division (//).",
+      "Kapan sebuah nilai dianggap falsy dalam Python?",
+      "Bagaimana cara memeriksa tipe data sebuah variabel?"
+    ],
+    "santai": [
+      "Gimana sih caranya bikin variabel di Python?",
+      "Kenapa 5/2 jadi 2.5 bukan 2?",
+      "Operator ** buat apa aja sih?",
+      "Kalau variabel belum diisi nilai, error nggak?"
+    ],
+    "error-based": [
+      "Kenapa error NameError saat memanggil variabel belum didefinisikan?",
+      "Apa penyebab TypeError saat menjumlahkan string dan integer?",
+      "Mengapa pembagian dengan nol menyebabkan ZeroDivisionError?",
+      "Kenapa hasil 10/3 jadi float padahal keduanya int?",
+      "Apa yang salah jika lupa tanda kurung pada ekspresi kompleks?"
+    ],
+    "confusion": [
+      "Apakah variabel harus dideklarasikan tipenya dulu?",
+      "Mengapa hasil 17//3 adalah 5 bukan 5.66?",
+      "Apa bedanya operator / dan // pada bilangan negatif?",
+      "Kenapa 0 dan string kosong '' bernilai False?",
+      "Apakah underscore _ bisa dipakai sebagai variabel biasa?"
+    ],
+    "perbandingan": [
+      "Bedakan fungsi % pada string formatting dan modulo.",
+      "Perbedaan truth value list kosong dan dictionary kosong.",
+      "Bandingkan presisi float dan Decimal untuk perhitungan uang.",
+      "apa perbedaan bilangan kompleks dengan int dan float"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 22,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Bilangan\nBab 1: Variabel & Tipe Data\nPoin kunci: Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.; Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.; Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.; Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy.\nTujuan bab: Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.; Mengenali tipe data dasar: int, float, str, dan bool.; Melakukan operasi aritmetika, perbandingan, dan operasi boolean.; Memahami konsep truth value serta konversi tipe dasar.\nRingkasan bab: Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.\nMateri: Interpreter bertindak seperti kalkulator sederhana: kamu bisa mengetikkan ekspresi dan ia akan menuliskan nilainya. Sintaks ekspresi sangat lugas: operator `+`, `-`, `*`, dan `/` bisa dipakai untuk melakukan aritmetika; tanda kurung (`()`) bisa dipakai untuk pengelompokan. Sebagai contoh:\n\nBilangan bulat (misalnya `2`, `4`, `20`) bertipe `int`, sedangkan bilangan dengan bagian pecahan (misalnya `5.0`, `1.6`) bertipe `float`. Kita akan melihat lebih banyak tentang tipe numerik nanti di tutorial.\n\nPembagian (`/`) selalu mengembalikan float. Untuk melakukan floor division dan mendapatkan hasil bilangan bulat, kamu bisa memakai operator `//`; untuk menghitung sisa bagi, kamu bisa memakai `%`:\n\nDengan Python, kamu bisa memakai operator `**` untuk menghitung pangkat:\n\nTanda sama dengan (`=`) dipakai untuk menugaskan nilai ke sebuah variabel. Setelahnya, tidak ada hasil yang ditampilkan sebelum prompt interaktif berikutnya:\n\nJika sebuah variabel belum 'didefinisikan' (belum diberi nilai), mencoba memakainya akan menghasilkan kesalahan:\n\nDukungan floating point tersedia penuh; operator dengan operan bertipe campuran mengonversi operan bilangan bulat menjadi floating point:\n\nDalam mode interaktif, ekspresi terakhir yang dicetak ditugaskan ke variabel `_`. Artinya, saat kamu memakai Python sebagai kalkulator meja, melanjutkan perhitungan menjadi sedikit lebih mudah, misalnya:\n\nVariabel ini sebaiknya dianggap hanya-baca oleh pengguna. Jangan secara eksplisit menugaskan nilai kepadanya — kamu akan membuat variabel lokal independen dengan nama yang sama yang menutupi variabel bawaan dengan perilaku magisnya.\n\nSelain `int` dan `float`, Python mendukung tipe bilangan lain, seperti `Decimal` dan `Fraction`. Python juga mendukung bilangan kompleks secara bawaan, dan memakai akhiran `j` atau `J` untuk menandakan bagian imajiner (misalnya `3+5j`).\nContoh kode (konteks, jangan disalin ke pertanyaan):\nangka_pertama = 2\nangka_kedua = 2\nhasil = angka_pertama + angka_kedua\nprint(hasil)\n\nangka_pertama = 50\nangka_kedua = 5\nfaktor = 6\nhasil = angka_pertama - angka_kedua * faktor\nprint(hasil)\n\nhasil = (angka_pertama - angka_kedua * faktor) / 4\nprint(hasil)\n\nangka_pertama = 8\nangka_kedua = 5\nhasil = angka_pertama / angka_kedua  # pembagian menghasilkan bilangan pecahan\nprint(hasil)\n\nangka_pertama = 17\nangka_kedua = 3\n\nhasil = angka_pertama / angka_kedua  # pembagian biasa menghasilkan bilangan pecahan\nprint(hasil)\n\nhasil = angka_pertama // angka_kedua  # pembagian bulat membuang bagian pecahan\nprint(hasil)\n\nsisa = angka_pertama % angka_kedua  # operator % menghasilkan sisa pembagian\nprint(sisa)\n\nhasil = (angka_pertama // angka_kedua) * 3 + sisa  # hasil bagi bulat * pembagi + sisa\nprint(hasil)\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana cara mendeklarasikan variabel di Python?\",\"category\":\"formal\"},{\"query\":\"Apa perbedaan tipe data int dan float?\",\"category\":\"formal\"},{\"query\":\"Jelaskan fungsi operator floor division (//).\",\"category\":\"formal\"},{\"query\":\"Kapan sebuah nilai dianggap falsy dalam Python?\",\"category\":\"formal\"},{\"query\":\"Bagaimana cara memeriksa tipe data sebuah variabel?\",\"category\":\"formal\"},{\"query\":\"Gimana sih caranya bikin variabel di Python?\",\"category\":\"santai\"},{\"query\":\"Kenapa 5/2 jadi 2.5 bukan 2?\",\"category\":\"santai\"},{\"query\":\"Operator ** buat apa aja sih?\",\"category\":\"santai\"},{\"query\":\"Kalau variabel belum diisi nilai, error nggak?\",\"category\":\"santai\"},{\"query\":\"Type() itu fungsinya buat apa ya?\",\"category\":\"santai\"},{\"query\":\"Kenapa error NameError saat memanggil variabel belum didefinisikan?\",\"category\":\"error-based\"},{\"query\":\"Apa penyebab TypeError saat menjumlahkan string dan integer?\",\"category\":\"error-based\"},{\"query\":\"Mengapa pembagian dengan nol menyebabkan ZeroDivisionError?\",\"category\":\"error-based\"},{\"query\":\"Kenapa hasil 10/3 jadi float padahal keduanya int?\",\"category\":\"error-based\"},{\"query\":\"Apa yang salah jika lupa tanda kurung pada ekspresi kompleks?\",\"category\":\"error-based\"},{\"query\":\"Apakah variabel harus dideklarasikan tipenya dulu?\",\"category\":\"confusion\"},{\"query\":\"Mengapa hasil 17//3 adalah 5 bukan 5.66?\",\"category\":\"confusion\"},{\"query\":\"Apa bedanya operator / dan // pada bilangan negatif?\",\"category\":\"confusion\"},{\"query\":\"Kenapa 0 dan string kosong '' bernilai False?\",\"category\":\"confusion\"},{\"query\":\"Apakah underscore _ bisa dipakai sebagai variabel biasa?\",\"category\":\"confusion\"},{\"query\":\"Apa perbedaan int() dan float() saat konversi?\",\"category\":\"perbandingan\"},{\"query\":\"Mana yang lebih cepat, ** atau pow() untuk pangkat?\",\"category\":\"perbandingan\"},{\"query\":\"Bedakan fungsi % pada string formatting dan modulo.\",\"category\":\"perbandingan\"},{\"query\":\"Perbedaan truth value list kosong dan dictionary kosong.\",\"category\":\"perbandingan\"},{\"query\":\"Bandingkan presisi float dan Decimal untuk perhitungan uang.\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 1313,
+        "completion_tokens": 1830,
+        "total_tokens": 3143
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:10:25+00:00",
+      "duration_s": 41.26
+    },
+    {
+      "category": "perbandingan",
+      "requested": 1,
+      "accepted": 1,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia untuk sistem temu kembali materi Python.\n\nTUGAS\nBuat tepat 1 pertanyaan siswa tentang section materi di bawah ini.\nSemua pertanyaan HARUS kategori \"perbandingan\": siswa membandingkan dua konsep, fitur, atau cara yang mirip dan ingin tahu bedanya.\n\nKONTEKS MATERI\nSection: Bilangan\nBab 1: Variabel & Tipe Data\nPoin kunci: Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.; Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.; Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.; Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy.\nTujuan bab: Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.; Mengenali tipe data dasar: int, float, str, dan bool.; Melakukan operasi aritmetika, perbandingan, dan operasi boolean.; Memahami konsep truth value serta konversi tipe dasar.\nRingkasan bab: Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.\nMateri: Interpreter bertindak seperti kalkulator sederhana: kamu bisa mengetikkan ekspresi dan ia akan menuliskan nilainya. Sintaks ekspresi sangat lugas: operator `+`, `-`, `*`, dan `/` bisa dipakai untuk melakukan aritmetika; tanda kurung (`()`) bisa dipakai untuk pengelompokan. Sebagai contoh:\n\nBilangan bulat (misalnya `2`, `4`, `20`) bertipe `int`, sedangkan bilangan dengan bagian pecahan (misalnya `5.0`, `1.6`) bertipe `float`. Kita akan melihat lebih banyak tentang tipe numerik nanti di tutorial.\n\nPembagian (`/`) selalu mengembalikan float. Untuk melakukan floor division dan mendapatkan hasil bilangan bulat, kamu bisa memakai operator `//`; untuk menghitung sisa bagi, kamu bisa memakai `%`:\n\nDengan Python, kamu bisa memakai operator `**` untuk menghitung pangkat:\n\nTanda sama dengan (`=`) dipakai untuk menugaskan nilai ke sebuah variabel. Setelahnya, tidak ada hasil yang ditampilkan sebelum prompt interaktif berikutnya:\n\nJika sebuah variabel belum 'didefinisikan' (belum diberi nilai), mencoba memakainya akan menghasilkan kesalahan:\n\nDukungan floating point tersedia penuh; operator dengan operan bertipe campuran mengonversi operan bilangan bulat menjadi floating point:\n\nDalam mode interaktif, ekspresi terakhir yang dicetak ditugaskan ke variabel `_`. Artinya, saat kamu memakai Python sebagai kalkulator meja, melanjutkan perhitungan menjadi sedikit lebih mudah, misalnya:\n\nVariabel ini sebaiknya dianggap hanya-baca oleh pengguna. Jangan secara eksplisit menugaskan nilai kepadanya — kamu akan membuat variabel lokal independen dengan nama yang sama yang menutupi variabel bawaan dengan perilaku magisnya.\n\nSelain `int` dan `float`, Python mendukung tipe bilangan lain, seperti `Decimal` dan `Fraction`. Python juga mendukung bilangan kompleks secara bawaan, dan memakai akhiran `j` atau `J` untuk menandakan bagian imajiner (misalnya `3+5j`).\nContoh kode (konteks, jangan disalin ke pertanyaan):\nangka_pertama = 2\nangka_kedua = 2\nhasil = angka_pertama + angka_kedua\nprint(hasil)\n\nangka_pertama = 50\nangka_kedua = 5\nfaktor = 6\nhasil = angka_pertama - angka_kedua * faktor\nprint(hasil)\n\nhasil = (angka_pertama - angka_kedua * faktor) / 4\nprint(hasil)\n\nangka_pertama = 8\nangka_kedua = 5\nhasil = angka_pertama / angka_kedua  # pembagian menghasilkan bilangan pecahan\nprint(hasil)\n\nangka_pertama = 17\nangka_kedua = 3\n\nhasil = angka_pertama / angka_kedua  # pembagian biasa menghasilkan bilangan pecahan\nprint(hasil)\n\nhasil = angka_pertama // angka_kedua  # pembagian bulat membuang bagian pecahan\nprint(hasil)\n\nsisa = angka_pertama % angka_kedua  # operator % menghasilkan sisa pembagian\nprint(sisa)\n\nhasil = (angka_pertama // angka_kedua) * 3 + sisa  # hasil bagi bulat * pembagi + sisa\nprint(hasil)\n\nATURAN\n1. Gunakan bahasa Indonesia. Boleh formal atau santai sesuai kategori.\n2. Jangan menulis kode, tanda kurung kurawal, backtick, atau markdown.\n3. Jangan memberi jawaban. Hanya pertanyaan.\n4. Panjang 5-25 kata per pertanyaan.\n5. Jangan menyalin judul section mentah-mentah.\n6. Setiap pertanyaan harus bisa dijawab dari materi di atas.\n7. Gunakan kata-kata siswa, bukan istilah internal dataset.\n8. Variasikan pembuka dan susunan kalimat. Jangan monoton.\n9. Jangan mengulang pertanyaan yang sudah ada.\n10. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz. Fokus pada konsep, bukan potongan kode.\n\nJANGAN membuat pertanyaan yang sama atau mirip dengan daftar berikut:\n- apa bedanya operator dan pada bilangan negatif\n- apa penyebab typeerror saat menjumlahkan string dan integer\n- apa perbedaan tipe data int dan float\n- apa yang salah jika lupa tanda kurung pada ekspresi kompleks\n- apakah underscore bisa dipakai sebagai variabel biasa\n- apakah variabel harus dideklarasikan tipenya dulu\n- bagaimana cara memeriksa tipe data sebuah variabel\n- bagaimana cara mendeklarasikan variabel di python\n- bandingkan presisi float dan decimal untuk perhitungan uang\n- bedakan fungsi pada string formatting dan modulo\n- gimana sih caranya bikin variabel di python\n- jelaskan fungsi operator floor division\n- kalau variabel belum diisi nilai error nggak\n- kapan sebuah nilai dianggap falsy dalam python\n- kenapa 0 dan string kosong bernilai false\n- kenapa 5 2 jadi 2 5 bukan 2\n- kenapa error nameerror saat memanggil variabel belum didefinisikan\n- kenapa hasil 10 3 jadi float padahal keduanya int\n- mengapa hasil 17 3 adalah 5 bukan 5 66\n- mengapa pembagian dengan nol menyebabkan zerodivisionerror\n- operator buat apa aja sih\n- perbedaan truth value list kosong dan dictionary kosong\n\nCONTOH GAYA (jangan disalin persis)\n- bedanya for dan while buat perulangan apa ya?\n\nFORMAT OUTPUT\nBalas HANYA JSON valid, tanpa penjelasan dan tanpa markdown:\n{\"queries\":[{\"query\":\"...\",\"category\":\"perbandingan\"}]}",
+      "response": "{\"queries\":[{\"query\":\"apa perbedaan bilangan kompleks dengan int dan float\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 1,
+      "usage": {
+        "prompt_tokens": 1727,
+        "completion_tokens": 1108,
+        "total_tokens": 2835
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:11:07+00:00",
+      "duration_s": 41.37
+    }
+  ],
+  "warnings": []
+}

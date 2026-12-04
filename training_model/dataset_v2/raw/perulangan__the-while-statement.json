@@ -1,0 +1,67 @@
+{
+  "chapter_slug": "perulangan",
+  "chapter_title": "Perulangan for & while",
+  "section_id": "the-while-statement",
+  "section_title": "Pernyataan while",
+  "label": "perulangan::the-while-statement",
+  "url": "/home/materi/perulangan/the-while-statement",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara mengakhiri perulangan while tanpa mengeksekusi blok else?",
+      "Apakah pernyataan continue mempengaruhi evaluasi kondisi while berikutnya?",
+      "Kapan sebaiknya menggunakan perulangan while dibandingkan perulangan for?",
+      "Apa fungsi klausa else pada pernyataan while dalam Python?",
+      "Mengapa perulangan while dapat berjalan tanpa batas jika kondisi selalu benar?"
+    ],
+    "santai": [
+      "Gimana sih cara berhentinya while biar gak ke else?",
+      "Kenapa continue bikin loop while lompat ke cek kondisi lagi?",
+      "Kalo while kondisinya false dari awal, else-nya jalan nggak?",
+      "While vs for, mana yang lebih gampang buat hitung mundur?",
+      "Break di while itu kayak 'stop' gitu ya, else-nya diabaikan?"
+    ],
+    "error-based": [
+      "Mengapa program error saat while tidak memiliki perubahan variabel kondisi?",
+      "Apa yang terjadi jika break diletakkan di luar blok while?",
+      "Kenapa continue di luar perulangan while menimbulkan SyntaxError?",
+      "Bagaimana mengatasi infinite loop akibat kondisi while selalu true?",
+      "Apakah else pada while dieksekusi ketika break dipanggil di dalamnya?"
+    ],
+    "confusion": [
+      "Saya bingung, kapan while berhenti jika kondisi jadi false di tengah?",
+      "Apakah else while jalan setelah continue atau hanya setelah break?",
+      "Mengapa while dengan range tidak seperti for, padahal keduanya perulangan?",
+      "Bisakah while memiliki lebih dari satu klausa else?",
+      "Saya tidak paham perbedaan break dan continue dalam konteks while."
+    ],
+    "perbandingan": [
+      "Perbedaan utama antara while dan for dalam mengatur iterasi?",
+      "Kapan lebih efisien menggunakan while dibandingkan for dengan range?",
+      "Apakah break dan continue berperilaku sama pada while dan for?",
+      "Mengapa else pada while dieksekusi setelah kondisi false, sedangkan for juga memiliki else?",
+      "Bagaimana cara meniru perilaku for menggunakan while dan range?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 25,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Pernyataan while\nBab 3: Perulangan for & while\nPoin kunci: for menelusuri item dari sebuah iterable; while mengulang selama kondisi truthy.; range(start, stop, step) tidak memasukkan nilai stop.; break keluar dari loop terdekat; continue langsung ke iterasi berikutnya.; else pada loop berjalan jika loop selesai tanpa break.\nTujuan bab: Membedakan kapan memakai for dan kapan memakai while.; Menggunakan range() untuk membuat urutan angka.; Menghentikan atau melewati iterasi dengan break dan continue.; Memahami else pada loop dan sintaks resmi while/for.\nRingkasan bab: Dari while untuk mengulang selama kondisi benar, for untuk menelusuri urutan, range() untuk membangkitkan angka, sampai break, continue, dan else pada loop.\nMateri: Pernyataan `while` dipakai untuk mengeksekusi berulang selama sebuah ekspresi bernilai benar:\n\nPernyataan ini menguji ekspresi secara berulang dan, jika benar, menjalankan suite pertama; jika ekspresi salah (yang bisa terjadi pada pengujian pertama), suite dari klausa `else`—jika ada—dijalankan dan perulangan berhenti.\n\nPernyataan `break` yang dijalankan di suite pertama menghentikan perulangan tanpa menjalankan suite klausa `else`. Pernyataan `continue` yang dijalankan di suite pertama melewati sisa suite dan kembali menguji ekspresi.\nContoh kode (konteks, jangan disalin ke pertanyaan):\n# Bentuk umum pernyataan while:\n# while kondisi:\n#     blok_kode\n# else:\n#     blok_kode_setelah_perulangan\n\nhitungan = 0\nwhile hitungan < 3:\n    print(hitungan)\n    hitungan += 1\nelse:\n    print(\"Perulangan selesai\")\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana cara mengakhiri perulangan while tanpa mengeksekusi blok else?\",\"category\":\"formal\"},{\"query\":\"Apakah pernyataan continue mempengaruhi evaluasi kondisi while berikutnya?\",\"category\":\"formal\"},{\"query\":\"Kapan sebaiknya menggunakan perulangan while dibandingkan perulangan for?\",\"category\":\"formal\"},{\"query\":\"Apa fungsi klausa else pada pernyataan while dalam Python?\",\"category\":\"formal\"},{\"query\":\"Mengapa perulangan while dapat berjalan tanpa batas jika kondisi selalu benar?\",\"category\":\"formal\"},{\"query\":\"Gimana sih cara berhentinya while biar gak ke else?\",\"category\":\"santai\"},{\"query\":\"Kenapa continue bikin loop while lompat ke cek kondisi lagi?\",\"category\":\"santai\"},{\"query\":\"Kalo while kondisinya false dari awal, else-nya jalan nggak?\",\"category\":\"santai\"},{\"query\":\"While vs for, mana yang lebih gampang buat hitung mundur?\",\"category\":\"santai\"},{\"query\":\"Break di while itu kayak 'stop' gitu ya, else-nya diabaikan?\",\"category\":\"santai\"},{\"query\":\"Mengapa program error saat while tidak memiliki perubahan variabel kondisi?\",\"category\":\"error-based\"},{\"query\":\"Apa yang terjadi jika break diletakkan di luar blok while?\",\"category\":\"error-based\"},{\"query\":\"Kenapa continue di luar perulangan while menimbulkan SyntaxError?\",\"category\":\"error-based\"},{\"query\":\"Bagaimana mengatasi infinite loop akibat kondisi while selalu true?\",\"category\":\"error-based\"},{\"query\":\"Apakah else pada while dieksekusi ketika break dipanggil di dalamnya?\",\"category\":\"error-based\"},{\"query\":\"Saya bingung, kapan while berhenti jika kondisi jadi false di tengah?\",\"category\":\"confusion\"},{\"query\":\"Apakah else while jalan setelah continue atau hanya setelah break?\",\"category\":\"confusion\"},{\"query\":\"Mengapa while dengan range tidak seperti for, padahal keduanya perulangan?\",\"category\":\"confusion\"},{\"query\":\"Bisakah while memiliki lebih dari satu klausa else?\",\"category\":\"confusion\"},{\"query\":\"Saya tidak paham perbedaan break dan continue dalam konteks while.\",\"category\":\"confusion\"},{\"query\":\"Perbedaan utama antara while dan for dalam mengatur iterasi?\",\"category\":\"perbandingan\"},{\"query\":\"Kapan lebih efisien menggunakan while dibandingkan for dengan range?\",\"category\":\"perbandingan\"},{\"query\":\"Apakah break dan continue berperilaku sama pada while dan for?\",\"category\":\"perbandingan\"},{\"query\":\"Mengapa else pada while dieksekusi setelah kondisi false, sedangkan for juga memiliki else?\",\"category\":\"perbandingan\"},{\"query\":\"Bagaimana cara meniru perilaku for menggunakan while dan range?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 735,
+        "completion_tokens": 2416,
+        "total_tokens": 3151
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:40:55+00:00",
+      "duration_s": 44.4
+    }
+  ],
+  "warnings": []
+}

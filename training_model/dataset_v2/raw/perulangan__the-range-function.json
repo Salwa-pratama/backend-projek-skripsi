@@ -1,0 +1,66 @@
+{
+  "chapter_slug": "perulangan",
+  "chapter_title": "Perulangan for & while",
+  "section_id": "the-range-function",
+  "section_title": "Fungsi range()",
+  "label": "perulangan::the-range-function",
+  "url": "/home/materi/perulangan/the-range-function",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara kerja parameter stop pada fungsi range?",
+      "Apa perbedaan mendasar antara range dan list dalam Python?",
+      "Mengapa nilai stop tidak termasuk dalam urutan range?",
+      "Kapan sebaiknya menggunakan range dibandingkan enumerate untuk indeks?",
+      "Bagaimana menghemat memori saat iterasi angka banyak dengan range?"
+    ],
+    "santai": [
+      "Gimana sih cara bikin angka mundur pakai range?",
+      "Kenapa ya print range(5) cuma keluar range(0, 5) gak listnya?",
+      "Range itu kaya list tapi bukan, bedanya di mana sih?",
+      "Bisa gak sih range loncat-loncat kayak 2, 4, 6?"
+    ],
+    "error-based": [
+      "Kenapa kode saya error saat mencoba mengubah nilai range[0]?",
+      "Mengapa range(10, 0) menghasilkan urutan kosong tanpa step negatif?",
+      "Kenapa len(range(5)) jalan tapi range(5)[5] error index?",
+      "Apa penyebab TypeError saat range diberi argumen float?",
+      "Mengapa list(range(1, 10, 0)) menimbulkan ValueError step nol?"
+    ],
+    "confusion": [
+      "Apakah range itu tipe data list atau objek iterator?",
+      "Mengapa range(5) tidak langsung menampilkan angka 0 sampai 4?",
+      "Apakah range membuat seluruh angka di memori sekaligus?",
+      "Kenapa range bisa dipakai di for tapi tidak punya method append?",
+      "Bagaimana range bisa hemat memori jika seolah mengandung banyak angka?"
+    ],
+    "perbandingan": [
+      "Apa beda range(5) dan list(range(5)) dalam penggunaan memori?",
+      "Kapan lebih efisien pakai range dibanding while loop manual?",
+      "Mana lebih cepat: iterasi range atau list yang sama panjangnya?",
+      "Perbedaan range(start, stop) dan range(start, stop, step) apa?",
+      "Bandingkan fleksibilitas range positif dan negatif untuk mundur."
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 24,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Fungsi range()\nBab 3: Perulangan for & while\nPoin kunci: for menelusuri item dari sebuah iterable; while mengulang selama kondisi truthy.; range(start, stop, step) tidak memasukkan nilai stop.; break keluar dari loop terdekat; continue langsung ke iterasi berikutnya.; else pada loop berjalan jika loop selesai tanpa break.\nTujuan bab: Membedakan kapan memakai for dan kapan memakai while.; Menggunakan range() untuk membuat urutan angka.; Menghentikan atau melewati iterasi dengan break dan continue.; Memahami else pada loop dan sintaks resmi while/for.\nRingkasan bab: Dari while untuk mengulang selama kondisi benar, for untuk menelusuri urutan, range() untuk membangkitkan angka, sampai break, continue, dan else pada loop.\nMateri: Jika kamu memang perlu mengiterasi sekuens bilangan, fungsi bawaan `range()` akan berguna. Ia membangkitkan progresi aritmetika:\n\nTitik akhir yang diberikan tidak pernah menjadi bagian dari sekuens yang dibangkitkan; `range(10)` membangkitkan 10 nilai, yaitu indeks yang sah untuk item sekuens berpanjang 10. Range juga bisa dimulai dari bilangan lain, atau memakai kenaikan yang berbeda (bahkan negatif; kadang disebut 'step'):\n\nUntuk mengiterasi indeks sebuah sekuens, kamu bisa menggabungkan `range()` dan `len()` seperti berikut:\n\nNamun, pada sebagian besar kasus seperti itu, akan lebih praktis memakai fungsi `enumerate()`; lihat Teknik Perulangan.\n\nHal aneh terjadi jika kamu langsung mencetak sebuah range:\n\nDalam banyak hal, objek yang dikembalikan `range()` berperilaku seperti list, tetapi sebenarnya bukan list. Ia adalah objek yang mengembalikan item-item berurutan dari sekuens yang diinginkan saat kamu mengiterasinya, tanpa benar-benar membuat list, sehingga menghemat ruang.\n\nKita menyebut objek seperti itu iterable, yaitu cocok menjadi target bagi fungsi dan konstruksi yang mengharapkan sesuatu untuk menghasilkan item berurutan sampai pasokannya habis. Kita sudah melihat bahwa pernyataan `for` adalah konstruksi seperti itu, sedangkan contoh fungsi yang menerima iterable adalah `sum()`:\n\nNanti kita akan melihat lebih banyak fungsi yang mengembalikan iterable dan menerima iterable sebagai argumen. Di bab Struktur Data, kita akan membahas `list()` secara lebih rinci.\nContoh kode (konteks, jangan disalin ke pertanyaan):\nfor i in range(5):\n    print(i)\n\nprint(list(range(5, 10)))\nprint(list(range(0, 10, 3)))\nprint(list(range(-10, -100, -30)))\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\n  \"queries\": [\n    {\n      \"query\": \"Bagaimana cara kerja parameter stop pada fungsi range?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Apa perbedaan mendasar antara range dan list dalam Python?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Mengapa nilai stop tidak termasuk dalam urutan range?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Kapan sebaiknya menggunakan range dibandingkan enumerate untuk indeks?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Bagaimana menghemat memori saat iterasi angka banyak dengan range?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Gimana sih cara bikin angka mundur pakai range?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Kenapa ya print range(5) cuma keluar range(0, 5) gak listnya?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Range itu kaya list tapi bukan, bedanya di mana sih?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Bisa gak sih range loncat-loncat kayak 2, 4, 6?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Kalo mau iterasi indeks, pake range(len()) atau enumerate aja?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Kenapa kode saya error saat mencoba mengubah nilai range[0]?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Mengapa range(10, 0) menghasilkan urutan kosong tanpa step negatif?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Kenapa len(range(5)) jalan tapi range(5)[5] error index?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Apa penyebab TypeError saat range diberi argumen float?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Mengapa list(range(1, 10, 0)) menimbulkan ValueError step nol?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Apakah range itu tipe data list atau objek iterator?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Mengapa range(5) tidak langsung menampilkan angka 0 sampai 4?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Apakah range membuat seluruh angka di memori sekaligus?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Kenapa range bisa dipakai di for tapi tidak punya method append?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Bagaimana range bisa hemat memori jika seolah mengandung banyak angka?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Apa beda range(5) dan list(range(5)) dalam penggunaan memori?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Kapan lebih efisien pakai range dibanding while loop manual?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Mana lebih cepat: iterasi range atau list yang sama panjangnya?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Perbedaan range(start, stop) dan range(start, stop, step) apa?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Bandingkan fleksibilitas range positif dan negatif untuk mundur.\",\n      \"category\": \"perbandingan\"\n    }\n  ]\n}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 935,
+        "completion_tokens": 956,
+        "total_tokens": 1891
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:37:27+00:00",
+      "duration_s": 29.29
+    }
+  ],
+  "warnings": []
+}

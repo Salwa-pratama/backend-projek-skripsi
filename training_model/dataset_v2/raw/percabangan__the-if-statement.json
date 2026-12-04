@@ -1,0 +1,64 @@
+{
+  "chapter_slug": "percabangan",
+  "chapter_title": "Percabangan if / elif / else",
+  "section_id": "the-if-statement",
+  "section_title": "Pernyataan if",
+  "label": "percabangan::the-if-statement",
+  "url": "/home/materi/percabangan/the-if-statement",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana Python mengevaluasi kebenaran kondisi pada pernyataan if?",
+      "Apa peran indentasi dalam menentukan blok kode percabangan?",
+      "Mengapa operator perbandingan dapat dirangkai tanpa operator logika tambahan?",
+      "Apa fungsi kata kunci pass di dalam cabang percabangan?"
+    ],
+    "santai": [
+      "Gimana sih caranya biar if nya jalan kalo kondisinya bener?",
+      "Kenapa elif cuma dicek kalo if sebelumnya gagal?",
+      "Kalo gak mau isi di else, pake apa ya?",
+      "Beneran gak perlu kurung kurawal buat blok if?",
+      "Bisa gak bandingin tiga angka sekaligus kayak 0 < x < 10?"
+    ],
+    "error-based": [
+      "Mengapa kode di dalam else tetap jalan padahal if sebelumnya benar?",
+      "Apa yang salah jika indentasi blok elif tidak konsisten?",
+      "Kenapa ekspresi x if kondisi else y error tanpa nilai else?",
+      "Mengapa perbandingan 5 < x < 3 selalu salah meski x bernilai 4?"
+    ],
+    "confusion": [
+      "Apakah elif dievaluasi meskipun if sebelumnya sudah terpenuhi?",
+      "Benarkah else wajib ada di setiap pernyataan if?",
+      "Mengapa kondisi 0 dianggap salah dalam evaluasi boolean?",
+      "Apakah pass mengakhiri eksekusi seluruh pernyataan if?",
+      "Bagaimana urutan evaluasi pada ekspresi kondisional ternary?"
+    ],
+    "perbandingan": [
+      "Perbedaan antara if bersarang dan struktur if-elif-else apa?",
+      "Mana yang lebih efisien: beberapa if terpisah atau if-elif-else?",
+      "Kapan sebaiknya pakai ekspresi ternary dibanding blok if penuh?",
+      "Perbedaan truth value pada list kosong versus string kosong apa?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 22,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Pernyataan if\nBab 2: Percabangan if / elif / else\nPoin kunci: Kondisi if dievaluasi berdasarkan truth value, bukan hanya True/False literal.; elif memeriksa kondisi berikutnya hanya jika kondisi sebelumnya gagal.; Blok kode ditentukan oleh indentasi, bukan kurung kurawal.; Operator perbandingan bisa dirangkai: 0 < x < 10 sama dengan 0 < x and x < 10.; Ekspresi x if kondisi else y memilih satu nilai tanpa menulis blok if.; pass berguna saat sebuah cabang belum ingin diisi implementasinya.\nTujuan bab: Menulis percabangan dengan if, elif, dan else.; Memahami peran indentasi sebagai penanda blok kode.; Menggabungkan kondisi dengan operator perbandingan dan boolean.; Membaca ekspresi kondisional (x if kondisi else y) serta urutan evaluasinya.; Mengenali sintaks formal pernyataan if di Python.\nRingkasan bab: Pelajari cara menjalankan blok kode hanya ketika kondisi terpenuhi, menangani beberapa kemungkinan, menggabungkan perbandingan dengan operator boolean, dan membaca sintaks resminya.\nMateri: Pernyataan `if` dipakai untuk eksekusi kondisional:\n\nIa memilih tepat satu suite dengan mengevaluasi ekspresi satu per satu sampai ditemukan yang bernilai benar (lihat bagian Operasi boolean untuk definisi benar dan salah); lalu suite itu dijalankan (dan tidak ada bagian lain dari pernyataan `if` yang dijalankan atau dievaluasi). Jika semua ekspresi salah, suite dari klausa `else`—jika ada—dijalankan.\nContoh kode (konteks, jangan disalin ke pertanyaan):\n# Bentuk umum pernyataan if:\n# if kondisi:\n#     blok_kode\n# elif kondisi_lain:\n#     blok_kode\n# else:\n#     blok_kode\n\nnilai = 75\n\nif nilai >= 80:\n    print(\"Nilai A\")\nelif nilai >= 70:\n    print(\"Nilai B\")\nelse:\n    print(\"Nilai C\")\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\n  \"queries\": [\n    {\n      \"query\": \"Bagaimana Python mengevaluasi kebenaran kondisi pada pernyataan if?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Apa peran indentasi dalam menentukan blok kode percabangan?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Kapan klausa else dieksekusi dalam struktur if-elif-else?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Mengapa operator perbandingan dapat dirangkai tanpa operator logika tambahan?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Apa fungsi kata kunci pass di dalam cabang percabangan?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Gimana sih caranya biar if nya jalan kalo kondisinya bener?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Kenapa elif cuma dicek kalo if sebelumnya gagal?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Kalo gak mau isi di else, pake apa ya?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Beneran gak perlu kurung kurawal buat blok if?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Bisa gak bandingin tiga angka sekaligus kayak 0 < x < 10?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Mengapa kode di dalam else tetap jalan padahal if sebelumnya benar?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Apa yang salah jika indentasi blok elif tidak konsisten?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Kenapa ekspresi x if kondisi else y error tanpa nilai else?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Menggunakan = bukan == di kondisi if menyebabkan apa?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Mengapa perbandingan 5 < x < 3 selalu salah meski x bernilai 4?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Apakah elif dievaluasi meskipun if sebelumnya sudah terpenuhi?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Benarkah else wajib ada di setiap pernyataan if?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Mengapa kondisi 0 dianggap salah dalam evaluasi boolean?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Apakah pass mengakhiri eksekusi seluruh pernyataan if?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Bagaimana urutan evaluasi pada ekspresi kondisional ternary?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Perbedaan antara if bersarang dan struktur if-elif-else apa?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Mana yang lebih efisien: beberapa if terpisah atau if-elif-else?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Bedakan penggunaan and serta perbandingan berantai 0 < x < 10.\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Kapan sebaiknya pakai ekspresi ternary dibanding blok if penuh?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Perbedaan truth value pada list kosong versus string kosong apa?\",\n      \"category\": \"perbandingan\"\n    }\n  ]\n}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 780,
+        "completion_tokens": 2237,
+        "total_tokens": 3017
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:31:35+00:00",
+      "duration_s": 76.17
+    }
+  ],
+  "warnings": []
+}

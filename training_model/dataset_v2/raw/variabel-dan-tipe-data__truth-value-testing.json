@@ -1,0 +1,98 @@
+{
+  "chapter_slug": "variabel-dan-tipe-data",
+  "chapter_title": "Variabel & Tipe Data",
+  "section_id": "truth-value-testing",
+  "section_title": "Uji Nilai Kebenaran",
+  "label": "variabel-dan-tipe-data::truth-value-testing",
+  "url": "/home/materi/variabel-dan-tipe-data/truth-value-testing",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana Python menentukan nilai kebenaran suatu objek?",
+      "Apa kriteria default agar objek dianggap benar?",
+      "Mengapa nilai nol dan string kosong bernilai salah?",
+      "Apakah operasi boolean selalu mengembalikan True atau False?"
+    ],
+    "santai": [
+      "Gimana sih Python ngecek true/false nya?",
+      "Kenapa nol dan list kosong itu false?",
+      "Kalo objek punya __len__ nol, pasti false kan?",
+      "Or dan and itu balik nilai aslinya, bener nggak?",
+      "True/False di Python itu 1/0 ya?"
+    ],
+    "error-based": [
+      "Apakah string 'False' dianggap salah saat diuji?",
+      "Apakah list berisi nol dianggap false?",
+      "Mengapa not '' menghasilkan True padahal string kosong?",
+      "kenapa program saya tidak masuk ke if saat variabel adalah None"
+    ],
+    "confusion": [
+      "Bedanya truth value dan nilai boolean apa?",
+      "Kenapa 0.0 false tapi '0.0' true?",
+      "Apakah dict kosong sama dengan False?",
+      "Mengapa and mengembalikan operand terakhir?",
+      "Bagaimana __len__ nol memengaruhi if statement?"
+    ],
+    "perbandingan": [
+      "Perbedaan antara 0 dan False saat diuji?",
+      "Mana yang lebih cepat: if x atau if bool(x)?",
+      "Perbedaan hasil or antara nilai numerik dan string.",
+      "apakah perbedaan bilangan bulat nol dan bilangan pecahan nol saat diuji kebenaran"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 20,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Uji Nilai Kebenaran\nBab 1: Variabel & Tipe Data\nPoin kunci: Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.; Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.; Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.; Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy.\nTujuan bab: Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.; Mengenali tipe data dasar: int, float, str, dan bool.; Melakukan operasi aritmetika, perbandingan, dan operasi boolean.; Memahami konsep truth value serta konversi tipe dasar.\nRingkasan bab: Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.\nMateri: Objek apa pun bisa diuji nilai kebenarannya, untuk dipakai dalam kondisi `if` atau `while` atau sebagai operan operasi Boolean di bawah ini.\n\nSecara bawaan, sebuah objek dianggap benar kecuali kelasnya mendefinisikan metode `__bool__()` yang mengembalikan `False` atau metode `__len__()` yang mengembalikan nol saat dipanggil dengan objek tersebut. Berikut sebagian besar objek bawaan yang dianggap salah:\n\nOperasi dan fungsi bawaan yang menghasilkan Boolean selalu mengembalikan `0` atau `False` untuk salah dan `1` atau `True` untuk benar, kecuali dinyatakan lain. (Pengecualian penting: operasi Boolean `or` dan `and` selalu mengembalikan salah satu operannya.)\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana Python menentukan nilai kebenaran suatu objek?\",\"category\":\"formal\"},{\"query\":\"Apa kriteria default agar objek dianggap benar?\",\"category\":\"formal\"},{\"query\":\"Kapan metode __bool__ memengaruhi evaluasi kebenaran?\",\"category\":\"formal\"},{\"query\":\"Mengapa nilai nol dan string kosong bernilai salah?\",\"category\":\"formal\"},{\"query\":\"Apakah operasi boolean selalu mengembalikan True atau False?\",\"category\":\"formal\"},{\"query\":\"Gimana sih Python ngecek true/false nya?\",\"category\":\"santai\"},{\"query\":\"Kenapa nol dan list kosong itu false?\",\"category\":\"santai\"},{\"query\":\"Kalo objek punya __len__ nol, pasti false kan?\",\"category\":\"santai\"},{\"query\":\"Or dan and itu balik nilai aslinya, bener nggak?\",\"category\":\"santai\"},{\"query\":\"True/False di Python itu 1/0 ya?\",\"category\":\"santai\"},{\"query\":\"Apakah string 'False' dianggap salah saat diuji?\",\"category\":\"error-based\"},{\"query\":\"Apakah list berisi nol dianggap false?\",\"category\":\"error-based\"},{\"query\":\"Kenapa ekspresi 0 or [] mengembalikan [] bukan False?\",\"category\":\"error-based\"},{\"query\":\"Apakah None == False bernilai True di Python?\",\"category\":\"error-based\"},{\"query\":\"Mengapa not '' menghasilkan True padahal string kosong?\",\"category\":\"error-based\"},{\"query\":\"Bedanya truth value dan nilai boolean apa?\",\"category\":\"confusion\"},{\"query\":\"Kenapa 0.0 false tapi '0.0' true?\",\"category\":\"confusion\"},{\"query\":\"Apakah dict kosong sama dengan False?\",\"category\":\"confusion\"},{\"query\":\"Mengapa and mengembalikan operand terakhir?\",\"category\":\"confusion\"},{\"query\":\"Bagaimana __len__ nol memengaruhi if statement?\",\"category\":\"confusion\"},{\"query\":\"Perbedaan antara 0 dan False saat diuji?\",\"category\":\"perbandingan\"},{\"query\":\"Mana yang lebih cepat: if x atau if bool(x)?\",\"category\":\"perbandingan\"},{\"query\":\"Bandikan perilaku [] dan {} dalam kondisi if.\",\"category\":\"perbandingan\"},{\"query\":\"Apakah None dan [] setara dalam evaluasi boolean?\",\"category\":\"perbandingan\"},{\"query\":\"Perbedaan hasil or antara nilai numerik dan string.\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 698,
+        "completion_tokens": 2257,
+        "total_tokens": 2955
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:13:03+00:00",
+      "duration_s": 57.17
+    },
+    {
+      "category": "error-based",
+      "requested": 1,
+      "accepted": 1,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia untuk sistem temu kembali materi Python.\n\nTUGAS\nBuat tepat 1 pertanyaan siswa tentang section materi di bawah ini.\nSemua pertanyaan HARUS kategori \"error-based\": siswa mengalami error, hasil salah, atau program tidak jalan, lalu bertanya penyebabnya.\n\nKONTEKS MATERI\nSection: Uji Nilai Kebenaran\nBab 1: Variabel & Tipe Data\nPoin kunci: Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.; Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.; Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.; Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy.\nTujuan bab: Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.; Mengenali tipe data dasar: int, float, str, dan bool.; Melakukan operasi aritmetika, perbandingan, dan operasi boolean.; Memahami konsep truth value serta konversi tipe dasar.\nRingkasan bab: Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.\nMateri: Objek apa pun bisa diuji nilai kebenarannya, untuk dipakai dalam kondisi `if` atau `while` atau sebagai operan operasi Boolean di bawah ini.\n\nSecara bawaan, sebuah objek dianggap benar kecuali kelasnya mendefinisikan metode `__bool__()` yang mengembalikan `False` atau metode `__len__()` yang mengembalikan nol saat dipanggil dengan objek tersebut. Berikut sebagian besar objek bawaan yang dianggap salah:\n\nOperasi dan fungsi bawaan yang menghasilkan Boolean selalu mengembalikan `0` atau `False` untuk salah dan `1` atau `True` untuk benar, kecuali dinyatakan lain. (Pengecualian penting: operasi Boolean `or` dan `and` selalu mengembalikan salah satu operannya.)\n\nATURAN\n1. Gunakan bahasa Indonesia. Boleh formal atau santai sesuai kategori.\n2. Jangan menulis kode, tanda kurung kurawal, backtick, atau markdown.\n3. Jangan memberi jawaban. Hanya pertanyaan.\n4. Panjang 5-25 kata per pertanyaan.\n5. Jangan menyalin judul section mentah-mentah.\n6. Setiap pertanyaan harus bisa dijawab dari materi di atas.\n7. Gunakan kata-kata siswa, bukan istilah internal dataset.\n8. Variasikan pembuka dan susunan kalimat. Jangan monoton.\n9. Jangan mengulang pertanyaan yang sudah ada.\n10. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz. Fokus pada konsep, bukan potongan kode.\n\nJANGAN membuat pertanyaan yang sama atau mirip dengan daftar berikut:\n- apa kriteria default agar objek dianggap benar\n- apakah dict kosong sama dengan false\n- apakah list berisi nol dianggap false\n- apakah operasi boolean selalu mengembalikan true atau false\n- apakah string false dianggap salah saat diuji\n- bagaimana len nol memengaruhi if statement\n- bagaimana python menentukan nilai kebenaran suatu objek\n- bedanya truth value dan nilai boolean apa\n- gimana sih python ngecek true false nya\n- kalo objek punya len nol pasti false kan\n- kenapa 0 0 false tapi 0 0 true\n- kenapa nol dan list kosong itu false\n- mana yang lebih cepat if x atau if bool x\n- mengapa and mengembalikan operand terakhir\n- mengapa nilai nol dan string kosong bernilai salah\n- mengapa not menghasilkan true padahal string kosong\n- or dan and itu balik nilai aslinya bener nggak\n- perbedaan antara 0 dan false saat diuji\n- perbedaan hasil or antara nilai numerik dan string\n- true false di python itu 1 0 ya\n\nCONTOH GAYA (jangan disalin persis)\n- punya saya error IndentationError padahal sudah pakai if, kenapa ya?\n\nFORMAT OUTPUT\nBalas HANYA JSON valid, tanpa penjelasan dan tanpa markdown:\n{\"queries\":[{\"query\":\"...\",\"category\":\"error-based\"}]}",
+      "response": "{\"queries\":[{\"query\":\"kenapa program saya tidak masuk ke if saat variabel adalah None\",\"category\":\"error-based\"}]}",
+      "parsed_count": 1,
+      "usage": {
+        "prompt_tokens": 1055,
+        "completion_tokens": 865,
+        "total_tokens": 1920
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:13:25+00:00",
+      "duration_s": 22.35
+    },
+    {
+      "category": "perbandingan",
+      "requested": 1,
+      "accepted": 1,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia untuk sistem temu kembali materi Python.\n\nTUGAS\nBuat tepat 1 pertanyaan siswa tentang section materi di bawah ini.\nSemua pertanyaan HARUS kategori \"perbandingan\": siswa membandingkan dua konsep, fitur, atau cara yang mirip dan ingin tahu bedanya.\n\nKONTEKS MATERI\nSection: Uji Nilai Kebenaran\nBab 1: Variabel & Tipe Data\nPoin kunci: Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.; Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.; Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.; Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy.\nTujuan bab: Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.; Mengenali tipe data dasar: int, float, str, dan bool.; Melakukan operasi aritmetika, perbandingan, dan operasi boolean.; Memahami konsep truth value serta konversi tipe dasar.\nRingkasan bab: Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.\nMateri: Objek apa pun bisa diuji nilai kebenarannya, untuk dipakai dalam kondisi `if` atau `while` atau sebagai operan operasi Boolean di bawah ini.\n\nSecara bawaan, sebuah objek dianggap benar kecuali kelasnya mendefinisikan metode `__bool__()` yang mengembalikan `False` atau metode `__len__()` yang mengembalikan nol saat dipanggil dengan objek tersebut. Berikut sebagian besar objek bawaan yang dianggap salah:\n\nOperasi dan fungsi bawaan yang menghasilkan Boolean selalu mengembalikan `0` atau `False` untuk salah dan `1` atau `True` untuk benar, kecuali dinyatakan lain. (Pengecualian penting: operasi Boolean `or` dan `and` selalu mengembalikan salah satu operannya.)\n\nATURAN\n1. Gunakan bahasa Indonesia. Boleh formal atau santai sesuai kategori.\n2. Jangan menulis kode, tanda kurung kurawal, backtick, atau markdown.\n3. Jangan memberi jawaban. Hanya pertanyaan.\n4. Panjang 5-25 kata per pertanyaan.\n5. Jangan menyalin judul section mentah-mentah.\n6. Setiap pertanyaan harus bisa dijawab dari materi di atas.\n7. Gunakan kata-kata siswa, bukan istilah internal dataset.\n8. Variasikan pembuka dan susunan kalimat. Jangan monoton.\n9. Jangan mengulang pertanyaan yang sudah ada.\n10. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz. Fokus pada konsep, bukan potongan kode.\n\nJANGAN membuat pertanyaan yang sama atau mirip dengan daftar berikut:\n- apa kriteria default agar objek dianggap benar\n- apakah dict kosong sama dengan false\n- apakah list berisi nol dianggap false\n- apakah operasi boolean selalu mengembalikan true atau false\n- apakah string false dianggap salah saat diuji\n- bagaimana len nol memengaruhi if statement\n- bagaimana python menentukan nilai kebenaran suatu objek\n- bedanya truth value dan nilai boolean apa\n- gimana sih python ngecek true false nya\n- kalo objek punya len nol pasti false kan\n- kenapa 0 0 false tapi 0 0 true\n- kenapa nol dan list kosong itu false\n- kenapa program saya tidak masuk ke if saat variabel adalah none\n- mana yang lebih cepat if x atau if bool x\n- mengapa and mengembalikan operand terakhir\n- mengapa nilai nol dan string kosong bernilai salah\n- mengapa not menghasilkan true padahal string kosong\n- or dan and itu balik nilai aslinya bener nggak\n- perbedaan antara 0 dan false saat diuji\n- perbedaan hasil or antara nilai numerik dan string\n- true false di python itu 1 0 ya\n\nCONTOH GAYA (jangan disalin persis)\n- bedanya for dan while buat perulangan apa ya?\n\nFORMAT OUTPUT\nBalas HANYA JSON valid, tanpa penjelasan dan tanpa markdown:\n{\"queries\":[{\"query\":\"...\",\"category\":\"perbandingan\"}]}",
+      "response": "{\"queries\":[{\"query\":\"apakah perbedaan bilangan bulat nol dan bilangan pecahan nol saat diuji kebenaran\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 1,
+      "usage": {
+        "prompt_tokens": 1070,
+        "completion_tokens": 1899,
+        "total_tokens": 2969
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:14:13+00:00",
+      "duration_s": 47.52
+    }
+  ],
+  "warnings": []
+}

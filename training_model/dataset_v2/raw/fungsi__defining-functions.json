@@ -1,0 +1,67 @@
+{
+  "chapter_slug": "fungsi",
+  "chapter_title": "Fungsi dengan def",
+  "section_id": "defining-functions",
+  "section_title": "Mendefinisikan Fungsi",
+  "label": "fungsi::defining-functions",
+  "url": "/home/materi/fungsi/defining-functions",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana mendefinisikan fungsi menggunakan kata kunci def?",
+      "Apa fungsi dari docstring pada definisi fungsi?",
+      "Kapan argumen default dievaluasi dalam definisi fungsi?",
+      "Mengapa fungsi tanpa pernyataan return mengembalikan None?",
+      "Bagaimana cara mengakses docstring fungsi melalui atribut __doc__?"
+    ],
+    "santai": [
+      "Gimana caranya bikin fungsi pake def?",
+      "Docstring itu buat apa sih di fungsi?",
+      "Kenapa argumen default cuma dicek sekali aja?",
+      "Kalo fungsi ga return apa, hasilnya apa?",
+      "Bisa gak fungsi dipanggil pakai nama lain?"
+    ],
+    "error-based": [
+      "Apa kesalahan umum saat mengubah argumen default mutable?",
+      "Mengapa perubahan pada list default mempengaruhi pemanggilan berikutnya?",
+      "Apa yang terjadi jika positional argument diletakkan setelah keyword argument?",
+      "Kenapa TypeError muncul saat memanggil fungsi tanpa argumen wajib?",
+      "Apa akibat lupa menuliskan tanda dua titik setelah def?"
+    ],
+    "confusion": [
+      "Apakah parameter default dievaluasi setiap kali fungsi dipanggil?",
+      "Bisakah variabel global diubah langsung di dalam fungsi?",
+      "Mengapa fungsi rekursif membuat tabel simbol lokal baru?",
+      "Apa bedanya *args dan **kwargs dalam parameter fungsi?",
+      "Apakah docstring wajib ditulis di setiap fungsi?"
+    ],
+    "perbandingan": [
+      "Apa perbedaan parameter posisional dan keyword argument?",
+      "Mana yang lebih jelas, positional atau keyword argument?",
+      "Kapan sebaiknya menggunakan *args dibanding parameter tetap?",
+      "Apa keuntungan docstring dibanding komentar biasa?",
+      "Perbedaan fungsi yang return nilai dan yang tidak?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 25,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Mendefinisikan Fungsi\nBab 4: Fungsi dengan def\nPoin kunci: Fungsi tanpa return mengembalikan None.; Argumen default dievaluasi sekali saat fungsi didefinisikan, bukan setiap pemanggilan.; Keyword argument membuat pemanggilan lebih terbaca; *args dan **kwargs menampung argumen tak terbatas.; Docstring adalah string pertama di dalam fungsi dan bisa diakses lewat __doc__.\nTujuan bab: Mendefinisikan dan memanggil fungsi dengan def.; Menggunakan parameter posisional, keyword, default, dan variadic.; Memahami return, scope lokal, dan docstring.; Membaca sintaks formal function definitions di language reference.\nRingkasan bab: Belajar mendefinisikan fungsi, memberi parameter, mengembalikan nilai, memakai argumen default dan keyword, serta menulis docstring yang baik.\nMateri: Kita bisa membuat fungsi yang menuliskan deret Fibonacci sampai batas tertentu:\n\nKata kunci `def` memperkenalkan sebuah *definisi* fungsi. Ia harus diikuti nama fungsi dan daftar parameter formal dalam tanda kurung. Pernyataan yang membentuk badan fungsi dimulai pada baris berikutnya, dan harus diindentasi.\n\nPernyataan pertama badan fungsi secara opsional bisa berupa literal string; literal string ini adalah string dokumentasi fungsi, atau *docstring*. (Informasi lebih lanjut tentang docstring bisa ditemukan di bagian String Dokumentasi.) Ada alat yang memakai docstring untuk otomatis menghasilkan dokumentasi daring atau cetak, atau untuk membiarkan pengguna menelusuri kode secara interaktif; merupakan praktik baik untuk menyertakan docstring dalam kode yang kamu tulis, jadi biasakanlah.\n\n*Eksekusi* sebuah fungsi memperkenalkan tabel simbol baru yang dipakai untuk variabel lokal fungsi tersebut. Lebih tepatnya, semua penugasan variabel di dalam fungsi menyimpan nilainya di tabel simbol lokal; sedangkan referensi variabel pertama-tama mencari di tabel simbol lokal, lalu di tabel simbol lokal fungsi yang membungkusnya, lalu di tabel simbol global, dan terakhir di tabel nama bawaan. Jadi, variabel global dan variabel fungsi pembungkus tidak bisa secara langsung diberi nilai di dalam sebuah fungsi (kecuali, untuk variabel global, disebutkan dalam pernyataan `global`, atau, untuk variabel fungsi pembungkus, disebutkan dalam pernyataan `nonlocal`), meskipun keduanya bisa dirujuk.\n\nParameter aktual (argumen) pada pemanggilan fungsi diperkenalkan di tabel simbol lokal fungsi yang dipanggil saat fungsi itu dipanggil; jadi, argumen dilewatkan memakai *call by value* (di mana *value* selalu berupa *referensi* objek, bukan nilai objeknya). Ketika sebuah fungsi memanggil fungsi lain, atau memanggil dirinya sendiri secara rekursif, tabel simbol lokal baru dibuat untuk pemanggilan tersebut.\n\nDefinisi fungsi mengaitkan nama fungsi dengan objek fungsi di tabel simbol saat ini. Interpreter mengenali objek yang ditunjuk nama itu sebagai fungsi buatan pengguna. Nama lain juga bisa menunjuk objek fungsi yang sama dan bisa dipakai untuk mengakses fungsi tersebut:\n\nBerasal dari bahasa lain, kamu mungkin keberatan bahwa `fib` bukan fungsi melainkan prosedur karena tidak mengembalikan nilai. Faktanya, bahkan fungsi tanpa pernyataan `return` tetap mengembalikan nilai, meskipun nilainya membosankan. Nilai itu disebut `None` (nama bawaan). Penulisan nilai `None` biasanya ditekan oleh interpreter jika nilai itu satu-satunya yang ditulis. Kamu bisa melihatnya jika benar-benar ingin memakai `print()`:\n\nMudah untuk menulis fungsi yang mengembalikan daftar bilangan deret Fibonacci, alih-alih mencetaknya:\n\nContoh ini, seperti biasa, memperkenalkan beberapa fitur Python baru:\nContoh kode (konteks, jangan disalin ke pertanyaan):\ndef fib(n):\n    \"\"\"Cetak deret Fibonacci kurang dari n.\"\"\"\n    a, b = 0, 1\n    while a < n:\n        print(a, end=\" \")\n        a, b = b, a + b\n    print()\n\nfib(2000)\n\ndef fib(n):\n    \"\"\"Cetak deret Fibonacci kurang dari n.\"\"\"\n    a, b = 0, 1\n    while a < n:\n        print(a, end=\" \")\n        a, b = b, a + b\n    print()\n\nprint(fib)  # objek fungsi\nf = fib     # beri nama lain untuk fungsi yang sama\nf(100)\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana mendefinisikan fungsi menggunakan kata kunci def?\",\"category\":\"formal\"},{\"query\":\"Apa fungsi dari docstring pada definisi fungsi?\",\"category\":\"formal\"},{\"query\":\"Kapan argumen default dievaluasi dalam definisi fungsi?\",\"category\":\"formal\"},{\"query\":\"Mengapa fungsi tanpa pernyataan return mengembalikan None?\",\"category\":\"formal\"},{\"query\":\"Bagaimana cara mengakses docstring fungsi melalui atribut __doc__?\",\"category\":\"formal\"},{\"query\":\"Gimana caranya bikin fungsi pake def?\",\"category\":\"santai\"},{\"query\":\"Docstring itu buat apa sih di fungsi?\",\"category\":\"santai\"},{\"query\":\"Kenapa argumen default cuma dicek sekali aja?\",\"category\":\"santai\"},{\"query\":\"Kalo fungsi ga return apa, hasilnya apa?\",\"category\":\"santai\"},{\"query\":\"Bisa gak fungsi dipanggil pakai nama lain?\",\"category\":\"santai\"},{\"query\":\"Apa kesalahan umum saat mengubah argumen default mutable?\",\"category\":\"error-based\"},{\"query\":\"Mengapa perubahan pada list default mempengaruhi pemanggilan berikutnya?\",\"category\":\"error-based\"},{\"query\":\"Apa yang terjadi jika positional argument diletakkan setelah keyword argument?\",\"category\":\"error-based\"},{\"query\":\"Kenapa TypeError muncul saat memanggil fungsi tanpa argumen wajib?\",\"category\":\"error-based\"},{\"query\":\"Apa akibat lupa menuliskan tanda dua titik setelah def?\",\"category\":\"error-based\"},{\"query\":\"Apakah parameter default dievaluasi setiap kali fungsi dipanggil?\",\"category\":\"confusion\"},{\"query\":\"Bisakah variabel global diubah langsung di dalam fungsi?\",\"category\":\"confusion\"},{\"query\":\"Mengapa fungsi rekursif membuat tabel simbol lokal baru?\",\"category\":\"confusion\"},{\"query\":\"Apa bedanya *args dan **kwargs dalam parameter fungsi?\",\"category\":\"confusion\"},{\"query\":\"Apakah docstring wajib ditulis di setiap fungsi?\",\"category\":\"confusion\"},{\"query\":\"Apa perbedaan parameter posisional dan keyword argument?\",\"category\":\"perbandingan\"},{\"query\":\"Mana yang lebih jelas, positional atau keyword argument?\",\"category\":\"perbandingan\"},{\"query\":\"Kapan sebaiknya menggunakan *args dibanding parameter tetap?\",\"category\":\"perbandingan\"},{\"query\":\"Apa keuntungan docstring dibanding komentar biasa?\",\"category\":\"perbandingan\"},{\"query\":\"Perbedaan fungsi yang return nilai dan yang tidak?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 1345,
+        "completion_tokens": 1542,
+        "total_tokens": 2887
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:42:34+00:00",
+      "duration_s": 24.03
+    }
+  ],
+  "warnings": []
+}

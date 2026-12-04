@@ -1,0 +1,114 @@
+{
+  "chapter_slug": "list-dan-dictionary",
+  "chapter_title": "List & Dictionary",
+  "section_id": "common-sequence-operations",
+  "section_title": "Operasi Sekuens Umum",
+  "label": "list-dan-dictionary::common-sequence-operations",
+  "url": "/home/materi/list-dan-dictionary/common-sequence-operations",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara menambahkan elemen ke akhir list?",
+      "Apa perbedaan antara method append dan extend?",
+      "Bagaimana mengakses nilai dictionary menggunakan kunci?",
+      "Mengapa sorted mengembalikan list baru tanpa mengubah aslinya?",
+      "Bagaimana cara mengiterasi pasangan kunci dan nilai dictionary?"
+    ],
+    "santai": [
+      "Gimana sih nambahin item ke list?",
+      "Cara ngambil value dari dict pake key gimana?",
+      "Bedanya append ama extend apa aja?",
+      "kok iterator list tetep jalan walau list diubah"
+    ],
+    "error-based": [
+      "Kenapa list saya tetap sama setelah pakai sorted?",
+      "Mengapa error IndexError saat akses indeks negatif?",
+      "Kenapa dictionary tidak menerima key duplikat?",
+      "kenapa iterasi list berhenti tiba-tiba dengan IndexError padahal list tidak kosong"
+    ],
+    "confusion": [
+      "Apakah list dan tuple bisa dibandingkan langsung?",
+      "Mengapa dictionary tidak menjaga urutan elemen?",
+      "Kenapa in dan not in punya prioritas sama?",
+      "Apakah concatenation + pada list membuat list baru?"
+    ],
+    "perbandingan": [
+      "Apa bedanya list mutable dan tuple immutable?",
+      "Mana yang lebih cepat append atau insert di awal?",
+      "Bagaimana perbandingan leksikografis antara dua list?",
+      "apa bedanya penggabungan dan pengulangan pada sekuens"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 18,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Operasi Sekuens Umum\nBab 5: List & Dictionary\nPoin kunci: List bersifat mutable dan berurutan; indeks dimulai dari 0.; Dictionary menyimpan pasangan key-value dan diakses dengan data[key].; Method seperti append() mengubah list di tempat, sedangkan sorted() menghasilkan list baru.; Gunakan items() untuk menelusuri key dan value sekaligus.\nTujuan bab: Membuat, mengubah, dan mengiris list.; Memakai method list seperti append, extend, pop, dan sort.; Menyimpan dan mengambil nilai dari dictionary berdasarkan key.; Menelusuri list dan dictionary dengan pola yang idiomatis.\nRingkasan bab: Kuasai dua struktur data paling sering dipakai: list yang berurutan dan dictionary yang berbasis key-value, lengkap dengan operasi dan teknik iterasi.\nMateri: Operasi pada tabel berikut didukung oleh sebagian besar tipe sekuens, baik mutable maupun immutable. ABC `collections.abc.Sequence` disediakan untuk memudahkan implementasi operasi ini dengan benar pada tipe sekuens buatan sendiri.\n\nTabel ini mendaftar operasi sekuens yang diurutkan berdasarkan prioritas menaik. Dalam tabel, *s* dan *t* adalah sekuens bertipe sama, *n*, *i*, *j*, dan *k* adalah bilangan bulat, dan *x* adalah objek arbitrer yang memenuhi batasan tipe dan nilai yang diberlakukan oleh *s*.\n\nOperasi `in` dan `not in` memiliki prioritas yang sama dengan operasi perbandingan. Operasi `+` (penggabungan) dan `*` (pengulangan) memiliki prioritas yang sama dengan operasi numerik yang bersesuaian.\n\nSekuens bertipe sama juga mendukung perbandingan. Secara khusus, tuple dan list dibandingkan secara leksikografis dengan membandingkan elemen yang bersesuaian. Artinya, agar dianggap sama, setiap elemen harus sama dan kedua sekuens harus bertipe sama serta berpanjang sama. (Untuk detail lengkap, lihat Perbandingan di referensi bahasa.)\n\nIterator maju dan terbalik atas sekuens mutable mengakses nilai memakai indeks. Indeks itu akan terus bergerak maju (atau mundur) bahkan jika sekuens yang mendasarinya dimutasi. Iterator berhenti hanya ketika `IndexError` atau `StopIteration` ditemui (atau ketika indeks turun di bawah nol).\n\nCatatan:\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana cara menambahkan elemen ke akhir list?\",\"category\":\"formal\"},{\"query\":\"Apa perbedaan antara method append dan extend?\",\"category\":\"formal\"},{\"query\":\"Bagaimana mengakses nilai dictionary menggunakan kunci?\",\"category\":\"formal\"},{\"query\":\"Mengapa sorted mengembalikan list baru tanpa mengubah aslinya?\",\"category\":\"formal\"},{\"query\":\"Bagaimana cara mengiterasi pasangan kunci dan nilai dictionary?\",\"category\":\"formal\"},{\"query\":\"Gimana sih nambahin item ke list?\",\"category\":\"santai\"},{\"query\":\"Kenapa sorted() gak ngubah list asli?\",\"category\":\"santai\"},{\"query\":\"Cara ngambil value dari dict pake key gimana?\",\"category\":\"santai\"},{\"query\":\"Bedanya append ama extend apa aja?\",\"category\":\"santai\"},{\"query\":\"Looping dict pake items() itu kayak apa?\",\"category\":\"santai\"},{\"query\":\"Kenapa list saya tetap sama setelah pakai sorted?\",\"category\":\"error-based\"},{\"query\":\"Mengapa error IndexError saat akses indeks negatif?\",\"category\":\"error-based\"},{\"query\":\"Kenapa dictionary tidak menerima key duplikat?\",\"category\":\"error-based\"},{\"query\":\"Kenapa pop() tidak mengembalikan nilai yang dihapus?\",\"category\":\"error-based\"},{\"query\":\"Mengapa extend() menambahkan karakter string bukan elemen?\",\"category\":\"error-based\"},{\"query\":\"Apakah list dan tuple bisa dibandingkan langsung?\",\"category\":\"confusion\"},{\"query\":\"Mengapa dictionary tidak menjaga urutan elemen?\",\"category\":\"confusion\"},{\"query\":\"Apakah method sort() mengembalikan list baru?\",\"category\":\"confusion\"},{\"query\":\"Kenapa in dan not in punya prioritas sama?\",\"category\":\"confusion\"},{\"query\":\"Apakah concatenation + pada list membuat list baru?\",\"category\":\"confusion\"},{\"query\":\"Apa bedanya list mutable dan tuple immutable?\",\"category\":\"perbandingan\"},{\"query\":\"Mana yang lebih cepat append atau insert di awal?\",\"category\":\"perbandingan\"},{\"query\":\"Perbedaan antara keys() dan values() pada dictionary?\",\"category\":\"perbandingan\"},{\"query\":\"Bagaimana perbandingan leksikografis antara dua list?\",\"category\":\"perbandingan\"},{\"query\":\"Apa keuntungan menggunakan items() dibandingkan keys() saja?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 847,
+        "completion_tokens": 2040,
+        "total_tokens": 2887
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T12:04:28+00:00",
+      "duration_s": 34.9
+    },
+    {
+      "category": "santai",
+      "requested": 1,
+      "accepted": 1,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia untuk sistem temu kembali materi Python.\n\nTUGAS\nBuat tepat 1 pertanyaan siswa tentang section materi di bawah ini.\nSemua pertanyaan HARUS kategori \"santai\": pertanyaan sehari-hari dengan bahasa santai/gaul mahasiswa, tetap sopan dan tidak kasar.\n\nKONTEKS MATERI\nSection: Operasi Sekuens Umum\nBab 5: List & Dictionary\nPoin kunci: List bersifat mutable dan berurutan; indeks dimulai dari 0.; Dictionary menyimpan pasangan key-value dan diakses dengan data[key].; Method seperti append() mengubah list di tempat, sedangkan sorted() menghasilkan list baru.; Gunakan items() untuk menelusuri key dan value sekaligus.\nTujuan bab: Membuat, mengubah, dan mengiris list.; Memakai method list seperti append, extend, pop, dan sort.; Menyimpan dan mengambil nilai dari dictionary berdasarkan key.; Menelusuri list dan dictionary dengan pola yang idiomatis.\nRingkasan bab: Kuasai dua struktur data paling sering dipakai: list yang berurutan dan dictionary yang berbasis key-value, lengkap dengan operasi dan teknik iterasi.\nMateri: Operasi pada tabel berikut didukung oleh sebagian besar tipe sekuens, baik mutable maupun immutable. ABC `collections.abc.Sequence` disediakan untuk memudahkan implementasi operasi ini dengan benar pada tipe sekuens buatan sendiri.\n\nTabel ini mendaftar operasi sekuens yang diurutkan berdasarkan prioritas menaik. Dalam tabel, *s* dan *t* adalah sekuens bertipe sama, *n*, *i*, *j*, dan *k* adalah bilangan bulat, dan *x* adalah objek arbitrer yang memenuhi batasan tipe dan nilai yang diberlakukan oleh *s*.\n\nOperasi `in` dan `not in` memiliki prioritas yang sama dengan operasi perbandingan. Operasi `+` (penggabungan) dan `*` (pengulangan) memiliki prioritas yang sama dengan operasi numerik yang bersesuaian.\n\nSekuens bertipe sama juga mendukung perbandingan. Secara khusus, tuple dan list dibandingkan secara leksikografis dengan membandingkan elemen yang bersesuaian. Artinya, agar dianggap sama, setiap elemen harus sama dan kedua sekuens harus bertipe sama serta berpanjang sama. (Untuk detail lengkap, lihat Perbandingan di referensi bahasa.)\n\nIterator maju dan terbalik atas sekuens mutable mengakses nilai memakai indeks. Indeks itu akan terus bergerak maju (atau mundur) bahkan jika sekuens yang mendasarinya dimutasi. Iterator berhenti hanya ketika `IndexError` atau `StopIteration` ditemui (atau ketika indeks turun di bawah nol).\n\nCatatan:\n\nATURAN\n1. Gunakan bahasa Indonesia. Boleh formal atau santai sesuai kategori.\n2. Jangan menulis kode, tanda kurung kurawal, backtick, atau markdown.\n3. Jangan memberi jawaban. Hanya pertanyaan.\n4. Panjang 5-25 kata per pertanyaan.\n5. Jangan menyalin judul section mentah-mentah.\n6. Setiap pertanyaan harus bisa dijawab dari materi di atas.\n7. Gunakan kata-kata siswa, bukan istilah internal dataset.\n8. Variasikan pembuka dan susunan kalimat. Jangan monoton.\n9. Jangan mengulang pertanyaan yang sudah ada.\n10. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz. Fokus pada konsep, bukan potongan kode.\n\nJANGAN membuat pertanyaan yang sama atau mirip dengan daftar berikut:\n- apa bedanya list mutable dan tuple immutable\n- apa perbedaan antara method append dan extend\n- apakah concatenation pada list membuat list baru\n- apakah list dan tuple bisa dibandingkan langsung\n- bagaimana cara menambahkan elemen ke akhir list\n- bagaimana cara mengiterasi pasangan kunci dan nilai dictionary\n- bagaimana mengakses nilai dictionary menggunakan kunci\n- bagaimana perbandingan leksikografis antara dua list\n- bedanya append ama extend apa aja\n- cara ngambil value dari dict pake key gimana\n- gimana sih nambahin item ke list\n- kenapa dictionary tidak menerima key duplikat\n- kenapa in dan not in punya prioritas sama\n- kenapa list saya tetap sama setelah pakai sorted\n- mana yang lebih cepat append atau insert di awal\n- mengapa dictionary tidak menjaga urutan elemen\n- mengapa error indexerror saat akses indeks negatif\n- mengapa sorted mengembalikan list baru tanpa mengubah aslinya\n\nCONTOH GAYA (jangan disalin persis)\n- gimana sih cara pakai if biar programnya nggak jalan terus?\n\nFORMAT OUTPUT\nBalas HANYA JSON valid, tanpa penjelasan dan tanpa markdown:\n{\"queries\":[{\"query\":\"...\",\"category\":\"santai\"}]}",
+      "response": "{\"queries\":[{\"query\":\"kok iterator list tetep jalan walau list diubah\",\"category\":\"santai\"}]}",
+      "parsed_count": 1,
+      "usage": {
+        "prompt_tokens": 1177,
+        "completion_tokens": 528,
+        "total_tokens": 1705
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T12:04:41+00:00",
+      "duration_s": 13.69
+    },
+    {
+      "category": "error-based",
+      "requested": 1,
+      "accepted": 1,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia untuk sistem temu kembali materi Python.\n\nTUGAS\nBuat tepat 1 pertanyaan siswa tentang section materi di bawah ini.\nSemua pertanyaan HARUS kategori \"error-based\": siswa mengalami error, hasil salah, atau program tidak jalan, lalu bertanya penyebabnya.\n\nKONTEKS MATERI\nSection: Operasi Sekuens Umum\nBab 5: List & Dictionary\nPoin kunci: List bersifat mutable dan berurutan; indeks dimulai dari 0.; Dictionary menyimpan pasangan key-value dan diakses dengan data[key].; Method seperti append() mengubah list di tempat, sedangkan sorted() menghasilkan list baru.; Gunakan items() untuk menelusuri key dan value sekaligus.\nTujuan bab: Membuat, mengubah, dan mengiris list.; Memakai method list seperti append, extend, pop, dan sort.; Menyimpan dan mengambil nilai dari dictionary berdasarkan key.; Menelusuri list dan dictionary dengan pola yang idiomatis.\nRingkasan bab: Kuasai dua struktur data paling sering dipakai: list yang berurutan dan dictionary yang berbasis key-value, lengkap dengan operasi dan teknik iterasi.\nMateri: Operasi pada tabel berikut didukung oleh sebagian besar tipe sekuens, baik mutable maupun immutable. ABC `collections.abc.Sequence` disediakan untuk memudahkan implementasi operasi ini dengan benar pada tipe sekuens buatan sendiri.\n\nTabel ini mendaftar operasi sekuens yang diurutkan berdasarkan prioritas menaik. Dalam tabel, *s* dan *t* adalah sekuens bertipe sama, *n*, *i*, *j*, dan *k* adalah bilangan bulat, dan *x* adalah objek arbitrer yang memenuhi batasan tipe dan nilai yang diberlakukan oleh *s*.\n\nOperasi `in` dan `not in` memiliki prioritas yang sama dengan operasi perbandingan. Operasi `+` (penggabungan) dan `*` (pengulangan) memiliki prioritas yang sama dengan operasi numerik yang bersesuaian.\n\nSekuens bertipe sama juga mendukung perbandingan. Secara khusus, tuple dan list dibandingkan secara leksikografis dengan membandingkan elemen yang bersesuaian. Artinya, agar dianggap sama, setiap elemen harus sama dan kedua sekuens harus bertipe sama serta berpanjang sama. (Untuk detail lengkap, lihat Perbandingan di referensi bahasa.)\n\nIterator maju dan terbalik atas sekuens mutable mengakses nilai memakai indeks. Indeks itu akan terus bergerak maju (atau mundur) bahkan jika sekuens yang mendasarinya dimutasi. Iterator berhenti hanya ketika `IndexError` atau `StopIteration` ditemui (atau ketika indeks turun di bawah nol).\n\nCatatan:\n\nATURAN\n1. Gunakan bahasa Indonesia. Boleh formal atau santai sesuai kategori.\n2. Jangan menulis kode, tanda kurung kurawal, backtick, atau markdown.\n3. Jangan memberi jawaban. Hanya pertanyaan.\n4. Panjang 5-25 kata per pertanyaan.\n5. Jangan menyalin judul section mentah-mentah.\n6. Setiap pertanyaan harus bisa dijawab dari materi di atas.\n7. Gunakan kata-kata siswa, bukan istilah internal dataset.\n8. Variasikan pembuka dan susunan kalimat. Jangan monoton.\n9. Jangan mengulang pertanyaan yang sudah ada.\n10. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz. Fokus pada konsep, bukan potongan kode.\n\nJANGAN membuat pertanyaan yang sama atau mirip dengan daftar berikut:\n- apa bedanya list mutable dan tuple immutable\n- apa perbedaan antara method append dan extend\n- apakah concatenation pada list membuat list baru\n- apakah list dan tuple bisa dibandingkan langsung\n- bagaimana cara menambahkan elemen ke akhir list\n- bagaimana cara mengiterasi pasangan kunci dan nilai dictionary\n- bagaimana mengakses nilai dictionary menggunakan kunci\n- bagaimana perbandingan leksikografis antara dua list\n- bedanya append ama extend apa aja\n- cara ngambil value dari dict pake key gimana\n- gimana sih nambahin item ke list\n- kenapa dictionary tidak menerima key duplikat\n- kenapa in dan not in punya prioritas sama\n- kenapa list saya tetap sama setelah pakai sorted\n- kok iterator list tetep jalan walau list diubah\n- mana yang lebih cepat append atau insert di awal\n- mengapa dictionary tidak menjaga urutan elemen\n- mengapa error indexerror saat akses indeks negatif\n- mengapa sorted mengembalikan list baru tanpa mengubah aslinya\n\nCONTOH GAYA (jangan disalin persis)\n- punya saya error IndentationError padahal sudah pakai if, kenapa ya?\n\nFORMAT OUTPUT\nBalas HANYA JSON valid, tanpa penjelasan dan tanpa markdown:\n{\"queries\":[{\"query\":\"...\",\"category\":\"error-based\"}]}",
+      "response": "{\"queries\":[{\"query\":\"kenapa iterasi list berhenti tiba-tiba dengan IndexError padahal list tidak kosong\",\"category\":\"error-based\"}]}",
+      "parsed_count": 1,
+      "usage": {
+        "prompt_tokens": 1184,
+        "completion_tokens": 606,
+        "total_tokens": 1790
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T12:05:18+00:00",
+      "duration_s": 36.3
+    },
+    {
+      "category": "perbandingan",
+      "requested": 1,
+      "accepted": 1,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia untuk sistem temu kembali materi Python.\n\nTUGAS\nBuat tepat 1 pertanyaan siswa tentang section materi di bawah ini.\nSemua pertanyaan HARUS kategori \"perbandingan\": siswa membandingkan dua konsep, fitur, atau cara yang mirip dan ingin tahu bedanya.\n\nKONTEKS MATERI\nSection: Operasi Sekuens Umum\nBab 5: List & Dictionary\nPoin kunci: List bersifat mutable dan berurutan; indeks dimulai dari 0.; Dictionary menyimpan pasangan key-value dan diakses dengan data[key].; Method seperti append() mengubah list di tempat, sedangkan sorted() menghasilkan list baru.; Gunakan items() untuk menelusuri key dan value sekaligus.\nTujuan bab: Membuat, mengubah, dan mengiris list.; Memakai method list seperti append, extend, pop, dan sort.; Menyimpan dan mengambil nilai dari dictionary berdasarkan key.; Menelusuri list dan dictionary dengan pola yang idiomatis.\nRingkasan bab: Kuasai dua struktur data paling sering dipakai: list yang berurutan dan dictionary yang berbasis key-value, lengkap dengan operasi dan teknik iterasi.\nMateri: Operasi pada tabel berikut didukung oleh sebagian besar tipe sekuens, baik mutable maupun immutable. ABC `collections.abc.Sequence` disediakan untuk memudahkan implementasi operasi ini dengan benar pada tipe sekuens buatan sendiri.\n\nTabel ini mendaftar operasi sekuens yang diurutkan berdasarkan prioritas menaik. Dalam tabel, *s* dan *t* adalah sekuens bertipe sama, *n*, *i*, *j*, dan *k* adalah bilangan bulat, dan *x* adalah objek arbitrer yang memenuhi batasan tipe dan nilai yang diberlakukan oleh *s*.\n\nOperasi `in` dan `not in` memiliki prioritas yang sama dengan operasi perbandingan. Operasi `+` (penggabungan) dan `*` (pengulangan) memiliki prioritas yang sama dengan operasi numerik yang bersesuaian.\n\nSekuens bertipe sama juga mendukung perbandingan. Secara khusus, tuple dan list dibandingkan secara leksikografis dengan membandingkan elemen yang bersesuaian. Artinya, agar dianggap sama, setiap elemen harus sama dan kedua sekuens harus bertipe sama serta berpanjang sama. (Untuk detail lengkap, lihat Perbandingan di referensi bahasa.)\n\nIterator maju dan terbalik atas sekuens mutable mengakses nilai memakai indeks. Indeks itu akan terus bergerak maju (atau mundur) bahkan jika sekuens yang mendasarinya dimutasi. Iterator berhenti hanya ketika `IndexError` atau `StopIteration` ditemui (atau ketika indeks turun di bawah nol).\n\nCatatan:\n\nATURAN\n1. Gunakan bahasa Indonesia. Boleh formal atau santai sesuai kategori.\n2. Jangan menulis kode, tanda kurung kurawal, backtick, atau markdown.\n3. Jangan memberi jawaban. Hanya pertanyaan.\n4. Panjang 5-25 kata per pertanyaan.\n5. Jangan menyalin judul section mentah-mentah.\n6. Setiap pertanyaan harus bisa dijawab dari materi di atas.\n7. Gunakan kata-kata siswa, bukan istilah internal dataset.\n8. Variasikan pembuka dan susunan kalimat. Jangan monoton.\n9. Jangan mengulang pertanyaan yang sudah ada.\n10. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz. Fokus pada konsep, bukan potongan kode.\n\nJANGAN membuat pertanyaan yang sama atau mirip dengan daftar berikut:\n- apa bedanya list mutable dan tuple immutable\n- apa perbedaan antara method append dan extend\n- apakah concatenation pada list membuat list baru\n- apakah list dan tuple bisa dibandingkan langsung\n- bagaimana cara menambahkan elemen ke akhir list\n- bagaimana cara mengiterasi pasangan kunci dan nilai dictionary\n- bagaimana mengakses nilai dictionary menggunakan kunci\n- bagaimana perbandingan leksikografis antara dua list\n- bedanya append ama extend apa aja\n- cara ngambil value dari dict pake key gimana\n- gimana sih nambahin item ke list\n- kenapa dictionary tidak menerima key duplikat\n- kenapa in dan not in punya prioritas sama\n- kenapa iterasi list berhenti tiba tiba dengan indexerror padahal list tidak kosong\n- kenapa list saya tetap sama setelah pakai sorted\n- kok iterator list tetep jalan walau list diubah\n- mana yang lebih cepat append atau insert di awal\n- mengapa dictionary tidak menjaga urutan elemen\n- mengapa error indexerror saat akses indeks negatif\n- mengapa sorted mengembalikan list baru tanpa mengubah aslinya\n\nCONTOH GAYA (jangan disalin persis)\n- bedanya for dan while buat perulangan apa ya?\n\nFORMAT OUTPUT\nBalas HANYA JSON valid, tanpa penjelasan dan tanpa markdown:\n{\"queries\":[{\"query\":\"...\",\"category\":\"perbandingan\"}]}",
+      "response": "{\"queries\":[{\"query\":\"apa bedanya penggabungan dan pengulangan pada sekuens\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 1,
+      "usage": {
+        "prompt_tokens": 1207,
+        "completion_tokens": 1497,
+        "total_tokens": 2704
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T12:06:12+00:00",
+      "duration_s": 54.8
+    }
+  ],
+  "warnings": []
+}

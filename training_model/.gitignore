@@ -1,0 +1,13 @@
+# Environment & secret
+.venv/
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Model besar (simpan di lokal, jangan commit)
+output_artifacts/finetuned_sbert/
+output_artifacts/*.npy
+
+# Cache mentah tetap disimpan untuk reproducibility;
+# hapus manual jika repo terlalu besar.

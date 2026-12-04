@@ -1,0 +1,66 @@
+{
+  "chapter_slug": "percabangan",
+  "chapter_title": "Percabangan if / elif / else",
+  "section_id": "conditional-expressions",
+  "section_title": "Ekspresi kondisional",
+  "label": "percabangan::conditional-expressions",
+  "url": "/home/materi/percabangan/conditional-expressions",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana urutan evaluasi ekspresi kondisional x if C else y dalam Python?",
+      "Apa perbedaan utama antara blok if dan ekspresi kondisional ternary?",
+      "Mengapa indentasi bersifat krusial dalam struktur percabangan Python?",
+      "Bagaimana Python mengevaluasi truth value pada kondisi if bukan literal boolean?",
+      "Apa fungsi kata kunci pass di dalam blok percabangan kosong?"
+    ],
+    "santai": [
+      "Kenapa if di Python nggak pake kurung kurawal sih?",
+      "Gimana caranya bikin if satu baris biar gak ribet?",
+      "Kenapa elif cuma jalan kalo if sebelumnya salah?",
+      "Bisa nggak gabungin bandingin kayak 0 < x < 10 tanpa and?",
+      "pass itu buat apa aja sih kalo if nya mau dikosongin?"
+    ],
+    "error-based": [
+      "Kenapa kode if x = 5: error syntax di Python?",
+      "Apa yang salah jika indentasi else tidak sejajar dengan if?",
+      "Mengapa x if y else tanpa nilai akhir menyebabkan SyntaxError?",
+      "Kenapa rantai perbandingan 10 < x > 5 bisa salah logika?",
+      "Apa penyebab IndentationError pada blok elif di tengah kode?"
+    ],
+    "confusion": [
+      "Apakah elif dievaluasi meski if sebelumnya sudah benar?",
+      "Benarkah 0 < x < 10 sama persis dengan 0 < x and x < 10?",
+      "Mengapa nilai if kondisi tanpa else tidak boleh dipakai?",
+      "Apakah variabel di blok if bisa diakses di luar bloknya?"
+    ],
+    "perbandingan": [
+      "Apa bedanya if-else blok dengan ekspresi ternary x if C else y?",
+      "Mana yang lebih efisien: if-elif bersarang atau rantai perbandingan?",
+      "Bedakan fungsi pass dan continue dalam konteks percabangan.",
+      "Perbedaan evaluasi and/or versus rantai operator perbandingan.",
+      "Kapan sebaiknya pakai if multibaris dibanding ekspresi kondisional?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 24,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Ekspresi kondisional\nBab 2: Percabangan if / elif / else\nPoin kunci: Kondisi if dievaluasi berdasarkan truth value, bukan hanya True/False literal.; elif memeriksa kondisi berikutnya hanya jika kondisi sebelumnya gagal.; Blok kode ditentukan oleh indentasi, bukan kurung kurawal.; Operator perbandingan bisa dirangkai: 0 < x < 10 sama dengan 0 < x and x < 10.; Ekspresi x if kondisi else y memilih satu nilai tanpa menulis blok if.; pass berguna saat sebuah cabang belum ingin diisi implementasinya.\nTujuan bab: Menulis percabangan dengan if, elif, dan else.; Memahami peran indentasi sebagai penanda blok kode.; Menggabungkan kondisi dengan operator perbandingan dan boolean.; Membaca ekspresi kondisional (x if kondisi else y) serta urutan evaluasinya.; Mengenali sintaks formal pernyataan if di Python.\nRingkasan bab: Pelajari cara menjalankan blok kode hanya ketika kondisi terpenuhi, menangani beberapa kemungkinan, menggabungkan perbandingan dengan operator boolean, dan membaca sintaks resminya.\nMateri: Ekspresi kondisional (kadang disebut 'operator ternary') memiliki prioritas terendah dari semua operasi Python.\n\nEkspresi `x if C else y` pertama-tama mengevaluasi kondisi, *C*, bukan *x*. Jika *C* benar, *x* dievaluasi dan nilainya dikembalikan; jika tidak, *y* dievaluasi dan nilainya dikembalikan.\n\nLihat **PEP 308** untuk detail lebih lanjut tentang ekspresi kondisional.\nContoh kode (konteks, jangan disalin ke pertanyaan):\n# Bentuk umum: nilai_jika_benar if kondisi else nilai_jika_salah\nnilai = 75\nstatus = \"Lulus\" if nilai >= 70 else \"Belum lulus\"\nprint(status)\n\nangka = 10\nhasil = \"genap\" if angka % 2 == 0 else \"ganjil\"\nprint(hasil)\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana urutan evaluasi ekspresi kondisional x if C else y dalam Python?\",\"category\":\"formal\"},{\"query\":\"Apa perbedaan utama antara blok if dan ekspresi kondisional ternary?\",\"category\":\"formal\"},{\"query\":\"Mengapa indentasi bersifat krusial dalam struktur percabangan Python?\",\"category\":\"formal\"},{\"query\":\"Bagaimana Python mengevaluasi truth value pada kondisi if bukan literal boolean?\",\"category\":\"formal\"},{\"query\":\"Apa fungsi kata kunci pass di dalam blok percabangan kosong?\",\"category\":\"formal\"},{\"query\":\"Kenapa if di Python nggak pake kurung kurawal sih?\",\"category\":\"santai\"},{\"query\":\"Gimana caranya bikin if satu baris biar gak ribet?\",\"category\":\"santai\"},{\"query\":\"Kenapa elif cuma jalan kalo if sebelumnya salah?\",\"category\":\"santai\"},{\"query\":\"Bisa nggak gabungin bandingin kayak 0 < x < 10 tanpa and?\",\"category\":\"santai\"},{\"query\":\"pass itu buat apa aja sih kalo if nya mau dikosongin?\",\"category\":\"santai\"},{\"query\":\"Kenapa kode if x = 5: error syntax di Python?\",\"category\":\"error-based\"},{\"query\":\"Apa yang salah jika indentasi else tidak sejajar dengan if?\",\"category\":\"error-based\"},{\"query\":\"Mengapa x if y else tanpa nilai akhir menyebabkan SyntaxError?\",\"category\":\"error-based\"},{\"query\":\"Kenapa rantai perbandingan 10 < x > 5 bisa salah logika?\",\"category\":\"error-based\"},{\"query\":\"Apa penyebab IndentationError pada blok elif di tengah kode?\",\"category\":\"error-based\"},{\"query\":\"Apakah elif dievaluasi meski if sebelumnya sudah benar?\",\"category\":\"confusion\"},{\"query\":\"Benarkah 0 < x < 10 sama persis dengan 0 < x and x < 10?\",\"category\":\"confusion\"},{\"query\":\"Mengapa nilai if kondisi tanpa else tidak boleh dipakai?\",\"category\":\"confusion\"},{\"query\":\"Apakah variabel di blok if bisa diakses di luar bloknya?\",\"category\":\"confusion\"},{\"query\":\"Kapan ekspresi x dievaluasi dalam x if C else y?\",\"category\":\"confusion\"},{\"query\":\"Apa bedanya if-else blok dengan ekspresi ternary x if C else y?\",\"category\":\"perbandingan\"},{\"query\":\"Mana yang lebih efisien: if-elif bersarang atau rantai perbandingan?\",\"category\":\"perbandingan\"},{\"query\":\"Bedakan fungsi pass dan continue dalam konteks percabangan.\",\"category\":\"perbandingan\"},{\"query\":\"Perbedaan evaluasi and/or versus rantai operator perbandingan.\",\"category\":\"perbandingan\"},{\"query\":\"Kapan sebaiknya pakai if multibaris dibanding ekspresi kondisional?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 786,
+        "completion_tokens": 2867,
+        "total_tokens": 3653
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:34:16+00:00",
+      "duration_s": 59.41
+    }
+  ],
+  "warnings": []
+}

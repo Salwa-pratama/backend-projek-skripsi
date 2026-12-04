@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "endpoint": "https://crowllm.com/v1/chat/completions",
+  "seed": 42,
+  "corpus_dir": "/media/pratama/Data/Other/SELURUH FILE PERKULIAHAN/SKRIPSI/projek3/frontend/content/corpus",
+  "sections": 31,
+  "candidates": 719,
+  "selected": 620,
+  "dropped_duplicates": [
+    {
+      "query": "Saya bingung, kapan harus pakai for dan kapan pakai while?",
+      "category": "confusion",
+      "chapter_slug": "perulangan",
+      "chapter_title": "Perulangan for & while",
+      "chapter_order": 3,
+      "section_id": "the-for-statement",
+      "section_title": "Pernyataan for",
+      "label": "perulangan::the-for-statement",
+      "url": "/home/materi/perulangan/the-for-statement",
+      "doc_url": "https://docs.python.org/3.13/reference/compound_stmts.html#the-for-statement",
+      "source": "llm-assisted-synthetic",
+      "model": "nemotron-3-ultra-550b-a55b:free",
+      "generated_at": "2026-12-03T12:41:16+00:00",
+      "duplicate_of_label": "perulangan::first-steps-towards-programming"
+    },
+    {
+      "query": "Apa yang terjadi jika positional argument diletakkan setelah keyword argument?",
+      "category": "error-based",
+      "chapter_slug": "fungsi",
+      "chapter_title": "Fungsi dengan def",
+      "chapter_order": 4,
+      "section_id": "more-on-defining-functions",
+      "section_title": "Lebih Lanjut tentang Mendefinisikan Fungsi",
+      "label": "fungsi::more-on-defining-functions",
+      "url": "/home/materi/fungsi/more-on-defining-functions",
+      "doc_url": "https://docs.python.org/3.13/tutorial/controlflow.html#more-on-defining-functions",
+      "source": "llm-assisted-synthetic",
+      "model": "nemotron-3-ultra-550b-a55b:free",
+      "generated_at": "2026-12-03T12:41:16+00:00",
+      "duplicate_of_label": "fungsi::defining-functions"
+    }
+  ],
+  "dropped_duplicate_count": 2,
+  "missing_quota_before_topup": 0,
+  "final_missing": {},
+  "total_calls": 58,
+  "successful_calls": 58,
+  "failed_calls": 0,
+  "sections_with_warnings": 0,
+  "warnings": []
+}

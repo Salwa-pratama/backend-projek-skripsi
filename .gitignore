@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+instance/
+*.sqlite3
+*.db
+
+# artefak model besar tidak perlu masuk repo backend
+training_model/.venv/
+training_model/output_artifacts/*.npy

@@ -1,0 +1,67 @@
+{
+  "chapter_slug": "perulangan",
+  "chapter_title": "Perulangan for & while",
+  "section_id": "for-statements",
+  "section_title": "Pernyataan for",
+  "label": "perulangan::for-statements",
+  "url": "/home/materi/perulangan/for-statements",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara mengiterasi setiap elemen dalam daftar menggunakan pernyataan for?",
+      "Apa perbedaan antara perulangan for dan while dalam Python?",
+      "Kapan sebaiknya menggunakan fungsi range dengan parameter start, stop, dan step?",
+      "Mengapa pernyataan else pada loop dieksekusi hanya jika tidak ada break?",
+      "Bagaimana menghindari kesalahan saat mengubah koleksi yang sedang diiterasi?"
+    ],
+    "santai": [
+      "Gimana sih cara looping lewat list pakai for?",
+      "Kalo while terus true, kapan berhentinya?",
+      "Range itu stop nya gak ikut ya?",
+      "Break dan continue bedanya apa sih?",
+      "Loop else jalan kalo gak ada break, bener?"
+    ],
+    "error-based": [
+      "Mengapa kode error saat menghapus item dari dict saat looping?",
+      "Apa penyebab infinite loop pada while tanpa perubahan kondisi?",
+      "Kenapa continue tidak melompati sisa blok setelahnya?",
+      "Mengapa else loop tidak jalan walaupun loop selesai normal?",
+      "Apa kesalahan umum saat menggunakan range dengan step negatif?"
+    ],
+    "confusion": [
+      "Apakah for bisa menggantikan while dalam semua kasus?",
+      "Mengapa iterasi string dengan for menghasilkan karakter per karakter?",
+      "Bagaimana cara membuat loop yang berhenti di tengah pakai break?",
+      "Apakah else pada for berjalan setelah continue?",
+      "Kenapa range(5) menghasilkan 0 sampai 4 bukan 5?"
+    ],
+    "perbandingan": [
+      "Kapan lebih efisien menggunakan for dibanding while?",
+      "Apa keuntungan range dibanding manual increment di while?",
+      "Break vs return dalam fungsi yang mengandung loop, mana dipakai?",
+      "Continue dan pass bedanya apa saat ingin skip iterasi?",
+      "For-else versus while-else, apakah perilaku sama?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 25,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Pernyataan for\nBab 3: Perulangan for & while\nPoin kunci: for menelusuri item dari sebuah iterable; while mengulang selama kondisi truthy.; range(start, stop, step) tidak memasukkan nilai stop.; break keluar dari loop terdekat; continue langsung ke iterasi berikutnya.; else pada loop berjalan jika loop selesai tanpa break.\nTujuan bab: Membedakan kapan memakai for dan kapan memakai while.; Menggunakan range() untuk membuat urutan angka.; Menghentikan atau melewati iterasi dengan break dan continue.; Memahami else pada loop dan sintaks resmi while/for.\nRingkasan bab: Dari while untuk mengulang selama kondisi benar, for untuk menelusuri urutan, range() untuk membangkitkan angka, sampai break, continue, dan else pada loop.\nMateri: Pernyataan `for` di Python sedikit berbeda dari yang mungkin biasa kamu pakai di C atau Pascal. Alih-alih selalu mengiterasi progresi aritmetika bilangan (seperti di Pascal), atau memberi pengguna kemampuan menentukan langkah iterasi sekaligus kondisi berhenti (seperti di C), pernyataan `for` Python mengiterasi item dari sekuens apa pun (list atau string), sesuai urutan kemunculannya di sekuens. Sebagai contoh (tanpa maksud bermain kata):\n\nKode yang mengubah koleksi sambil mengiterasi koleksi yang sama bisa sulit ditulis dengan benar. Biasanya lebih mudah melakukan perulangan pada salinan koleksi atau membuat koleksi baru:\nContoh kode (konteks, jangan disalin ke pertanyaan):\n# Ukur beberapa string\nkata_kata = [\"kucing\", \"jendela\", \"meja\"]\n\nfor kata in kata_kata:\n    print(kata, len(kata))\n\n# Buat koleksi contoh\npengguna = {\"Hans\": \"aktif\", \"Éléonore\": \"nonaktif\", \"景太郎\": \"aktif\"}\n\n# Strategi: iterasi atas salinan\nfor nama, status in pengguna.copy().items():\n    if status == \"nonaktif\":\n        del pengguna[nama]\n\n# Strategi: buat koleksi baru\npengguna_aktif = {}\nfor nama, status in pengguna.items():\n    if status == \"aktif\":\n        pengguna_aktif[nama] = status\n\nprint(pengguna)\nprint(pengguna_aktif)\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\n  \"queries\": [\n    {\n      \"query\": \"Bagaimana cara mengiterasi setiap elemen dalam daftar menggunakan pernyataan for?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Apa perbedaan antara perulangan for dan while dalam Python?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Kapan sebaiknya menggunakan fungsi range dengan parameter start, stop, dan step?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Mengapa pernyataan else pada loop dieksekusi hanya jika tidak ada break?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Bagaimana menghindari kesalahan saat mengubah koleksi yang sedang diiterasi?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Gimana sih cara looping lewat list pakai for?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Kalo while terus true, kapan berhentinya?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Range itu stop nya gak ikut ya?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Break dan continue bedanya apa sih?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Loop else jalan kalo gak ada break, bener?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Mengapa kode error saat menghapus item dari dict saat looping?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Apa penyebab infinite loop pada while tanpa perubahan kondisi?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Kenapa continue tidak melompati sisa blok setelahnya?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Mengapa else loop tidak jalan walaupun loop selesai normal?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Apa kesalahan umum saat menggunakan range dengan step negatif?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Apakah for bisa menggantikan while dalam semua kasus?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Mengapa iterasi string dengan for menghasilkan karakter per karakter?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Bagaimana cara membuat loop yang berhenti di tengah pakai break?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Apakah else pada for berjalan setelah continue?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Kenapa range(5) menghasilkan 0 sampai 4 bukan 5?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Kapan lebih efisien menggunakan for dibanding while?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Apa keuntungan range dibanding manual increment di while?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Break vs return dalam fungsi yang mengandung loop, mana dipakai?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Continue dan pass bedanya apa saat ingin skip iterasi?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"For-else versus while-else, apakah perilaku sama?\",\n      \"category\": \"perbandingan\"\n    }\n  ]\n}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 845,
+        "completion_tokens": 2413,
+        "total_tokens": 3258
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:36:58+00:00",
+      "duration_s": 47.18
+    }
+  ],
+  "warnings": []
+}

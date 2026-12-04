@@ -1,0 +1,67 @@
+{
+  "chapter_slug": "perulangan",
+  "chapter_title": "Perulangan for & while",
+  "section_id": "break-and-continue-statements",
+  "section_title": "Pernyataan break dan continue",
+  "label": "perulangan::break-and-continue-statements",
+  "url": "/home/materi/perulangan/break-and-continue-statements",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana pernyataan break mempengaruhi eksekusi perulangan terdekat?",
+      "Apa fungsi continue dalam mengontrol alur iterasi perulangan?",
+      "Kapan sebaiknya menggunakan break dibandingkan continue dalam perulangan?",
+      "Apakah pernyataan else pada perulangan dieksekusi setelah break?",
+      "Mengapa break hanya keluar dari perulangan terdekat yang membungkusnya?"
+    ],
+    "santai": [
+      "Break tuh buat keluar loop ya, gak ke loop luar?",
+      "Continue kayak nyuruh loop lanjut ke putaran berikutnya aja kan?",
+      "Kalo pake break di while, loop berhenti total gak sih?",
+      "Else di for jalan kalo gak ada break, bener nggak?",
+      "Continue cocok buat skip iterasi tertentu tanpa hentikan loop ya?"
+    ],
+    "error-based": [
+      "Mengapa program error jika break diletakkan di luar perulangan?",
+      "Apa yang terjadi jika continue digunakan di luar loop?",
+      "Kenapa SyntaxError muncul saat break tanpa perulangan yang membungkus?",
+      "Bagaimana mengatasi error continue pada blok kode non-loop?",
+      "Apakah break di dalam fungsi tapi di luar loop menyebabkan error?"
+    ],
+    "confusion": [
+      "Apakah continue membuat perulangan berhenti sejenak sebelum lanjut?",
+      "Mengapa else pada while tidak jalan setelah break dipanggil?",
+      "Apakah break di nested loop keluar dari semua level?",
+      "Kenapa continue tidak mempengaruhi iterasi luar dalam nested loop?",
+      "Apakah else loop dieksekusi jika continue terjadi di iterasi terakhir?"
+    ],
+    "perbandingan": [
+      "Perbedaan break dan continue dalam mengontrol alur perulangan apa?",
+      "Kapan lebih baik pakai for dengan break daripada while?",
+      "Apakah continue pada for sama efeknya dengan continue pada while?",
+      "Mana yang lebih efisien: break di awal loop atau akhir?",
+      "Bagaimana else loop berperilaku berbeda antara for dan while?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 25,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Pernyataan break dan continue\nBab 3: Perulangan for & while\nPoin kunci: for menelusuri item dari sebuah iterable; while mengulang selama kondisi truthy.; range(start, stop, step) tidak memasukkan nilai stop.; break keluar dari loop terdekat; continue langsung ke iterasi berikutnya.; else pada loop berjalan jika loop selesai tanpa break.\nTujuan bab: Membedakan kapan memakai for dan kapan memakai while.; Menggunakan range() untuk membuat urutan angka.; Menghentikan atau melewati iterasi dengan break dan continue.; Memahami else pada loop dan sintaks resmi while/for.\nRingkasan bab: Dari while untuk mengulang selama kondisi benar, for untuk menelusuri urutan, range() untuk membangkitkan angka, sampai break, continue, dan else pada loop.\nMateri: Pernyataan `break` keluar dari perulangan `for` atau `while` terdekat yang membungkusnya:\n\nPernyataan `continue` melanjutkan ke iterasi berikutnya dari perulangan:\nContoh kode (konteks, jangan disalin ke pertanyaan):\nfor n in range(2, 10):\n    for x in range(2, n):\n        if n % x == 0:\n            print(f\"{n} = {x} * {n // x}\")\n            break\n\nfor num in range(2, 10):\n    if num % 2 == 0:\n        print(f\"Menemukan bilangan genap {num}\")\n        continue\n    print(f\"Menemukan bilangan ganjil {num}\")\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana pernyataan break mempengaruhi eksekusi perulangan terdekat?\",\"category\":\"formal\"},{\"query\":\"Apa fungsi continue dalam mengontrol alur iterasi perulangan?\",\"category\":\"formal\"},{\"query\":\"Kapan sebaiknya menggunakan break dibandingkan continue dalam perulangan?\",\"category\":\"formal\"},{\"query\":\"Apakah pernyataan else pada perulangan dieksekusi setelah break?\",\"category\":\"formal\"},{\"query\":\"Mengapa break hanya keluar dari perulangan terdekat yang membungkusnya?\",\"category\":\"formal\"},{\"query\":\"Break tuh buat keluar loop ya, gak ke loop luar?\",\"category\":\"santai\"},{\"query\":\"Continue kayak nyuruh loop lanjut ke putaran berikutnya aja kan?\",\"category\":\"santai\"},{\"query\":\"Kalo pake break di while, loop berhenti total gak sih?\",\"category\":\"santai\"},{\"query\":\"Else di for jalan kalo gak ada break, bener nggak?\",\"category\":\"santai\"},{\"query\":\"Continue cocok buat skip iterasi tertentu tanpa hentikan loop ya?\",\"category\":\"santai\"},{\"query\":\"Mengapa program error jika break diletakkan di luar perulangan?\",\"category\":\"error-based\"},{\"query\":\"Apa yang terjadi jika continue digunakan di luar loop?\",\"category\":\"error-based\"},{\"query\":\"Kenapa SyntaxError muncul saat break tanpa perulangan yang membungkus?\",\"category\":\"error-based\"},{\"query\":\"Bagaimana mengatasi error continue pada blok kode non-loop?\",\"category\":\"error-based\"},{\"query\":\"Apakah break di dalam fungsi tapi di luar loop menyebabkan error?\",\"category\":\"error-based\"},{\"query\":\"Apakah continue membuat perulangan berhenti sejenak sebelum lanjut?\",\"category\":\"confusion\"},{\"query\":\"Mengapa else pada while tidak jalan setelah break dipanggil?\",\"category\":\"confusion\"},{\"query\":\"Apakah break di nested loop keluar dari semua level?\",\"category\":\"confusion\"},{\"query\":\"Kenapa continue tidak mempengaruhi iterasi luar dalam nested loop?\",\"category\":\"confusion\"},{\"query\":\"Apakah else loop dieksekusi jika continue terjadi di iterasi terakhir?\",\"category\":\"confusion\"},{\"query\":\"Perbedaan break dan continue dalam mengontrol alur perulangan apa?\",\"category\":\"perbandingan\"},{\"query\":\"Kapan lebih baik pakai for dengan break daripada while?\",\"category\":\"perbandingan\"},{\"query\":\"Apakah continue pada for sama efeknya dengan continue pada while?\",\"category\":\"perbandingan\"},{\"query\":\"Mana yang lebih efisien: break di awal loop atau akhir?\",\"category\":\"perbandingan\"},{\"query\":\"Bagaimana else loop berperilaku berbeda antara for dan while?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 663,
+        "completion_tokens": 2132,
+        "total_tokens": 2795
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:38:27+00:00",
+      "duration_s": 59.51
+    }
+  ],
+  "warnings": []
+}

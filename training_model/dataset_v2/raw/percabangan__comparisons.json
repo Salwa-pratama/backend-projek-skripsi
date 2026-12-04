@@ -1,0 +1,64 @@
+{
+  "chapter_slug": "percabangan",
+  "chapter_title": "Percabangan if / elif / else",
+  "section_id": "comparisons",
+  "section_title": "Perbandingan",
+  "label": "percabangan::comparisons",
+  "url": "/home/materi/percabangan/comparisons",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana aturan evaluasi operator perbandingan berantai dalam Python?",
+      "Apa perbedaan antara operator identitas dan operator kesetaraan?",
+      "Mengapa perbandingan urutan bawaan tidak tersedia untuk objek?",
+      "Bagaimana Python mengevaluasi ekspresi a < b < c?",
+      "Apa fungsi metode __lt__ dalam kustomisasi perbandingan?"
+    ],
+    "santai": [
+      "Gimana cara pakai tanda < dan > sekaligus?",
+      "Kenapa kadang a < b > c tetap bisa jalan?",
+      "Kalo bandingin string sama angka gimana hasilnya?",
+      "Maksud chaining comparison itu apa ya?"
+    ],
+    "error-based": [
+      "Mengapa error TypeError saat bandingkan list dengan integer?",
+      "Apa penyebab NameError ketika pakai operator in pada variabel tak terdefinisi?",
+      "Mengapa perbandingan a < b < c menghasilkan kesalahan logika?",
+      "Kenapa hasil perbandingan objek kustom selalu False?"
+    ],
+    "confusion": [
+      "Apakah a < b < c setara dengan a < b and b < c?",
+      "Mengapa x < y > z dianggap sah meski aneh?",
+      "Apakah operator in dan not in termasuk perbandingan?",
+      "Bagaimana truth value mempengaruhi evaluasi kondisi if?",
+      "Kenapa perbandingan None dengan angka tidak error?"
+    ],
+    "perbandingan": [
+      "Mana yang lebih cepat, operator in atau loop manual?",
+      "Perbedaan prioritas operator perbandingan dengan operator aritmatika apa?",
+      "Kapan sebaiknya pakai ekspresi kondisional x if kondisi else y?",
+      "Apa keuntungan chaining comparison dibandingkan multiple and statements?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 22,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Perbandingan\nBab 2: Percabangan if / elif / else\nPoin kunci: Kondisi if dievaluasi berdasarkan truth value, bukan hanya True/False literal.; elif memeriksa kondisi berikutnya hanya jika kondisi sebelumnya gagal.; Blok kode ditentukan oleh indentasi, bukan kurung kurawal.; Operator perbandingan bisa dirangkai: 0 < x < 10 sama dengan 0 < x and x < 10.; Ekspresi x if kondisi else y memilih satu nilai tanpa menulis blok if.; pass berguna saat sebuah cabang belum ingin diisi implementasinya.\nTujuan bab: Menulis percabangan dengan if, elif, dan else.; Memahami peran indentasi sebagai penanda blok kode.; Menggabungkan kondisi dengan operator perbandingan dan boolean.; Membaca ekspresi kondisional (x if kondisi else y) serta urutan evaluasinya.; Mengenali sintaks formal pernyataan if di Python.\nRingkasan bab: Pelajari cara menjalankan blok kode hanya ketika kondisi terpenuhi, menangani beberapa kemungkinan, menggabungkan perbandingan dengan operator boolean, dan membaca sintaks resminya.\nMateri: Berbeda dengan C, semua operasi perbandingan di Python memiliki prioritas yang sama, yaitu lebih rendah daripada operasi aritmetika, pergeseran, atau bitwise. Juga berbeda dengan C, ekspresi seperti `a < b < c` memiliki tafsiran yang lazim dalam matematika:\n\nPerbandingan menghasilkan nilai boolean: `True` atau `False`. *Metode perbandingan kaya* (rich comparison) buatan sendiri bisa mengembalikan nilai non-boolean. Dalam kasus itu Python akan memanggil `bool()` pada nilai tersebut dalam konteks boolean.\n\nPerbandingan bisa dirangkai secara bebas, misalnya `x < y <= z` setara dengan `x < y and y <= z`, kecuali bahwa `y` hanya dievaluasi sekali (tetapi dalam kedua kasus `z` tidak dievaluasi sama sekali ketika `x < y` ternyata salah).\n\nSecara formal, jika *a*, *b*, *c*, …, *y*, *z* adalah ekspresi dan *op1*, *op2*, …, *opN* adalah operator perbandingan, maka `a op1 b op2 c ... y opN z` setara dengan `a op1 b and b op2 c and ... y opN z`, kecuali bahwa setiap ekspresi dievaluasi paling banyak sekali.\n\nPerhatikan bahwa `a op1 b op2 c` tidak menyiratkan perbandingan apa pun antara *a* dan *c*, sehingga misalnya `x < y > z` sepenuhnya sah (meskipun mungkin kurang enak dibaca).\n\nPerbandingan nilai\n\nOperator `<`, `>`, `==`, `>=`, `<=`, dan `!=` membandingkan nilai dua objek. Objek tidak harus memiliki tipe yang sama.\n\nBab Objek, nilai, dan tipe menyatakan bahwa objek memiliki nilai (selain tipe dan identitas). Nilai sebuah objek adalah gagasan yang cukup abstrak di Python: misalnya, tidak ada metode akses kanonis untuk nilai sebuah objek. Juga tidak ada keharusan bahwa nilai objek harus dibentuk dengan cara tertentu, misalnya terdiri dari semua atribut datanya. Operator perbandingan mengimplementasikan gagasan tertentu tentang apa itu nilai sebuah objek. Kita bisa menganggapnya mendefinisikan nilai objek secara tidak langsung, melalui implementasi perbandingannya.\n\nKarena semua tipe adalah subtipe (langsung atau tidak langsung) dari `object`, mereka mewarisi perilaku perbandingan bawaan dari `object`. Tipe bisa menyesuaikan perilaku perbandingannya dengan mengimplementasikan *metode perbandingan kaya* seperti `__lt__()`, yang dijelaskan di Kustomisasi dasar.\n\nPerilaku bawaan untuk perbandingan kesetaraan (`==` dan `!=`) didasarkan pada identitas objek. Jadi, perbandingan kesetaraan antara instance dengan identitas yang sama menghasilkan kesetaraan, dan perbandingan kesetaraan antara instance dengan identitas berbeda menghasilkan ketidaksamaan. Motivasi perilaku bawaan ini adalah keinginan agar semua objek bersifat refleksif (yaitu `x is y` menyiratkan `x == y`).\n\nPerbandingan urutan bawaan (`<`, `>`, `<=`, dan `>=`) tidak disediakan; upaya melakukannya memunculkan `TypeError`. Motivasi perilaku bawaan ini adalah tidak adanya invarian serupa seperti pada kesetaraan.\n\nPerilaku perbandingan kesetaraan bawaan—bahwa instance dengan identitas berbeda selalu tidak sama—mungkin bertentangan dengan kebutuhan tipe yang memiliki definisi masuk akal tentang nilai obje\nContoh kode (konteks, jangan disalin ke pertanyaan):\n# Operator perbandingan: <, >, ==, >=, <=, !=, is, is not, in, not in\na = 10\nb = 20\n\nprint(a < b)\nprint(a > b)\nprint(a == b)\nprint(a != b)\nprint(a <= b)\nprint(a >= b)\nprint(\"apel\" in [\"apel\", \"jeruk\"])\nprint(\"mangga\" not in [\"apel\", \"jeruk\"])\n\nnilai = None\nprint(nilai is None)\nprint(nilai is not None)\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\n  \"queries\": [\n    {\"query\": \"Bagaimana aturan evaluasi operator perbandingan berantai dalam Python?\", \"category\": \"formal\"},\n    {\"query\": \"Apa perbedaan antara operator identitas dan operator kesetaraan?\", \"category\": \"formal\"},\n    {\"query\": \"Mengapa perbandingan urutan bawaan tidak tersedia untuk objek?\", \"category\": \"formal\"},\n    {\"query\": \"Bagaimana Python mengevaluasi ekspresi a < b < c?\", \"category\": \"formal\"},\n    {\"query\": \"Apa fungsi metode __lt__ dalam kustomisasi perbandingan?\", \"category\": \"formal\"},\n    {\"query\": \"Gimana cara pakai tanda < dan > sekaligus?\", \"category\": \"santai\"},\n    {\"query\": \"Kenapa kadang a < b > c tetap bisa jalan?\", \"category\": \"santai\"},\n    {\"query\": \"Bedanya is sama == apa sih?\", \"category\": \"santai\"},\n    {\"query\": \"Kalo bandingin string sama angka gimana hasilnya?\", \"category\": \"santai\"},\n    {\"query\": \"Maksud chaining comparison itu apa ya?\", \"category\": \"santai\"},\n    {\"query\": \"Mengapa error TypeError saat bandingkan list dengan integer?\", \"category\": \"error-based\"},\n    {\"query\": \"Kenapa kode saya salah saat gunakan != pada None?\", \"category\": \"error-based\"},\n    {\"query\": \"Apa penyebab NameError ketika pakai operator in pada variabel tak terdefinisi?\", \"category\": \"error-based\"},\n    {\"query\": \"Mengapa perbandingan a < b < c menghasilkan kesalahan logika?\", \"category\": \"error-based\"},\n    {\"query\": \"Kenapa hasil perbandingan objek kustom selalu False?\", \"category\": \"error-based\"},\n    {\"query\": \"Apakah a < b < c setara dengan a < b and b < c?\", \"category\": \"confusion\"},\n    {\"query\": \"Mengapa x < y > z dianggap sah meski aneh?\", \"category\": \"confusion\"},\n    {\"query\": \"Apakah operator in dan not in termasuk perbandingan?\", \"category\": \"confusion\"},\n    {\"query\": \"Bagaimana truth value mempengaruhi evaluasi kondisi if?\", \"category\": \"confusion\"},\n    {\"query\": \"Kenapa perbandingan None dengan angka tidak error?\", \"category\": \"confusion\"},\n    {\"query\": \"Apa beda antara == dan is saat membandingkan objek?\", \"category\": \"perbandingan\"},\n    {\"query\": \"Mana yang lebih cepat, operator in atau loop manual?\", \"category\": \"perbandingan\"},\n    {\"query\": \"Perbedaan prioritas operator perbandingan dengan operator aritmatika apa?\", \"category\": \"perbandingan\"},\n    {\"query\": \"Kapan sebaiknya pakai ekspresi kondisional x if kondisi else y?\", \"category\": \"perbandingan\"},\n    {\"query\": \"Apa keuntungan chaining comparison dibandingkan multiple and statements?\", \"category\": \"perbandingan\"}\n  ]\n}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 1501,
+        "completion_tokens": 2246,
+        "total_tokens": 3747
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:32:16+00:00",
+      "duration_s": 41.19
+    }
+  ],
+  "warnings": []
+}

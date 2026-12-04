@@ -1,0 +1,7 @@
+┌[Ananda - 17:28]-(~)-
+└> curl https://crowllm.com/v1/chat/completions \
+  -H "Authorization: Bearer GI2MmsI5BazWjlthPpgSL2H9I0yRP14CbyEJKy8nNRYxvybJ" \
+-H "Content-Type: application/json" \
+  -d '{"model":"nemotron-3-ultra-550b-a55b:free","messages":[{"role":"user","content":"apa kabar kamu ???? "}]}'
+{"id":"chatcmpl-87230e04ff94905e9c35c1de34e69e4b","object":"chat.completion","created":1796293716,"model":"nvidia/nemotron-3-ultra-550b-a55b:free","choices":[{"index":0,"message":{"role":"assistant","content":"Aku baik-baik saja, terima kasih sudah bertanya! 😊 Kamu sendiri apa kabarnya? Ada yang bisa aku bantu hari ini?","reasoning_content":"The user is asking \"apa kabar kamu ????\" which is Indonesian for \"how are you????\"."},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":23,"completion_tokens":62,"total_tokens":85}}%                       ┌[Ananda - 17:28]-(~)-
+└> 

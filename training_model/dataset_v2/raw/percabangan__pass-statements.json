@@ -1,0 +1,66 @@
+{
+  "chapter_slug": "percabangan",
+  "chapter_title": "Percabangan if / elif / else",
+  "section_id": "pass-statements",
+  "section_title": "Pernyataan pass",
+  "label": "percabangan::pass-statements",
+  "url": "/home/materi/percabangan/pass-statements",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Apa fungsi pernyataan pass dalam struktur percabangan if?",
+      "Kapan sebaiknya menggunakan pass sebagai placeholder di blok kode?",
+      "Bagaimana pernyataan pass memengaruhi eksekusi program?",
+      "Apakah pass wajib ditulis pada kelas yang tidak memiliki metode?",
+      "Mengapa pass diperlukan secara sintaksis pada blok kosong?"
+    ],
+    "santai": [
+      "Pass buat apa sih kalo if nya kosong?",
+      "Bisa nggak kalo di class cuma tulis pass aja?",
+      "Kalo pake pass di loop, ngapain ya?",
+      "Pass itu kayak placeholder gitu ya?",
+      "Gue lupa, pass di fungsi kosong fungsinya apa?"
+    ],
+    "error-based": [
+      "Apa yang terjadi jika blok if dikosongkan tanpa pass?",
+      "Mengapa error IndentationError muncul saat pass dihapus?",
+      "Apakah pass mencegah SyntaxError pada blok percabangan kosong?",
+      "Bagaimana mengatasi error blok kode kosong tanpa pass?",
+      "Apakah pass bisa menyebabkan error logika jika salah tempat?"
+    ],
+    "confusion": [
+      "Apakah pass sama seperti continue di perulangan?",
+      "Kenapa pass tidak mencetak apa pun ke layar?",
+      "Apakah pass menghentikan eksekusi program seperti break?",
+      "Mengapa pass diperlukan kalau tidak melakukan apa pun?",
+      "Apakah pass wajib di setiap blok elif yang kosong?"
+    ],
+    "perbandingan": [
+      "Apa bedanya pass dan continue dalam perulangan?",
+      "Mana yang lebih efisien, pass atau blok komentar?",
+      "Perbedaan pass dan return None di fungsi apa?",
+      "Bedanya pass di class dan pass di fungsi apa?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 24,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Pernyataan pass\nBab 2: Percabangan if / elif / else\nPoin kunci: Kondisi if dievaluasi berdasarkan truth value, bukan hanya True/False literal.; elif memeriksa kondisi berikutnya hanya jika kondisi sebelumnya gagal.; Blok kode ditentukan oleh indentasi, bukan kurung kurawal.; Operator perbandingan bisa dirangkai: 0 < x < 10 sama dengan 0 < x and x < 10.; Ekspresi x if kondisi else y memilih satu nilai tanpa menulis blok if.; pass berguna saat sebuah cabang belum ingin diisi implementasinya.\nTujuan bab: Menulis percabangan dengan if, elif, dan else.; Memahami peran indentasi sebagai penanda blok kode.; Menggabungkan kondisi dengan operator perbandingan dan boolean.; Membaca ekspresi kondisional (x if kondisi else y) serta urutan evaluasinya.; Mengenali sintaks formal pernyataan if di Python.\nRingkasan bab: Pelajari cara menjalankan blok kode hanya ketika kondisi terpenuhi, menangani beberapa kemungkinan, menggabungkan perbandingan dengan operator boolean, dan membaca sintaks resminya.\nMateri: Pernyataan `pass` tidak melakukan apa pun. Ia bisa dipakai ketika sebuah pernyataan diwajibkan secara sintaksis tetapi program tidak memerlukan aksi apa pun. Sebagai contoh:\n\nIni biasa dipakai untuk membuat kelas minimal:\n\nTempat lain `pass` bisa dipakai adalah sebagai placeholder untuk badan fungsi atau badan kondisional saat kamu sedang mengerjakan kode baru, sehingga kamu bisa terus berpikir pada tingkat yang lebih abstrak. `pass` diabaikan secara diam-diam:\nContoh kode (konteks, jangan disalin ke pertanyaan):\n# `pass` dipakai saat blok kode belum diisi.\nfor _ in range(3):\n    pass  # sementara tidak melakukan apa pun\n\nprint(\"Perulangan selesai\")\n\nclass KelasKosong:\n    pass\n\nobjek = KelasKosong()\nprint(type(objek).__name__)\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Apa fungsi pernyataan pass dalam struktur percabangan if?\",\"category\":\"formal\"},{\"query\":\"Kapan sebaiknya menggunakan pass sebagai placeholder di blok kode?\",\"category\":\"formal\"},{\"query\":\"Bagaimana pernyataan pass memengaruhi eksekusi program?\",\"category\":\"formal\"},{\"query\":\"Apakah pass wajib ditulis pada kelas yang tidak memiliki metode?\",\"category\":\"formal\"},{\"query\":\"Mengapa pass diperlukan secara sintaksis pada blok kosong?\",\"category\":\"formal\"},{\"query\":\"Pass buat apa sih kalo if nya kosong?\",\"category\":\"santai\"},{\"query\":\"Bisa nggak kalo di class cuma tulis pass aja?\",\"category\":\"santai\"},{\"query\":\"Kalo pake pass di loop, ngapain ya?\",\"category\":\"santai\"},{\"query\":\"Pass itu kayak placeholder gitu ya?\",\"category\":\"santai\"},{\"query\":\"Gue lupa, pass di fungsi kosong fungsinya apa?\",\"category\":\"santai\"},{\"query\":\"Apa yang terjadi jika blok if dikosongkan tanpa pass?\",\"category\":\"error-based\"},{\"query\":\"Mengapa error IndentationError muncul saat pass dihapus?\",\"category\":\"error-based\"},{\"query\":\"Apakah pass mencegah SyntaxError pada blok percabangan kosong?\",\"category\":\"error-based\"},{\"query\":\"Bagaimana mengatasi error blok kode kosong tanpa pass?\",\"category\":\"error-based\"},{\"query\":\"Apakah pass bisa menyebabkan error logika jika salah tempat?\",\"category\":\"error-based\"},{\"query\":\"Apakah pass sama seperti continue di perulangan?\",\"category\":\"confusion\"},{\"query\":\"Kenapa pass tidak mencetak apa pun ke layar?\",\"category\":\"confusion\"},{\"query\":\"Apakah pass menghentikan eksekusi program seperti break?\",\"category\":\"confusion\"},{\"query\":\"Mengapa pass diperlukan kalau tidak melakukan apa pun?\",\"category\":\"confusion\"},{\"query\":\"Apakah pass wajib di setiap blok elif yang kosong?\",\"category\":\"confusion\"},{\"query\":\"Apa bedanya pass dan continue dalam perulangan?\",\"category\":\"perbandingan\"},{\"query\":\"Mana yang lebih efisien, pass atau blok komentar?\",\"category\":\"perbandingan\"},{\"query\":\"Perbedaan pass dan return None di fungsi apa?\",\"category\":\"perbandingan\"},{\"query\":\"Kapan menggunakan pass dibandingkan ellipsis (...)?\",\"category\":\"perbandingan\"},{\"query\":\"Bedanya pass di class dan pass di fungsi apa?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 759,
+        "completion_tokens": 1818,
+        "total_tokens": 2577
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:30:19+00:00",
+      "duration_s": 48.24
+    }
+  ],
+  "warnings": []
+}

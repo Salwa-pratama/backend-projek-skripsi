@@ -1,0 +1,21 @@
+# Dependency pipeline dataset v2 + fine-tuning SBERT (PyJourney)
+# Versi disamakan dengan eksperimen projek2 agar hasil bisa dibandingkan.
+# Torch di-install dari wheel CPU: https://download.pytorch.org/whl/cpu
+
+torch==2.6.0
+sentence-transformers==6.3.0
+transformers>=4.41
+datasets>=2.19
+accelerate>=1.1.0
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+matplotlib==3.11.2
+requests==2.34.2
+
+# Notebook & utilitas
+jupyter>=1.1.0
+nbconvert>=7.16.0
+ipykernel>=6.29.0
+python-dotenv>=1.0.0
+tqdm>=4.66.0

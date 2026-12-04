@@ -1,0 +1,67 @@
+{
+  "chapter_slug": "percabangan",
+  "chapter_title": "Percabangan if / elif / else",
+  "section_id": "if-statements",
+  "section_title": "Pernyataan if",
+  "label": "percabangan::if-statements",
+  "url": "/home/materi/percabangan/if-statements",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana pernyataan if mengevaluasi nilai kebenaran dalam Python?",
+      "Apa peran indentasi sebagai penanda blok kode?",
+      "Kapan kata kunci elif dieksekusi dalam rangkaian percabangan?",
+      "Mengapa ekspresi kondisional x if kondisi else y tidak memerlukan blok if?",
+      "Apa fungsi pernyataan pass di dalam cabang kosong?"
+    ],
+    "santai": [
+      "Gimana sih if ngecek nilai bener atau nggak?",
+      "Kenapa elif cuma jalan kalo if sebelumnya gagal?",
+      "Indentasi itu kayak tanda kurung kurawal ya?",
+      "Bisa nggak gabungin bandingin kayak 0 < x < 10?",
+      "Pass dipakai buat ngekosongin cabang sementara?"
+    ],
+    "error-based": [
+      "Apa kesalahan umum saat lupa indentasi pada blok if?",
+      "Mengapa perbandingan 0 < x < 10 kadang salah dievaluasi?",
+      "Apa yang terjadi jika else ditulis tanpa if sebelumnya?",
+      "Kenapa ekspresi kondisional menghasilkan error saat tanda dua titik hilang?",
+      "Apa dampak menuliskan elif setelah else dalam satu struktur?"
+    ],
+    "confusion": [
+      "Apakah nilai nol dianggap True atau False dalam kondisi if?",
+      "Mengapa urutan elif mempengaruhi hasil percabangan?",
+      "Apakah pass mengubah alur eksekusi atau hanya placeholder?",
+      "Bagaimana operator and berbeda dari chaining perbandingan?",
+      "Kapan ekspresi kondisional lebih disukai dibanding blok if penuh?"
+    ],
+    "perbandingan": [
+      "Perbedaan antara if bersarang dan rangkaian elif apa?",
+      "Mana yang lebih efisien: chaining perbandingan atau operator and?",
+      "Kapan sebaiknya pakai pass dibanding biarkan blok kosong?",
+      "Apa keuntungan ekspresi kondisional dibanding if-else tradisional?",
+      "Perbedaan evaluasi truth value antara list kosong dan nol?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 25,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Pernyataan if\nBab 2: Percabangan if / elif / else\nPoin kunci: Kondisi if dievaluasi berdasarkan truth value, bukan hanya True/False literal.; elif memeriksa kondisi berikutnya hanya jika kondisi sebelumnya gagal.; Blok kode ditentukan oleh indentasi, bukan kurung kurawal.; Operator perbandingan bisa dirangkai: 0 < x < 10 sama dengan 0 < x and x < 10.; Ekspresi x if kondisi else y memilih satu nilai tanpa menulis blok if.; pass berguna saat sebuah cabang belum ingin diisi implementasinya.\nTujuan bab: Menulis percabangan dengan if, elif, dan else.; Memahami peran indentasi sebagai penanda blok kode.; Menggabungkan kondisi dengan operator perbandingan dan boolean.; Membaca ekspresi kondisional (x if kondisi else y) serta urutan evaluasinya.; Mengenali sintaks formal pernyataan if di Python.\nRingkasan bab: Pelajari cara menjalankan blok kode hanya ketika kondisi terpenuhi, menangani beberapa kemungkinan, menggabungkan perbandingan dengan operator boolean, dan membaca sintaks resminya.\nMateri: Mungkin jenis pernyataan yang paling terkenal adalah pernyataan `if`. Sebagai contoh:\n\nBagian `elif` bisa ada nol atau lebih, dan bagian `else` bersifat opsional. Kata kunci '`elif`' adalah singkatan dari 'else if', dan berguna untuk menghindari indentasi berlebihan. Urutan `if` … `elif` … `elif` … merupakan pengganti pernyataan `switch` atau `case` yang ada di bahasa lain.\n\nJika kamu membandingkan nilai yang sama dengan beberapa konstanta, atau memeriksa tipe atau atribut tertentu, pernyataan `match` mungkin juga berguna. Untuk detail lebih lanjut, lihat Pernyataan match.\nContoh kode (konteks, jangan disalin ke pertanyaan):\nangka = 42\n\nif angka < 0:\n    angka = 0\n    print(\"Angka negatif diubah menjadi nol\")\nelif angka == 0:\n    print(\"Nol\")\nelif angka == 1:\n    print(\"Satu\")\nelse:\n    print(\"Lebih dari satu\")\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana pernyataan if mengevaluasi nilai kebenaran dalam Python?\",\"category\":\"formal\"},{\"query\":\"Apa peran indentasi sebagai penanda blok kode?\",\"category\":\"formal\"},{\"query\":\"Kapan kata kunci elif dieksekusi dalam rangkaian percabangan?\",\"category\":\"formal\"},{\"query\":\"Mengapa ekspresi kondisional x if kondisi else y tidak memerlukan blok if?\",\"category\":\"formal\"},{\"query\":\"Apa fungsi pernyataan pass di dalam cabang kosong?\",\"category\":\"formal\"},{\"query\":\"Gimana sih if ngecek nilai bener atau nggak?\",\"category\":\"santai\"},{\"query\":\"Kenapa elif cuma jalan kalo if sebelumnya gagal?\",\"category\":\"santai\"},{\"query\":\"Indentasi itu kayak tanda kurung kurawal ya?\",\"category\":\"santai\"},{\"query\":\"Bisa nggak gabungin bandingin kayak 0 < x < 10?\",\"category\":\"santai\"},{\"query\":\"Pass dipakai buat ngekosongin cabang sementara?\",\"category\":\"santai\"},{\"query\":\"Apa kesalahan umum saat lupa indentasi pada blok if?\",\"category\":\"error-based\"},{\"query\":\"Mengapa perbandingan 0 < x < 10 kadang salah dievaluasi?\",\"category\":\"error-based\"},{\"query\":\"Apa yang terjadi jika else ditulis tanpa if sebelumnya?\",\"category\":\"error-based\"},{\"query\":\"Kenapa ekspresi kondisional menghasilkan error saat tanda dua titik hilang?\",\"category\":\"error-based\"},{\"query\":\"Apa dampak menuliskan elif setelah else dalam satu struktur?\",\"category\":\"error-based\"},{\"query\":\"Apakah nilai nol dianggap True atau False dalam kondisi if?\",\"category\":\"confusion\"},{\"query\":\"Mengapa urutan elif mempengaruhi hasil percabangan?\",\"category\":\"confusion\"},{\"query\":\"Apakah pass mengubah alur eksekusi atau hanya placeholder?\",\"category\":\"confusion\"},{\"query\":\"Bagaimana operator and berbeda dari chaining perbandingan?\",\"category\":\"confusion\"},{\"query\":\"Kapan ekspresi kondisional lebih disukai dibanding blok if penuh?\",\"category\":\"confusion\"},{\"query\":\"Perbedaan antara if bersarang dan rangkaian elif apa?\",\"category\":\"perbandingan\"},{\"query\":\"Mana yang lebih efisien: chaining perbandingan atau operator and?\",\"category\":\"perbandingan\"},{\"query\":\"Kapan sebaiknya pakai pass dibanding biarkan blok kosong?\",\"category\":\"perbandingan\"},{\"query\":\"Apa keuntungan ekspresi kondisional dibanding if-else tradisional?\",\"category\":\"perbandingan\"},{\"query\":\"Perbedaan evaluasi truth value antara list kosong dan nol?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 808,
+        "completion_tokens": 2235,
+        "total_tokens": 3043
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:29:31+00:00",
+      "duration_s": 351.54
+    }
+  ],
+  "warnings": []
+}

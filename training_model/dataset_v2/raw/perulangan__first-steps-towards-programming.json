@@ -1,0 +1,67 @@
+{
+  "chapter_slug": "perulangan",
+  "chapter_title": "Perulangan for & while",
+  "section_id": "first-steps-towards-programming",
+  "section_title": "Langkah Pertama Menuju Pemrograman",
+  "label": "perulangan::first-steps-towards-programming",
+  "url": "/home/materi/perulangan/first-steps-towards-programming",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara menggunakan perulangan for untuk menelusuri daftar?",
+      "Kapan sebaiknya memilih while daripada for dalam program?",
+      "Apa fungsi parameter start, stop, dan step pada range?",
+      "Mengapa pernyataan else pada loop dieksekusi hanya tanpa break?",
+      "Bagaimana cara menghentikan iterasi saat kondisi tertentu terpenuhi?"
+    ],
+    "santai": [
+      "Gimana sih cara looping for biar ngecek tiap item?",
+      "Kalo while, kapan harus dipake ya, nggak pake for?",
+      "Range itu start, stop, step, bedanya apa sih?",
+      "Break buat keluar loop, continue buat lanjut, bener nggak?",
+      "Else di loop jalan kalo nggak ada break, ya?"
+    ],
+    "error-based": [
+      "Mengapa loop for tidak berjalan ketika range start lebih besar dari stop?",
+      "Apa kesalahan umum saat lupa mengubah variabel kondisi while?",
+      "Kenapa break di dalam nested loop hanya keluar dari loop terdalam?",
+      "Mengapa continue menyebabkan iterasi berikutnya dilewati tanpa eksekusi sisa blok?",
+      "Apa yang terjadi jika else loop diletakkan sebelum blok loop?"
+    ],
+    "confusion": [
+      "Saya bingung, kapan harus pakai for dan kapan pakai while?",
+      "Apakah range termasuk nilai stop atau tidak, saya lupa?",
+      "Mengapa else pada loop tidak jalan walaupun loop selesai normal?",
+      "Bagaimana cara membedakan break dan continue saat debugging?",
+      "Apakah while bisa digantikan sepenuhnya oleh for dalam semua kasus?"
+    ],
+    "perbandingan": [
+      "Apa perbedaan utama antara for dan while dalam pengulangan?",
+      "Kapan range lebih efisien dibandingkan while dengan increment manual?",
+      "Mana yang lebih cocok untuk iterasi jumlah tetap, for atau while?",
+      "Bagaimana performa break dibandingkan continue dalam loop besar?",
+      "Apakah else pada for dan while berperilaku sama atau berbeda?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 25,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Langkah Pertama Menuju Pemrograman\nBab 3: Perulangan for & while\nPoin kunci: for menelusuri item dari sebuah iterable; while mengulang selama kondisi truthy.; range(start, stop, step) tidak memasukkan nilai stop.; break keluar dari loop terdekat; continue langsung ke iterasi berikutnya.; else pada loop berjalan jika loop selesai tanpa break.\nTujuan bab: Membedakan kapan memakai for dan kapan memakai while.; Menggunakan range() untuk membuat urutan angka.; Menghentikan atau melewati iterasi dengan break dan continue.; Memahami else pada loop dan sintaks resmi while/for.\nRingkasan bab: Dari while untuk mengulang selama kondisi benar, for untuk menelusuri urutan, range() untuk membangkitkan angka, sampai break, continue, dan else pada loop.\nMateri: Tentu saja, kita bisa memakai Python untuk tugas yang lebih rumit daripada menjumlahkan dua dan dua. Sebagai contoh, kita bisa menulis sub-urutan awal deret Fibonacci seperti berikut:\n\nContoh ini memperkenalkan beberapa fitur baru.\nContoh kode (konteks, jangan disalin ke pertanyaan):\n# Deret Fibonacci: jumlah dua elemen menentukan elemen berikutnya\na, b = 0, 1\n\nwhile a < 10:\n    print(a)\n    a, b = b, a + b\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana cara menggunakan perulangan for untuk menelusuri daftar?\",\"category\":\"formal\"},{\"query\":\"Kapan sebaiknya memilih while daripada for dalam program?\",\"category\":\"formal\"},{\"query\":\"Apa fungsi parameter start, stop, dan step pada range?\",\"category\":\"formal\"},{\"query\":\"Mengapa pernyataan else pada loop dieksekusi hanya tanpa break?\",\"category\":\"formal\"},{\"query\":\"Bagaimana cara menghentikan iterasi saat kondisi tertentu terpenuhi?\",\"category\":\"formal\"},{\"query\":\"Gimana sih cara looping for biar ngecek tiap item?\",\"category\":\"santai\"},{\"query\":\"Kalo while, kapan harus dipake ya, nggak pake for?\",\"category\":\"santai\"},{\"query\":\"Range itu start, stop, step, bedanya apa sih?\",\"category\":\"santai\"},{\"query\":\"Break buat keluar loop, continue buat lanjut, bener nggak?\",\"category\":\"santai\"},{\"query\":\"Else di loop jalan kalo nggak ada break, ya?\",\"category\":\"santai\"},{\"query\":\"Mengapa loop for tidak berjalan ketika range start lebih besar dari stop?\",\"category\":\"error-based\"},{\"query\":\"Apa kesalahan umum saat lupa mengubah variabel kondisi while?\",\"category\":\"error-based\"},{\"query\":\"Kenapa break di dalam nested loop hanya keluar dari loop terdalam?\",\"category\":\"error-based\"},{\"query\":\"Mengapa continue menyebabkan iterasi berikutnya dilewati tanpa eksekusi sisa blok?\",\"category\":\"error-based\"},{\"query\":\"Apa yang terjadi jika else loop diletakkan sebelum blok loop?\",\"category\":\"error-based\"},{\"query\":\"Saya bingung, kapan harus pakai for dan kapan pakai while?\",\"category\":\"confusion\"},{\"query\":\"Apakah range termasuk nilai stop atau tidak, saya lupa?\",\"category\":\"confusion\"},{\"query\":\"Mengapa else pada loop tidak jalan walaupun loop selesai normal?\",\"category\":\"confusion\"},{\"query\":\"Bagaimana cara membedakan break dan continue saat debugging?\",\"category\":\"confusion\"},{\"query\":\"Apakah while bisa digantikan sepenuhnya oleh for dalam semua kasus?\",\"category\":\"confusion\"},{\"query\":\"Apa perbedaan utama antara for dan while dalam pengulangan?\",\"category\":\"perbandingan\"},{\"query\":\"Kapan range lebih efisien dibandingkan while dengan increment manual?\",\"category\":\"perbandingan\"},{\"query\":\"Mana yang lebih cocok untuk iterasi jumlah tetap, for atau while?\",\"category\":\"perbandingan\"},{\"query\":\"Bagaimana performa break dibandingkan continue dalam loop besar?\",\"category\":\"perbandingan\"},{\"query\":\"Apakah else pada for dan while berperilaku sama atau berbeda?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 622,
+        "completion_tokens": 2261,
+        "total_tokens": 2883
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:36:11+00:00",
+      "duration_s": 115.23
+    }
+  ],
+  "warnings": []
+}

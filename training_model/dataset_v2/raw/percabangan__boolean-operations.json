@@ -1,0 +1,65 @@
+{
+  "chapter_slug": "percabangan",
+  "chapter_title": "Percabangan if / elif / else",
+  "section_id": "boolean-operations",
+  "section_title": "Operasi boolean",
+  "label": "percabangan::boolean-operations",
+  "url": "/home/materi/percabangan/boolean-operations",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana Python mengevaluasi nilai kebenaran pada ekspresi boolean?",
+      "Apa perbedaan antara operator 'and' dan 'or' dalam evaluasi?",
+      "Mengapa indentasi menentukan blok kode pada pernyataan if?",
+      "Kapan pernyataan 'pass' digunakan di dalam cabang kondisional?",
+      "Bagaimana cara merangkai operator perbandingan tanpa menggunakan 'and'?"
+    ],
+    "santai": [
+      "Gimana sih Python nyebut nilai nol sebagai salah?",
+      "Kenapa 'not' selalu balikin True/False bukan nilai asli?",
+      "Kalo string kosong, dia dianggap False ya?",
+      "Eh, 'elif' cuma dicek kalo 'if' sebelumnya gagal kan?",
+      "Bisa gak nulis 'x if kondisi else y' tanpa blok if?"
+    ],
+    "error-based": [
+      "Mengapa kode saya error saat menulis 'if x = 5:'?",
+      "Apa yang salah jika 'elif' diletakkan sebelum 'if'?",
+      "Kenapa 'and' mengembalikan nilai terakhir bukan boolean?",
+      "Apa kesalahan umum saat merangkai perbandingan 0 < x < 10?"
+    ],
+    "confusion": [
+      "Apakah nilai None dianggap True atau False di kondisi?",
+      "Mengapa 'or' kadang mengembalikan nilai pertama bukan boolean?",
+      "Bagaimana 'pass' mempengaruhi alur program jika tidak ada kode?",
+      "Apakah ekspresi 'x if kondisi else y' dievaluasi dua kali?",
+      "Kenapa indentasi yang salah membuat blok if tidak dikenali?"
+    ],
+    "perbandingan": [
+      "Apa bedanya 'and' dengan 'or' dalam pengembalian nilai?",
+      "Perbedaan antara 'not x' dan 'x is False' apa?",
+      "Kapan sebaiknya pakai 'elif' dibanding banyak 'if' terpisah?",
+      "Apakah '0 < x < 10' sama dengan '0 < x and x < 10'?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 23,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Operasi boolean\nBab 2: Percabangan if / elif / else\nPoin kunci: Kondisi if dievaluasi berdasarkan truth value, bukan hanya True/False literal.; elif memeriksa kondisi berikutnya hanya jika kondisi sebelumnya gagal.; Blok kode ditentukan oleh indentasi, bukan kurung kurawal.; Operator perbandingan bisa dirangkai: 0 < x < 10 sama dengan 0 < x and x < 10.; Ekspresi x if kondisi else y memilih satu nilai tanpa menulis blok if.; pass berguna saat sebuah cabang belum ingin diisi implementasinya.\nTujuan bab: Menulis percabangan dengan if, elif, dan else.; Memahami peran indentasi sebagai penanda blok kode.; Menggabungkan kondisi dengan operator perbandingan dan boolean.; Membaca ekspresi kondisional (x if kondisi else y) serta urutan evaluasinya.; Mengenali sintaks formal pernyataan if di Python.\nRingkasan bab: Pelajari cara menjalankan blok kode hanya ketika kondisi terpenuhi, menangani beberapa kemungkinan, menggabungkan perbandingan dengan operator boolean, dan membaca sintaks resminya.\nMateri: Dalam konteks operasi Boolean, dan juga ketika ekspresi dipakai oleh pernyataan alur kendali, nilai-nilai berikut ditafsirkan sebagai salah: `False`, `None`, nol numerik dari semua tipe, serta string dan kontainer kosong (termasuk string, tuple, list, dictionary, set, dan frozenset). Semua nilai lain ditafsirkan sebagai benar. Objek buatan pengguna bisa menyesuaikan nilai kebenarannya dengan menyediakan metode `__bool__()`.\n\nOperator `not` menghasilkan `True` jika argumennya salah, dan `False` jika tidak.\n\nEkspresi `x and y` pertama-tama mengevaluasi *x*; jika *x* salah, nilainya dikembalikan; jika tidak, *y* dievaluasi dan nilai hasilnya dikembalikan.\n\nEkspresi `x or y` pertama-tama mengevaluasi *x*; jika *x* benar, nilainya dikembalikan; jika tidak, *y* dievaluasi dan nilai hasilnya dikembalikan.\n\nPerhatikan bahwa `and` maupun `or` tidak membatasi nilai dan tipe yang mereka kembalikan ke `False` dan `True`, melainkan mengembalikan argumen terakhir yang dievaluasi. Ini kadang berguna, misalnya jika `s` adalah string yang seharusnya diganti dengan nilai bawaan bila kosong, ekspresi `s or 'foo'` menghasilkan nilai yang diinginkan. Karena `not` harus membuat nilai baru, ia mengembalikan nilai boolean terlepas dari tipe argumennya (misalnya, `not 'foo'` menghasilkan `False` alih-alih `''`).\nContoh kode (konteks, jangan disalin ke pertanyaan):\n# Operator boolean: and, or, not\nbenar = True\nsalah = False\n\nprint(benar and salah)\nprint(benar or salah)\nprint(not benar)\nprint(not salah)\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana Python mengevaluasi nilai kebenaran pada ekspresi boolean?\",\"category\":\"formal\"},{\"query\":\"Apa perbedaan antara operator 'and' dan 'or' dalam evaluasi?\",\"category\":\"formal\"},{\"query\":\"Mengapa indentasi menentukan blok kode pada pernyataan if?\",\"category\":\"formal\"},{\"query\":\"Kapan pernyataan 'pass' digunakan di dalam cabang kondisional?\",\"category\":\"formal\"},{\"query\":\"Bagaimana cara merangkai operator perbandingan tanpa menggunakan 'and'?\",\"category\":\"formal\"},{\"query\":\"Gimana sih Python nyebut nilai nol sebagai salah?\",\"category\":\"santai\"},{\"query\":\"Kenapa 'not' selalu balikin True/False bukan nilai asli?\",\"category\":\"santai\"},{\"query\":\"Kalo string kosong, dia dianggap False ya?\",\"category\":\"santai\"},{\"query\":\"Eh, 'elif' cuma dicek kalo 'if' sebelumnya gagal kan?\",\"category\":\"santai\"},{\"query\":\"Bisa gak nulis 'x if kondisi else y' tanpa blok if?\",\"category\":\"santai\"},{\"query\":\"Mengapa kode saya error saat menulis 'if x = 5:'?\",\"category\":\"error-based\"},{\"query\":\"Apa yang salah jika 'elif' diletakkan sebelum 'if'?\",\"category\":\"error-based\"},{\"query\":\"Kenapa 'and' mengembalikan nilai terakhir bukan boolean?\",\"category\":\"error-based\"},{\"query\":\"Mengapa 'not []' menghasilkan True padahal list kosong?\",\"category\":\"error-based\"},{\"query\":\"Apa kesalahan umum saat merangkai perbandingan 0 < x < 10?\",\"category\":\"error-based\"},{\"query\":\"Apakah nilai None dianggap True atau False di kondisi?\",\"category\":\"confusion\"},{\"query\":\"Mengapa 'or' kadang mengembalikan nilai pertama bukan boolean?\",\"category\":\"confusion\"},{\"query\":\"Bagaimana 'pass' mempengaruhi alur program jika tidak ada kode?\",\"category\":\"confusion\"},{\"query\":\"Apakah ekspresi 'x if kondisi else y' dievaluasi dua kali?\",\"category\":\"confusion\"},{\"query\":\"Kenapa indentasi yang salah membuat blok if tidak dikenali?\",\"category\":\"confusion\"},{\"query\":\"Apa bedanya 'and' dengan 'or' dalam pengembalian nilai?\",\"category\":\"perbandingan\"},{\"query\":\"Mana yang lebih efisien, 'if x:' atau 'if x == True:'?\",\"category\":\"perbandingan\"},{\"query\":\"Perbedaan antara 'not x' dan 'x is False' apa?\",\"category\":\"perbandingan\"},{\"query\":\"Kapan sebaiknya pakai 'elif' dibanding banyak 'if' terpisah?\",\"category\":\"perbandingan\"},{\"query\":\"Apakah '0 < x < 10' sama dengan '0 < x and x < 10'?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 1006,
+        "completion_tokens": 2330,
+        "total_tokens": 3336
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:33:16+00:00",
+      "duration_s": 60.01
+    }
+  ],
+  "warnings": []
+}

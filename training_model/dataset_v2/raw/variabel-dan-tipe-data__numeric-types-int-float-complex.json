@@ -1,0 +1,80 @@
+{
+  "chapter_slug": "variabel-dan-tipe-data",
+  "chapter_title": "Variabel & Tipe Data",
+  "section_id": "numeric-types-int-float-complex",
+  "section_title": "Tipe Numerik — int, float, complex",
+  "label": "variabel-dan-tipe-data::numeric-types-int-float-complex",
+  "url": "/home/materi/variabel-dan-tipe-data/numeric-types-int-float-complex",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Apa saja tiga tipe numerik utama dalam Python?",
+      "Bagaimana cara memeriksa tipe data sebuah bilangan?",
+      "Mengapa tipe complex tidak mendukung operasi perbandingan?",
+      "Bagaimana Python menentukan tipe hasil operasi aritmetika campuran"
+    ],
+    "santai": [
+      "Bedanya int sama float itu apa sih?",
+      "Kalo mau bikin bilangan kompleks, gimana caranya?",
+      "Kenapa 5 dibagi 2 bisa jadi 2.5?",
+      "Beneran integer di Python gak punya batas maksimal?"
+    ],
+    "error-based": [
+      "Kenapa float('inf') tidak menghasilkan error ValueError?",
+      "Apa kesalahan saat mencoba membandingkan 1+2j > 2?",
+      "Mengapa int('3.14') menimbulkan ValueError saat eksekusi?",
+      "Kenapa operasi 1e300 * 1e300 jadi inf bukan error?"
+    ],
+    "confusion": [
+      "Apakah boolean True sama dengan integer 1?",
+      "Mengapa 5 // 2 hasilnya 2 bukan 2.5?",
+      "Bagian real dan imaginer complex itu tipe datanya apa?",
+      "Kenapa sys.float_info diperlukan untuk presisi float?",
+      "Kapan sebaiknya pakai decimal.Decimal bukan float biasa?"
+    ],
+    "perbandingan": [
+      "Mana lebih presisi: fractions.Fraction atau float standar?",
+      "Bedanya operator / dan // pada bilangan bulat?",
+      "Perbandingan kecepatan operasi int vs float seperti apa?",
+      "Apa beda representasi memori int dan float di Python?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 20,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Tipe Numerik — int, float, complex\nBab 1: Variabel & Tipe Data\nPoin kunci: Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.; Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.; Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.; Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy.\nTujuan bab: Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.; Mengenali tipe data dasar: int, float, str, dan bool.; Melakukan operasi aritmetika, perbandingan, dan operasi boolean.; Memahami konsep truth value serta konversi tipe dasar.\nRingkasan bab: Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.\nMateri: Ada tiga tipe numerik yang berbeda: *bilangan bulat*, *bilangan floating-point*, dan *bilangan kompleks*. Selain itu, Boolean adalah subtipe bilangan bulat. Bilangan bulat memiliki presisi tak terbatas. Bilangan floating-point biasanya diimplementasikan memakai double di C; informasi tentang presisi dan representasi internal bilangan floating-point untuk mesin tempat programmu berjalan tersedia di `sys.float_info`. Bilangan kompleks memiliki bagian real dan imajiner, yang masing-masing berupa bilangan floating-point. Untuk mengekstrak bagian-bagian ini dari bilangan kompleks *z*, gunakan `z.real` dan `z.imag`. (Pustaka standar menyertakan tipe numerik tambahan `fractions.Fraction`, untuk bilangan rasional, dan `decimal.Decimal`, untuk bilangan floating-point dengan presisi yang bisa ditentukan pengguna.)\n\nBilangan dibuat oleh literal numerik atau sebagai hasil fungsi dan operator bawaan. Literal bilangan bulat tanpa hiasan (termasuk bilangan hex, oktal, dan biner) menghasilkan bilangan bulat. Literal numerik yang mengandung titik desimal atau tanda eksponen menghasilkan bilangan floating-point. Menambahkan `'j'` atau `'J'` ke literal numerik menghasilkan bilangan imajiner (bilangan kompleks dengan bagian real nol) yang bisa kamu tambahkan ke bilangan bulat atau float untuk mendapatkan bilangan kompleks dengan bagian real dan imajiner.\n\nPython mendukung sepenuhnya aritmetika campuran: ketika operator aritmetika biner memiliki operan dengan tipe numerik berbeda, operan dengan tipe yang 'lebih sempit' dilebarkan ke tipe operan lainnya, di mana bilangan bulat lebih sempit daripada floating point, yang lebih sempit daripada kompleks. Perbandingan antara bilangan bertipe berbeda berperilaku seolah-olah nilai eksak bilangan tersebut yang dibandingkan.\n\nKonstruktor `int()`, `float()`, dan `complex()` bisa dipakai untuk menghasilkan bilangan dengan tipe tertentu.\n\nSemua tipe numerik (kecuali complex) mendukung operasi berikut (untuk prioritas operasi, lihat Prioritas Operator):\n\nCatatan:\n\nSemua tipe `numbers.Real` (`int` dan `float`) juga menyertakan operasi berikut:\n\nUntuk operasi numerik tambahan, lihat modul `math` dan `cmath`.\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Apa saja tiga tipe numerik utama dalam Python?\",\"category\":\"formal\"},{\"query\":\"Bagaimana cara memeriksa tipe data sebuah bilangan?\",\"category\":\"formal\"},{\"query\":\"Apa fungsi konstruktor int() pada tipe numerik?\",\"category\":\"formal\"},{\"query\":\"Jelaskan perilaku aritmetika campuran antar tipe numerik.\",\"category\":\"formal\"},{\"query\":\"Mengapa tipe complex tidak mendukung operasi perbandingan?\",\"category\":\"formal\"},{\"query\":\"Bedanya int sama float itu apa sih?\",\"category\":\"santai\"},{\"query\":\"Kalo mau bikin bilangan kompleks, gimana caranya?\",\"category\":\"santai\"},{\"query\":\"Kenapa 5 dibagi 2 bisa jadi 2.5?\",\"category\":\"santai\"},{\"query\":\"type() buat apa aja sih sebenarnya?\",\"category\":\"santai\"},{\"query\":\"Beneran integer di Python gak punya batas maksimal?\",\"category\":\"santai\"},{\"query\":\"Mengapa kode 0.1 + 0.2 != 0.3 error?\",\"category\":\"error-based\"},{\"query\":\"Kenapa float('inf') tidak menghasilkan error ValueError?\",\"category\":\"error-based\"},{\"query\":\"Apa kesalahan saat mencoba membandingkan 1+2j > 2?\",\"category\":\"error-based\"},{\"query\":\"Mengapa int('3.14') menimbulkan ValueError saat eksekusi?\",\"category\":\"error-based\"},{\"query\":\"Kenapa operasi 1e300 * 1e300 jadi inf bukan error?\",\"category\":\"error-based\"},{\"query\":\"Apakah boolean True sama dengan integer 1?\",\"category\":\"confusion\"},{\"query\":\"Mengapa 5 // 2 hasilnya 2 bukan 2.5?\",\"category\":\"confusion\"},{\"query\":\"Bagian real dan imaginer complex itu tipe datanya apa?\",\"category\":\"confusion\"},{\"query\":\"Kenapa sys.float_info diperlukan untuk presisi float?\",\"category\":\"confusion\"},{\"query\":\"Kapan sebaiknya pakai decimal.Decimal bukan float biasa?\",\"category\":\"confusion\"},{\"query\":\"Mana lebih presisi: fractions.Fraction atau float standar?\",\"category\":\"perbandingan\"},{\"query\":\"Bedanya operator / dan // pada bilangan bulat?\",\"category\":\"perbandingan\"},{\"query\":\"Perbandingan kecepatan operasi int vs float seperti apa?\",\"category\":\"perbandingan\"},{\"query\":\"Apa beda representasi memori int dan float di Python?\",\"category\":\"perbandingan\"},{\"query\":\"Kapan menggunakan complex() dibandingkan literal j?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 1048,
+        "completion_tokens": 709,
+        "total_tokens": 1757
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:19:10+00:00",
+      "duration_s": 29.97
+    },
+    {
+      "category": "formal",
+      "requested": 1,
+      "accepted": 1,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia untuk sistem temu kembali materi Python.\n\nTUGAS\nBuat tepat 1 pertanyaan siswa tentang section materi di bawah ini.\nSemua pertanyaan HARUS kategori \"formal\": pertanyaan akademik yang rapi dan lengkap, seperti bertanya ke dosen atau membaca forum resmi.\n\nKONTEKS MATERI\nSection: Tipe Numerik — int, float, complex\nBab 1: Variabel & Tipe Data\nPoin kunci: Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.; Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.; Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.; Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy.\nTujuan bab: Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.; Mengenali tipe data dasar: int, float, str, dan bool.; Melakukan operasi aritmetika, perbandingan, dan operasi boolean.; Memahami konsep truth value serta konversi tipe dasar.\nRingkasan bab: Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.\nMateri: Ada tiga tipe numerik yang berbeda: *bilangan bulat*, *bilangan floating-point*, dan *bilangan kompleks*. Selain itu, Boolean adalah subtipe bilangan bulat. Bilangan bulat memiliki presisi tak terbatas. Bilangan floating-point biasanya diimplementasikan memakai double di C; informasi tentang presisi dan representasi internal bilangan floating-point untuk mesin tempat programmu berjalan tersedia di `sys.float_info`. Bilangan kompleks memiliki bagian real dan imajiner, yang masing-masing berupa bilangan floating-point. Untuk mengekstrak bagian-bagian ini dari bilangan kompleks *z*, gunakan `z.real` dan `z.imag`. (Pustaka standar menyertakan tipe numerik tambahan `fractions.Fraction`, untuk bilangan rasional, dan `decimal.Decimal`, untuk bilangan floating-point dengan presisi yang bisa ditentukan pengguna.)\n\nBilangan dibuat oleh literal numerik atau sebagai hasil fungsi dan operator bawaan. Literal bilangan bulat tanpa hiasan (termasuk bilangan hex, oktal, dan biner) menghasilkan bilangan bulat. Literal numerik yang mengandung titik desimal atau tanda eksponen menghasilkan bilangan floating-point. Menambahkan `'j'` atau `'J'` ke literal numerik menghasilkan bilangan imajiner (bilangan kompleks dengan bagian real nol) yang bisa kamu tambahkan ke bilangan bulat atau float untuk mendapatkan bilangan kompleks dengan bagian real dan imajiner.\n\nPython mendukung sepenuhnya aritmetika campuran: ketika operator aritmetika biner memiliki operan dengan tipe numerik berbeda, operan dengan tipe yang 'lebih sempit' dilebarkan ke tipe operan lainnya, di mana bilangan bulat lebih sempit daripada floating point, yang lebih sempit daripada kompleks. Perbandingan antara bilangan bertipe berbeda berperilaku seolah-olah nilai eksak bilangan tersebut yang dibandingkan.\n\nKonstruktor `int()`, `float()`, dan `complex()` bisa dipakai untuk menghasilkan bilangan dengan tipe tertentu.\n\nSemua tipe numerik (kecuali complex) mendukung operasi berikut (untuk prioritas operasi, lihat Prioritas Operator):\n\nCatatan:\n\nSemua tipe `numbers.Real` (`int` dan `float`) juga menyertakan operasi berikut:\n\nUntuk operasi numerik tambahan, lihat modul `math` dan `cmath`.\n\nATURAN\n1. Gunakan bahasa Indonesia. Boleh formal atau santai sesuai kategori.\n2. Jangan menulis kode, tanda kurung kurawal, backtick, atau markdown.\n3. Jangan memberi jawaban. Hanya pertanyaan.\n4. Panjang 5-25 kata per pertanyaan.\n5. Jangan menyalin judul section mentah-mentah.\n6. Setiap pertanyaan harus bisa dijawab dari materi di atas.\n7. Gunakan kata-kata siswa, bukan istilah internal dataset.\n8. Variasikan pembuka dan susunan kalimat. Jangan monoton.\n9. Jangan mengulang pertanyaan yang sudah ada.\n10. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz. Fokus pada konsep, bukan potongan kode.\n\nJANGAN membuat pertanyaan yang sama atau mirip dengan daftar berikut:\n- apa beda representasi memori int dan float di python\n- apa kesalahan saat mencoba membandingkan 1 2j 2\n- apa saja tiga tipe numerik utama dalam python\n- apakah boolean true sama dengan integer 1\n- bagaimana cara memeriksa tipe data sebuah bilangan\n- bagian real dan imaginer complex itu tipe datanya apa\n- bedanya int sama float itu apa sih\n- bedanya operator dan pada bilangan bulat\n- beneran integer di python gak punya batas maksimal\n- kalo mau bikin bilangan kompleks gimana caranya\n- kapan sebaiknya pakai decimal decimal bukan float biasa\n- kenapa 5 dibagi 2 bisa jadi 2 5\n- kenapa float inf tidak menghasilkan error valueerror\n- kenapa operasi 1e300 1e300 jadi inf bukan error\n- kenapa sys float info diperlukan untuk presisi float\n- mana lebih presisi fractions fraction atau float standar\n- mengapa 5 2 hasilnya 2 bukan 2 5\n- mengapa int 3 14 menimbulkan valueerror saat eksekusi\n- mengapa tipe complex tidak mendukung operasi perbandingan\n- perbandingan kecepatan operasi int vs float seperti apa\n\nCONTOH GAYA (jangan disalin persis)\n- Bagaimana cara kerja pernyataan if dalam Python?\n\nFORMAT OUTPUT\nBalas HANYA JSON valid, tanpa penjelasan dan tanpa markdown:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana Python menentukan tipe hasil operasi aritmetika campuran\",\"category\":\"formal\"}]}",
+      "parsed_count": 1,
+      "usage": {
+        "prompt_tokens": 1437,
+        "completion_tokens": 297,
+        "total_tokens": 1734
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:19:23+00:00",
+      "duration_s": 13.28
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,80 @@
+{
+  "chapter_slug": "variabel-dan-tipe-data",
+  "chapter_title": "Variabel & Tipe Data",
+  "section_id": "boolean-type-bool",
+  "section_title": "Tipe Boolean - bool",
+  "label": "variabel-dan-tipe-data::boolean-type-bool",
+  "url": "/home/materi/variabel-dan-tipe-data/boolean-type-bool",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara mengonversi nilai ke tipe boolean menggunakan fungsi bool?",
+      "Apa perbedaan antara operator logika and dan operator bitwise & pada boolean?",
+      "Mengapa nilai 0, string kosong, dan None dievaluasi sebagai False?",
+      "Apakah subclass bool dari int memengaruhi perilaku aritmatika boolean?"
+    ],
+    "santai": [
+      "Gimana sih cara bikin True False jadi angka 1 0?",
+      "Kenapa sih ~True udah deprecated, apa gantiannya?",
+      "Operator and atau or mana yang lebih enak dipakai?",
+      "True False itu kan subclass int, jadi bisa dijumlahin gak?"
+    ],
+    "error-based": [
+      "Mengapa kode saya error saat menggunakan ~ pada nilai boolean?",
+      "Apakah menggunakan & pada boolean menyebabkan TypeError di Python 3.12?",
+      "Apakah operator ^ pada boolean menghasilkan error xor logika?",
+      "kenapa konversi string kosong ke boolean mengembalikan True"
+    ],
+    "confusion": [
+      "Saya bingung kapan harus pakai and atau & untuk boolean.",
+      "Mengapa True dan 1 kadang bisa diganti tapi kadang tidak?",
+      "Bagaimana cara membedakan nilai falsy dan False secara eksplisit?",
+      "Saya tidak paham mengapa ~True deprecated namun ~False masih berfungsi."
+    ],
+    "perbandingan": [
+      "Apa perbedaan antara operator logika or dan operator bitwise |?",
+      "Mana yang lebih cepat, and atau &, untuk evaluasi boolean?",
+      "Bagaimana hasil bool(0) dibandingkan dengan False secara langsung?",
+      "Apakah konversi int(True) sama dengan True + 0?",
+      "Perbedaan perilaku bool pada list kosong versus string kosong apa?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 20,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Tipe Boolean - bool\nBab 1: Variabel & Tipe Data\nPoin kunci: Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.; Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.; Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.; Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy.\nTujuan bab: Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.; Mengenali tipe data dasar: int, float, str, dan bool.; Melakukan operasi aritmetika, perbandingan, dan operasi boolean.; Memahami konsep truth value serta konversi tipe dasar.\nRingkasan bab: Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.\nMateri: Boolean merepresentasikan nilai kebenaran. Tipe `bool` memiliki tepat dua instance konstanta: `True` dan `False`.\n\nFungsi bawaan `bool()` mengonversi nilai apa pun menjadi boolean, jika nilai tersebut bisa ditafsirkan sebagai nilai kebenaran (lihat bagian Uji Nilai Kebenaran di atas).\n\nUntuk operasi logika, gunakan operator boolean `and`, `or`, dan `not`. Saat menerapkan operator bitwise `&`, `|`, `^` pada dua boolean, mereka mengembalikan bool yang setara dengan operasi logika 'and', 'or', 'xor'. Namun, operator logika `and`, `or`, dan `!=` sebaiknya lebih dipilih daripada `&`, `|`, dan `^`.\n\nDeprecated sejak versi 3.12: Penggunaan operator inversi bitwise `~` sudah deprecated dan akan memunculkan kesalahan di Python 3.16.\n\n`bool` adalah subkelas dari `int` (lihat Tipe Numerik — int, float, complex). Dalam banyak konteks numerik, `False` dan `True` berperilaku seperti bilangan bulat 0 dan 1. Namun, bergantung pada hal ini tidak dianjurkan; konversikan secara eksplisit memakai `int()`.\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana cara mengonversi nilai ke tipe boolean menggunakan fungsi bool?\",\"category\":\"formal\"},{\"query\":\"Apa perbedaan antara operator logika and dan operator bitwise & pada boolean?\",\"category\":\"formal\"},{\"query\":\"Mengapa nilai 0, string kosong, dan None dievaluasi sebagai False?\",\"category\":\"formal\"},{\"query\":\"Apakah subclass bool dari int memengaruhi perilaku aritmatika boolean?\",\"category\":\"formal\"},{\"query\":\"Kapan sebaiknya menggunakan konversi eksplisit int() daripada mengandalkan perilaku numerik boolean?\",\"category\":\"formal\"},{\"query\":\"Gimana sih cara bikin True False jadi angka 1 0?\",\"category\":\"santai\"},{\"query\":\"Kenapa sih ~True udah deprecated, apa gantiannya?\",\"category\":\"santai\"},{\"query\":\"Bool() itu kayak filter buat nilai apa aja ya?\",\"category\":\"santai\"},{\"query\":\"Operator and atau or mana yang lebih enak dipakai?\",\"category\":\"santai\"},{\"query\":\"True False itu kan subclass int, jadi bisa dijumlahin gak?\",\"category\":\"santai\"},{\"query\":\"Mengapa kode saya error saat menggunakan ~ pada nilai boolean?\",\"category\":\"error-based\"},{\"query\":\"Apakah menggunakan & pada boolean menyebabkan TypeError di Python 3.12?\",\"category\":\"error-based\"},{\"query\":\"Kenapa konversi bool([]) mengembalikan False padahal list tidak kosong?\",\"category\":\"error-based\"},{\"query\":\"Apakah operator ^ pada boolean menghasilkan error xor logika?\",\"category\":\"error-based\"},{\"query\":\"Mengapa perbandingan True == 1 menghasilkan True tapi True is 1 False?\",\"category\":\"error-based\"},{\"query\":\"Saya bingung kapan harus pakai and atau & untuk boolean.\",\"category\":\"confusion\"},{\"query\":\"Apakah bool() dan operator not memberikan hasil yang sama?\",\"category\":\"confusion\"},{\"query\":\"Mengapa True dan 1 kadang bisa diganti tapi kadang tidak?\",\"category\":\"confusion\"},{\"query\":\"Bagaimana cara membedakan nilai falsy dan False secara eksplisit?\",\"category\":\"confusion\"},{\"query\":\"Saya tidak paham mengapa ~True deprecated namun ~False masih berfungsi.\",\"category\":\"confusion\"},{\"query\":\"Apa perbedaan antara operator logika or dan operator bitwise |?\",\"category\":\"perbandingan\"},{\"query\":\"Mana yang lebih cepat, and atau &, untuk evaluasi boolean?\",\"category\":\"perbandingan\"},{\"query\":\"Bagaimana hasil bool(0) dibandingkan dengan False secara langsung?\",\"category\":\"perbandingan\"},{\"query\":\"Apakah konversi int(True) sama dengan True + 0?\",\"category\":\"perbandingan\"},{\"query\":\"Perbedaan perilaku bool pada list kosong versus string kosong apa?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 808,
+        "completion_tokens": 2272,
+        "total_tokens": 3080
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:22:40+00:00",
+      "duration_s": 196.98
+    },
+    {
+      "category": "error-based",
+      "requested": 1,
+      "accepted": 1,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia untuk sistem temu kembali materi Python.\n\nTUGAS\nBuat tepat 1 pertanyaan siswa tentang section materi di bawah ini.\nSemua pertanyaan HARUS kategori \"error-based\": siswa mengalami error, hasil salah, atau program tidak jalan, lalu bertanya penyebabnya.\n\nKONTEKS MATERI\nSection: Tipe Boolean - bool\nBab 1: Variabel & Tipe Data\nPoin kunci: Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.; Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.; Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.; Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy.\nTujuan bab: Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.; Mengenali tipe data dasar: int, float, str, dan bool.; Melakukan operasi aritmetika, perbandingan, dan operasi boolean.; Memahami konsep truth value serta konversi tipe dasar.\nRingkasan bab: Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.\nMateri: Boolean merepresentasikan nilai kebenaran. Tipe `bool` memiliki tepat dua instance konstanta: `True` dan `False`.\n\nFungsi bawaan `bool()` mengonversi nilai apa pun menjadi boolean, jika nilai tersebut bisa ditafsirkan sebagai nilai kebenaran (lihat bagian Uji Nilai Kebenaran di atas).\n\nUntuk operasi logika, gunakan operator boolean `and`, `or`, dan `not`. Saat menerapkan operator bitwise `&`, `|`, `^` pada dua boolean, mereka mengembalikan bool yang setara dengan operasi logika 'and', 'or', 'xor'. Namun, operator logika `and`, `or`, dan `!=` sebaiknya lebih dipilih daripada `&`, `|`, dan `^`.\n\nDeprecated sejak versi 3.12: Penggunaan operator inversi bitwise `~` sudah deprecated dan akan memunculkan kesalahan di Python 3.16.\n\n`bool` adalah subkelas dari `int` (lihat Tipe Numerik — int, float, complex). Dalam banyak konteks numerik, `False` dan `True` berperilaku seperti bilangan bulat 0 dan 1. Namun, bergantung pada hal ini tidak dianjurkan; konversikan secara eksplisit memakai `int()`.\n\nATURAN\n1. Gunakan bahasa Indonesia. Boleh formal atau santai sesuai kategori.\n2. Jangan menulis kode, tanda kurung kurawal, backtick, atau markdown.\n3. Jangan memberi jawaban. Hanya pertanyaan.\n4. Panjang 5-25 kata per pertanyaan.\n5. Jangan menyalin judul section mentah-mentah.\n6. Setiap pertanyaan harus bisa dijawab dari materi di atas.\n7. Gunakan kata-kata siswa, bukan istilah internal dataset.\n8. Variasikan pembuka dan susunan kalimat. Jangan monoton.\n9. Jangan mengulang pertanyaan yang sudah ada.\n10. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz. Fokus pada konsep, bukan potongan kode.\n\nJANGAN membuat pertanyaan yang sama atau mirip dengan daftar berikut:\n- apa perbedaan antara operator logika and dan operator bitwise pada boolean\n- apa perbedaan antara operator logika or dan operator bitwise\n- apakah konversi int true sama dengan true 0\n- apakah menggunakan pada boolean menyebabkan typeerror di python 3 12\n- apakah operator pada boolean menghasilkan error xor logika\n- apakah subclass bool dari int memengaruhi perilaku aritmatika boolean\n- bagaimana cara membedakan nilai falsy dan false secara eksplisit\n- bagaimana cara mengonversi nilai ke tipe boolean menggunakan fungsi bool\n- bagaimana hasil bool 0 dibandingkan dengan false secara langsung\n- gimana sih cara bikin true false jadi angka 1 0\n- kenapa sih true udah deprecated apa gantiannya\n- mana yang lebih cepat and atau untuk evaluasi boolean\n- mengapa kode saya error saat menggunakan pada nilai boolean\n- mengapa nilai 0 string kosong dan none dievaluasi sebagai false\n- mengapa true dan 1 kadang bisa diganti tapi kadang tidak\n- operator and atau or mana yang lebih enak dipakai\n- perbedaan perilaku bool pada list kosong versus string kosong apa\n- saya bingung kapan harus pakai and atau untuk boolean\n- saya tidak paham mengapa true deprecated namun false masih berfungsi\n- true false itu kan subclass int jadi bisa dijumlahin gak\n\nCONTOH GAYA (jangan disalin persis)\n- punya saya error IndentationError padahal sudah pakai if, kenapa ya?\n\nFORMAT OUTPUT\nBalas HANYA JSON valid, tanpa penjelasan dan tanpa markdown:\n{\"queries\":[{\"query\":\"...\",\"category\":\"error-based\"}]}",
+      "response": "{\"queries\":[{\"query\":\"kenapa konversi string kosong ke boolean mengembalikan True\",\"category\":\"error-based\"}]}",
+      "parsed_count": 1,
+      "usage": {
+        "prompt_tokens": 1222,
+        "completion_tokens": 993,
+        "total_tokens": 2215
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:23:39+00:00",
+      "duration_s": 59.23
+    }
+  ],
+  "warnings": []
+}

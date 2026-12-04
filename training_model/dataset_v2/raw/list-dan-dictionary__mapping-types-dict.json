@@ -1,0 +1,67 @@
+{
+  "chapter_slug": "list-dan-dictionary",
+  "chapter_title": "List & Dictionary",
+  "section_id": "mapping-types-dict",
+  "section_title": "Tipe Mapping — dict",
+  "label": "list-dan-dictionary::mapping-types-dict",
+  "url": "/home/materi/list-dan-dictionary/mapping-types-dict",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara mengakses nilai dalam dictionary menggunakan kunci?",
+      "Apa perbedaan antara kunci dan nilai pada dictionary?",
+      "Mengapa kunci dictionary harus bersifat hashable?",
+      "Bagaimana view dictionary mencerminkan perubahan data secara dinamis?",
+      "Apakah operasi himpunan dapat diterapkan pada view kunci dictionary?"
+    ],
+    "santai": [
+      "Gimana sih cara ambil value dari dict pake key?",
+      "Kenapa key dict gak bisa list atau dict lagi?",
+      "View keys itu kayak set ya, bisa di-intersect gak?",
+      "Kalo dict diubah, view-nya ikut berubah nggak?",
+      "Bisa gak pake operator ^ buat bandingin key dict?"
+    ],
+    "error-based": [
+      "Mengapa program error saat menggunakan list sebagai kunci dictionary?",
+      "Apa yang terjadi jika mengakses kunci yang tidak ada?",
+      "Kenapa fungsi sorted pada dictionary mengembalikan list bukan dictionary?",
+      "Mengapa view values tidak mendukung operasi himpunan seperti view keys?",
+      "Apa kesalahan umum saat mencoba menambah kunci duplikat?"
+    ],
+    "confusion": [
+      "Apakah urutan kunci dictionary selalu tetap sama setelah penghapusan?",
+      "Mengapa key 1 dan True dianggap sama dalam dictionary?",
+      "Bagaimana cara mengetahui apakah view item berubah otomatis?",
+      "Apakah dictionary bisa memiliki kunci bertipe tuple yang berisi list?",
+      "Kenapa jumlah kunci terkadang tidak sama dengan panjang dictionary?"
+    ],
+    "perbandingan": [
+      "Apa bedanya list dan dictionary dari segi akses data?",
+      "Mengapa dictionary lebih cepat untuk pencarian berdasarkan kunci?",
+      "Bagaimana perbedaan mutabilitas list dibanding dictionary?",
+      "Kapan sebaiknya menggunakan set dibanding view kunci dictionary?",
+      "Apakah view items dictionary setara dengan himpunan pasangan key-value?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 25,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Tipe Mapping — dict\nBab 5: List & Dictionary\nPoin kunci: List bersifat mutable dan berurutan; indeks dimulai dari 0.; Dictionary menyimpan pasangan key-value dan diakses dengan data[key].; Method seperti append() mengubah list di tempat, sedangkan sorted() menghasilkan list baru.; Gunakan items() untuk menelusuri key dan value sekaligus.\nTujuan bab: Membuat, mengubah, dan mengiris list.; Memakai method list seperti append, extend, pop, dan sort.; Menyimpan dan mengambil nilai dari dictionary berdasarkan key.; Menelusuri list dan dictionary dengan pola yang idiomatis.\nRingkasan bab: Kuasai dua struktur data paling sering dipakai: list yang berurutan dan dictionary yang berbasis key-value, lengkap dengan operasi dan teknik iterasi.\nMateri: Objek mapping memetakan nilai hashable ke objek arbitrer. Mapping adalah objek mutable. Saat ini hanya ada satu tipe mapping standar, yaitu *dictionary*. (Untuk kontainer lain, lihat kelas bawaan `list`, `set`, dan `tuple`, serta modul `collections`.)\n\nKunci dictionary adalah nilai yang *hampir* arbitrer. Nilai yang tidak hashable, yaitu nilai yang berisi list, dictionary, atau tipe mutable lain (yang dibandingkan berdasarkan nilai alih-alih identitas objek), tidak boleh dipakai sebagai kunci. Nilai yang dianggap sama (seperti `1`, `1.0`, dan `True`) bisa dipakai secara bergantian untuk mengindeks entri dictionary yang sama.\n\nObjek view dictionary\n\nObjek yang dikembalikan oleh `dict.keys()`, `dict.values()`, dan `dict.items()` adalah *objek view*. Mereka menyediakan view dinamis atas entri dictionary, yang berarti ketika dictionary berubah, view mencerminkan perubahan tersebut.\n\nView dictionary bisa diiterasi untuk menghasilkan datanya masing-masing, dan mendukung uji keanggotaan:\n\nView kunci bersifat set-like karena entrinya unik dan hashable. View item juga memiliki operasi set-like karena pasangan (key, value) unik dan kuncinya hashable. Jika semua nilai dalam view item juga hashable, maka view item bisa berinteroperasi dengan himpunan lain. (View nilai tidak diperlakukan sebagai set-like karena entrinya umumnya tidak unik.) Untuk view set-like, semua operasi yang didefinisikan untuk kelas dasar abstrak `collections.abc.Set` tersedia (misalnya, `==`, `<`, atau `^`). Saat memakai operator himpunan, view set-like menerima iterable apa pun sebagai operan lainnya, berbeda dengan himpunan yang hanya menerima himpunan sebagai input.\n\nContoh penggunaan view dictionary:\nContoh kode (konteks, jangan disalin ke pertanyaan):\nmakanan = {\"telur\": 2, \"sosis\": 1, \"bacon\": 1, \"spam\": 500}\nkunci = makanan.keys()\nnilai = makanan.values()\n\n# Iterasi nilai\nn = 0\nfor val in nilai:\n    n += val\nprint(n)\n\n# Kunci dan nilai diiterasi dalam urutan penyisipan yang sama\nprint(list(kunci))\nprint(list(nilai))\n\n# Objek view bersifat dinamis dan mencerminkan perubahan dictionary\ndel makanan[\"telur\"]\ndel makanan[\"sosis\"]\nprint(list(kunci))\n\n# Operasi himpunan\nprint(kunci & {\"telur\", \"bacon\", \"salad\"})\nprint(kunci ^ {\"sosis\", \"jus\"} == {\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana cara mengakses nilai dalam dictionary menggunakan kunci?\",\"category\":\"formal\"},{\"query\":\"Apa perbedaan antara kunci dan nilai pada dictionary?\",\"category\":\"formal\"},{\"query\":\"Mengapa kunci dictionary harus bersifat hashable?\",\"category\":\"formal\"},{\"query\":\"Bagaimana view dictionary mencerminkan perubahan data secara dinamis?\",\"category\":\"formal\"},{\"query\":\"Apakah operasi himpunan dapat diterapkan pada view kunci dictionary?\",\"category\":\"formal\"},{\"query\":\"Gimana sih cara ambil value dari dict pake key?\",\"category\":\"santai\"},{\"query\":\"Kenapa key dict gak bisa list atau dict lagi?\",\"category\":\"santai\"},{\"query\":\"View keys itu kayak set ya, bisa di-intersect gak?\",\"category\":\"santai\"},{\"query\":\"Kalo dict diubah, view-nya ikut berubah nggak?\",\"category\":\"santai\"},{\"query\":\"Bisa gak pake operator ^ buat bandingin key dict?\",\"category\":\"santai\"},{\"query\":\"Mengapa program error saat menggunakan list sebagai kunci dictionary?\",\"category\":\"error-based\"},{\"query\":\"Apa yang terjadi jika mengakses kunci yang tidak ada?\",\"category\":\"error-based\"},{\"query\":\"Kenapa fungsi sorted pada dictionary mengembalikan list bukan dictionary?\",\"category\":\"error-based\"},{\"query\":\"Mengapa view values tidak mendukung operasi himpunan seperti view keys?\",\"category\":\"error-based\"},{\"query\":\"Apa kesalahan umum saat mencoba menambah kunci duplikat?\",\"category\":\"error-based\"},{\"query\":\"Apakah urutan kunci dictionary selalu tetap sama setelah penghapusan?\",\"category\":\"confusion\"},{\"query\":\"Mengapa key 1 dan True dianggap sama dalam dictionary?\",\"category\":\"confusion\"},{\"query\":\"Bagaimana cara mengetahui apakah view item berubah otomatis?\",\"category\":\"confusion\"},{\"query\":\"Apakah dictionary bisa memiliki kunci bertipe tuple yang berisi list?\",\"category\":\"confusion\"},{\"query\":\"Kenapa jumlah kunci terkadang tidak sama dengan panjang dictionary?\",\"category\":\"confusion\"},{\"query\":\"Apa bedanya list dan dictionary dari segi akses data?\",\"category\":\"perbandingan\"},{\"query\":\"Mengapa dictionary lebih cepat untuk pencarian berdasarkan kunci?\",\"category\":\"perbandingan\"},{\"query\":\"Bagaimana perbedaan mutabilitas list dibanding dictionary?\",\"category\":\"perbandingan\"},{\"query\":\"Kapan sebaiknya menggunakan set dibanding view kunci dictionary?\",\"category\":\"perbandingan\"},{\"query\":\"Apakah view items dictionary setara dengan himpunan pasangan key-value?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 1072,
+        "completion_tokens": 2236,
+        "total_tokens": 3308
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T12:08:48+00:00",
+      "duration_s": 34.25
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,82 @@
+{
+  "chapter_slug": "variabel-dan-tipe-data",
+  "chapter_title": "Variabel & Tipe Data",
+  "section_id": "boolean-operations-and-or-not",
+  "section_title": "Operasi Boolean — and, or, not",
+  "label": "variabel-dan-tipe-data::boolean-operations-and-or-not",
+  "url": "/home/materi/variabel-dan-tipe-data/boolean-operations-and-or-not",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara mengevaluasi ekspresi boolean menggunakan operator and dalam Python?",
+      "Apa prioritas evaluasi operator not dibandingkan dengan and dan or?",
+      "Mengapa nilai nol dianggap falsy dalam konteks boolean Python?",
+      "Bagaimana hasil operasi or ketika kedua operand bernilai falsy?",
+      "Apakah konversi tipe data mempengaruhi nilai kebenaran boolean?"
+    ],
+    "santai": [
+      "Gimana sih cara pakai 'and' biar dua kondisi true?",
+      "Kenapa 'not True' jadi False, gak logis?",
+      "Kalo variabel kosong, dia false ya?",
+      "Or itu kayak 'atau', jadi cukup satu true aja?"
+    ],
+    "error-based": [
+      "Mengapa 'and' tidak bersifat short-circuit seperti yang saya kira?",
+      "Mengapa 'True and False' mengembalikan False padahal keduanya boolean?",
+      "Apakah penggunaan 'not' pada string non-empty menghasilkan error?",
+      "kenapa ekspresi true and false or true menghasilkan true"
+    ],
+    "confusion": [
+      "Saya bingung kapan harus pakai 'and' atau 'or' dalam kondisi.",
+      "Apakah 'not' bisa dipakai berulang seperti 'not not True'?",
+      "Mengkombinasikan 'and' dan 'or' tanpa tanda kurung bikin pusing.",
+      "Bagaimana menentukan nilai kebenaran dari ekspresi campuran boolean?",
+      "Kenapa hasil 'False or None' adalah None bukan False?"
+    ],
+    "perbandingan": [
+      "Perbedaan antara operator 'and' dan 'or' dalam evaluasi kebenaran apa?",
+      "Mana yang lebih cepat dieksekusi, 'not' atau 'and'?",
+      "Bagaimana hasil 'True and False' berbanding dengan 'True or False'?",
+      "Apakah prioritas 'not' lebih tinggi dibanding 'and' dan 'or'?",
+      "Perbandingan nilai kebenaran antara ekspresi 'not False' dan 'True' apa?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 22,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Operasi Boolean — and, or, not\nBab 1: Variabel & Tipe Data\nPoin kunci: Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.; Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.; Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.; Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy.\nTujuan bab: Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.; Mengenali tipe data dasar: int, float, str, dan bool.; Melakukan operasi aritmetika, perbandingan, dan operasi boolean.; Memahami konsep truth value serta konversi tipe dasar.\nRingkasan bab: Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.\nMateri: Berikut adalah operasi Boolean, diurutkan berdasarkan prioritas menaik:\n\nCatatan:\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\n  \"queries\": [\n    {\"query\": \"Bagaimana cara mengevaluasi ekspresi boolean menggunakan operator and dalam Python?\", \"category\": \"formal\"},\n    {\"query\": \"Apa prioritas evaluasi operator not dibandingkan dengan and dan or?\", \"category\": \"formal\"},\n    {\"query\": \"Mengapa nilai nol dianggap falsy dalam konteks boolean Python?\", \"category\": \"formal\"},\n    {\"query\": \"Bagaimana hasil operasi or ketika kedua operand bernilai falsy?\", \"category\": \"formal\"},\n    {\"query\": \"Apakah konversi tipe data mempengaruhi nilai kebenaran boolean?\", \"category\": \"formal\"},\n    {\"query\": \"Gimana sih cara pakai 'and' biar dua kondisi true?\", \"category\": \"santai\"},\n    {\"query\": \"Kenapa 'not True' jadi False, gak logis?\", \"category\": \"santai\"},\n    {\"query\": \"Kalo variabel kosong, dia false ya?\", \"category\": \"santai\"},\n    {\"query\": \"Or itu kayak 'atau', jadi cukup satu true aja?\", \"category\": \"santai\"},\n    {\"query\": \"Not dibalikin nilainya, jadi True jadi False gitu?\", \"category\": \"santai\"},\n    {\"query\": \"Mengapa 'and' tidak bersifat short-circuit seperti yang saya kira?\", \"category\": \"error-based\"},\n    {\"query\": \"Apakah menulis 'not == False' benar untuk membalikkan boolean?\", \"category\": \"error-based\"},\n    {\"query\": \"Kenapa ekspresi '0 or []' menghasilkan list kosong bukan False?\", \"category\": \"error-based\"},\n    {\"query\": \"Mengapa 'True and False' mengembalikan False padahal keduanya boolean?\", \"category\": \"error-based\"},\n    {\"query\": \"Apakah penggunaan 'not' pada string non-empty menghasilkan error?\", \"category\": \"error-based\"},\n    {\"query\": \"Saya bingung kapan harus pakai 'and' atau 'or' dalam kondisi.\", \"category\": \"confusion\"},\n    {\"query\": \"Apakah 'not' bisa dipakai berulang seperti 'not not True'?\", \"category\": \"confusion\"},\n    {\"query\": \"Mengkombinasikan 'and' dan 'or' tanpa tanda kurung bikin pusing.\", \"category\": \"confusion\"},\n    {\"query\": \"Bagaimana menentukan nilai kebenaran dari ekspresi campuran boolean?\", \"category\": \"confusion\"},\n    {\"query\": \"Kenapa hasil 'False or None' adalah None bukan False?\", \"category\": \"confusion\"},\n    {\"query\": \"Perbedaan antara operator 'and' dan 'or' dalam evaluasi kebenaran apa?\", \"category\": \"perbandingan\"},\n    {\"query\": \"Mana yang lebih cepat dieksekusi, 'not' atau 'and'?\", \"category\": \"perbandingan\"},\n    {\"query\": \"Bagaimana hasil 'True and False' berbanding dengan 'True or False'?\", \"category\": \"perbandingan\"},\n    {\"query\": \"Apakah prioritas 'not' lebih tinggi dibanding 'and' dan 'or'?\", \"category\": \"perbandingan\"},\n    {\"query\": \"Perbandingan nilai kebenaran antara ekspresi 'not False' dan 'True' apa?\", \"category\": \"perbandingan\"}\n  ]\n}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 543,
+        "completion_tokens": 2397,
+        "total_tokens": 2940
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:15:01+00:00",
+      "duration_s": 48.09
+    },
+    {
+      "category": "error-based",
+      "requested": 1,
+      "accepted": 1,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia untuk sistem temu kembali materi Python.\n\nTUGAS\nBuat tepat 1 pertanyaan siswa tentang section materi di bawah ini.\nSemua pertanyaan HARUS kategori \"error-based\": siswa mengalami error, hasil salah, atau program tidak jalan, lalu bertanya penyebabnya.\n\nKONTEKS MATERI\nSection: Operasi Boolean — and, or, not\nBab 1: Variabel & Tipe Data\nPoin kunci: Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.; Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.; Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.; Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy.\nTujuan bab: Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.; Mengenali tipe data dasar: int, float, str, dan bool.; Melakukan operasi aritmetika, perbandingan, dan operasi boolean.; Memahami konsep truth value serta konversi tipe dasar.\nRingkasan bab: Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.\nMateri: Berikut adalah operasi Boolean, diurutkan berdasarkan prioritas menaik:\n\nCatatan:\n\nATURAN\n1. Gunakan bahasa Indonesia. Boleh formal atau santai sesuai kategori.\n2. Jangan menulis kode, tanda kurung kurawal, backtick, atau markdown.\n3. Jangan memberi jawaban. Hanya pertanyaan.\n4. Panjang 5-25 kata per pertanyaan.\n5. Jangan menyalin judul section mentah-mentah.\n6. Setiap pertanyaan harus bisa dijawab dari materi di atas.\n7. Gunakan kata-kata siswa, bukan istilah internal dataset.\n8. Variasikan pembuka dan susunan kalimat. Jangan monoton.\n9. Jangan mengulang pertanyaan yang sudah ada.\n10. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz. Fokus pada konsep, bukan potongan kode.\n\nJANGAN membuat pertanyaan yang sama atau mirip dengan daftar berikut:\n- apa prioritas evaluasi operator not dibandingkan dengan and dan or\n- apakah konversi tipe data mempengaruhi nilai kebenaran boolean\n- apakah not bisa dipakai berulang seperti not not true\n- apakah penggunaan not pada string non empty menghasilkan error\n- apakah prioritas not lebih tinggi dibanding and dan or\n- bagaimana cara mengevaluasi ekspresi boolean menggunakan operator and dalam python\n- bagaimana hasil operasi or ketika kedua operand bernilai falsy\n- bagaimana hasil true and false berbanding dengan true or false\n- bagaimana menentukan nilai kebenaran dari ekspresi campuran boolean\n- gimana sih cara pakai and biar dua kondisi true\n- kalo variabel kosong dia false ya\n- kenapa hasil false or none adalah none bukan false\n- kenapa not true jadi false gak logis\n- mana yang lebih cepat dieksekusi not atau and\n- mengapa and tidak bersifat short circuit seperti yang saya kira\n- mengapa nilai nol dianggap falsy dalam konteks boolean python\n- mengapa true and false mengembalikan false padahal keduanya boolean\n- mengkombinasikan and dan or tanpa tanda kurung bikin pusing\n- or itu kayak atau jadi cukup satu true aja\n- perbandingan nilai kebenaran antara ekspresi not false dan true apa\n- perbedaan antara operator and dan or dalam evaluasi kebenaran apa\n- saya bingung kapan harus pakai and atau or dalam kondisi\n\nCONTOH GAYA (jangan disalin persis)\n- punya saya error IndentationError padahal sudah pakai if, kenapa ya?\n\nFORMAT OUTPUT\nBalas HANYA JSON valid, tanpa penjelasan dan tanpa markdown:\n{\"queries\":[{\"query\":\"...\",\"category\":\"error-based\"}]}",
+      "response": "{\"queries\":[{\"query\":\"kenapa ekspresi true and false or true menghasilkan true\",\"category\":\"error-based\"}]}",
+      "parsed_count": 1,
+      "usage": {
+        "prompt_tokens": 987,
+        "completion_tokens": 325,
+        "total_tokens": 1312
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:15:28+00:00",
+      "duration_s": 27.51
+    }
+  ],
+  "warnings": []
+}

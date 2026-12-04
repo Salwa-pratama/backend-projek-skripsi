@@ -1,0 +1,21 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.coverage
+htmlcov
+instance
+training_model/.venv
+training_model/dataset_v2
+training_model/notebooks
+training_model/checkpoints
+training_model/raw
+# model 466MB tidak perlu masuk build context; devcontainer me-mount folder ini.
+training_model/output_artifacts/finetuned_sbert
+training_model/output_artifacts/*.npy
+gpl.pdf

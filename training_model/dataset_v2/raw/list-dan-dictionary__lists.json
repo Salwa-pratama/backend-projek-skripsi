@@ -1,0 +1,65 @@
+{
+  "chapter_slug": "list-dan-dictionary",
+  "chapter_title": "List & Dictionary",
+  "section_id": "lists",
+  "section_title": "List",
+  "label": "list-dan-dictionary::lists",
+  "url": "/home/materi/list-dan-dictionary/lists",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara menambahkan elemen ke akhir list tanpa mengubah indeks yang sudah ada?",
+      "Apa perbedaan antara method append dan extend pada list?",
+      "Mengapa indeks list dimulai dari nol bukan dari satu?",
+      "Kapan sebaiknya menggunakan sorted dibandingkan sort untuk mengurutkan list?",
+      "Bagaimana cara mengakses elemen terakhir list menggunakan indeks negatif?"
+    ],
+    "santai": [
+      "Gimana sih nambahin item di akhir list?",
+      "Kenapa list indeksnya mulai dari nol sih?",
+      "Append vs extend, mana yang lebih gampang?",
+      "Sorted bikin list baru, sort cuma ubah yang lama ya?",
+      "Cara ambil item terakhir pakai minus satu gimana?"
+    ],
+    "error-based": [
+      "Mengapa saya mendapatkan IndexError saat mengakses indeks melebihi panjang list?",
+      "Kenapa list tidak berubah setelah memanggil sorted tanpa menyimpan hasilnya?",
+      "Apa penyebab TypeError ketika mencoba menambahkan string ke list integer?",
+      "Kenapa extend mengubah list asli sedangkan concatenation tidak?"
+    ],
+    "confusion": [
+      "Saya bingung, kapan harus pakai append dan kapan pakai insert?",
+      "Apakah slice list menghasilkan salinan atau referensi ke list asli?",
+      "Mengapa sort mengubah urutan list tapi sorted tidak?",
+      "Bagaimana cara mengiterasi list sambil mengubah elemennya secara bersamaan?",
+      "Apakah dictionary juga punya method append seperti list?"
+    ],
+    "perbandingan": [
+      "Apa keuntungan list dibandingkan tuple untuk data yang sering berubah?",
+      "Mana yang lebih cepat, pop(0) atau del list[0] untuk menghapus elemen pertama?",
+      "Perbedaan antara list comprehension dan loop for biasa saat membuat list baru?",
+      "Kapan sebaiknya pakai dictionary daripada list untuk pencarian key?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 23,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: List\nBab 5: List & Dictionary\nPoin kunci: List bersifat mutable dan berurutan; indeks dimulai dari 0.; Dictionary menyimpan pasangan key-value dan diakses dengan data[key].; Method seperti append() mengubah list di tempat, sedangkan sorted() menghasilkan list baru.; Gunakan items() untuk menelusuri key dan value sekaligus.\nTujuan bab: Membuat, mengubah, dan mengiris list.; Memakai method list seperti append, extend, pop, dan sort.; Menyimpan dan mengambil nilai dari dictionary berdasarkan key.; Menelusuri list dan dictionary dengan pola yang idiomatis.\nRingkasan bab: Kuasai dua struktur data paling sering dipakai: list yang berurutan dan dictionary yang berbasis key-value, lengkap dengan operasi dan teknik iterasi.\nMateri: List adalah sekuens mutable, biasanya dipakai untuk menyimpan kumpulan item homogen (di mana tingkat kesamaan yang tepat bervariasi menurut aplikasi).\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\n  \"queries\": [\n    {\"query\": \"Bagaimana cara menambahkan elemen ke akhir list tanpa mengubah indeks yang sudah ada?\", \"category\": \"formal\"},\n    {\"query\": \"Apa perbedaan antara method append dan extend pada list?\", \"category\": \"formal\"},\n    {\"query\": \"Mengapa indeks list dimulai dari nol bukan dari satu?\", \"category\": \"formal\"},\n    {\"query\": \"Kapan sebaiknya menggunakan sorted dibandingkan sort untuk mengurutkan list?\", \"category\": \"formal\"},\n    {\"query\": \"Bagaimana cara mengakses elemen terakhir list menggunakan indeks negatif?\", \"category\": \"formal\"},\n    {\"query\": \"Gimana sih nambahin item di akhir list?\", \"category\": \"santai\"},\n    {\"query\": \"Kenapa list indeksnya mulai dari nol sih?\", \"category\": \"santai\"},\n    {\"query\": \"Append vs extend, mana yang lebih gampang?\", \"category\": \"santai\"},\n    {\"query\": \"Sorted bikin list baru, sort cuma ubah yang lama ya?\", \"category\": \"santai\"},\n    {\"query\": \"Cara ambil item terakhir pakai minus satu gimana?\", \"category\": \"santai\"},\n    {\"query\": \"Mengapa saya mendapatkan IndexError saat mengakses indeks melebihi panjang list?\", \"category\": \"error-based\"},\n    {\"query\": \"Kenapa list tidak berubah setelah memanggil sorted tanpa menyimpan hasilnya?\", \"category\": \"error-based\"},\n    {\"query\": \"Apa penyebab TypeError ketika mencoba menambahkan string ke list integer?\", \"category\": \"error-based\"},\n    {\"query\": \"Mengapa pop() tanpa argumen menghapus elemen terakhir bukan yang diinginkan?\", \"category\": \"error-based\"},\n    {\"query\": \"Kenapa extend mengubah list asli sedangkan concatenation tidak?\", \"category\": \"error-based\"},\n    {\"query\": \"Saya bingung, kapan harus pakai append dan kapan pakai insert?\", \"category\": \"confusion\"},\n    {\"query\": \"Apakah slice list menghasilkan salinan atau referensi ke list asli?\", \"category\": \"confusion\"},\n    {\"query\": \"Mengapa sort mengubah urutan list tapi sorted tidak?\", \"category\": \"confusion\"},\n    {\"query\": \"Bagaimana cara mengiterasi list sambil mengubah elemennya secara bersamaan?\", \"category\": \"confusion\"},\n    {\"query\": \"Apakah dictionary juga punya method append seperti list?\", \"category\": \"confusion\"},\n    {\"query\": \"Apa keuntungan list dibandingkan tuple untuk data yang sering berubah?\", \"category\": \"perbandingan\"},\n    {\"query\": \"Mana yang lebih cepat, pop(0) atau del list[0] untuk menghapus elemen pertama?\", \"category\": \"perbandingan\"},\n    {\"query\": \"Perbedaan antara list comprehension dan loop for biasa saat membuat list baru?\", \"category\": \"perbandingan\"},\n    {\"query\": \"Kapan sebaiknya pakai dictionary daripada list untuk pencarian key?\", \"category\": \"perbandingan\"},\n    {\"query\": \"Apakah sorted(list) lebih efisien daripada list.sort() untuk list besar?\", \"category\": \"perbandingan\"}\n  ]\n}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 514,
+        "completion_tokens": 2398,
+        "total_tokens": 2912
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T12:08:14+00:00",
+      "duration_s": 46.59
+    }
+  ],
+  "warnings": []
+}

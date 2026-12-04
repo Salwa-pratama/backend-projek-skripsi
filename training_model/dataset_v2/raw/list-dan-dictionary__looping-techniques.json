@@ -1,0 +1,67 @@
+{
+  "chapter_slug": "list-dan-dictionary",
+  "chapter_title": "List & Dictionary",
+  "section_id": "looping-techniques",
+  "section_title": "Teknik Perulangan",
+  "label": "list-dan-dictionary::looping-techniques",
+  "url": "/home/materi/list-dan-dictionary/looping-techniques",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara mengiterasi dictionary dengan metode items",
+      "Apa fungsi enumerate dalam perulangan sekuens",
+      "Kapan sebaiknya menggunakan zip untuk menggabungkan sekuens",
+      "Mengapa reversed harus diterapkan pada sekuens terurut",
+      "Apa kegunaan sorted dalam perulangan tanpa mengubah sumber"
+    ],
+    "santai": [
+      "Gimana cara loop dict pake metode items",
+      "Enak nggak pake enumerate buat dapet indeks",
+      "Zip itu buat gabungin dua list sekalian ya",
+      "Kalo mau balik urutan pake reversed aja deh",
+      "Sorted bikin list baru list lama tetep aman"
+    ],
+    "error-based": [
+      "Mengapa mengubah list saat iterasi sering error",
+      "Apa yang terjadi jika memodifikasi dictionary saat looping",
+      "Kenapa zip berhenti di panjang sekuens terpendek",
+      "Apa kesalahan umum saat pakai reversed pada iterator",
+      "Mengapa sorted tidak mengubah urutan asli sekuens"
+    ],
+    "confusion": [
+      "Apakah items mengembalikan list atau view",
+      "Bedanya enumerate dan range dalam perulangan apa",
+      "Kapan harus pakai set sebelum sorted",
+      "Mengapa reversed butuh sekuens bukan iterator",
+      "Apakah zip bisa gabungkan lebih dari dua sekuens"
+    ],
+    "perbandingan": [
+      "Perbedaan items dan keys saat iterasi dictionary",
+      "Mana lebih efisien enumerate atau range len",
+      "Kapan zip lebih cocok dibanding loop bersarang",
+      "Sorted versus sort mana yang mengubah data asli",
+      "Set lalu sorted versus sorted set untuk unik terurut"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 25,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Teknik Perulangan\nBab 5: List & Dictionary\nPoin kunci: List bersifat mutable dan berurutan; indeks dimulai dari 0.; Dictionary menyimpan pasangan key-value dan diakses dengan data[key].; Method seperti append() mengubah list di tempat, sedangkan sorted() menghasilkan list baru.; Gunakan items() untuk menelusuri key dan value sekaligus.\nTujuan bab: Membuat, mengubah, dan mengiris list.; Memakai method list seperti append, extend, pop, dan sort.; Menyimpan dan mengambil nilai dari dictionary berdasarkan key.; Menelusuri list dan dictionary dengan pola yang idiomatis.\nRingkasan bab: Kuasai dua struktur data paling sering dipakai: list yang berurutan dan dictionary yang berbasis key-value, lengkap dengan operasi dan teknik iterasi.\nMateri: Saat melakukan perulangan melalui dictionary, kunci dan nilai yang bersesuaian bisa diambil sekaligus memakai metode `items()`.\n\nSaat melakukan perulangan melalui sekuens, indeks posisi dan nilai yang bersesuaian bisa diambil sekaligus memakai fungsi `enumerate()`.\n\nUntuk melakukan perulangan atas dua sekuens atau lebih secara bersamaan, entri-entrinya bisa dipasangkan dengan fungsi `zip()`.\n\nUntuk melakukan perulangan atas sekuens secara terbalik, tentukan dulu sekuensnya dalam arah maju lalu panggil fungsi `reversed()`.\n\nUntuk melakukan perulangan atas sekuens dalam urutan terurut, gunakan fungsi `sorted()` yang mengembalikan list terurut baru sambil membiarkan sumbernya tidak berubah.\n\nMemakai `set()` pada sekuens menghilangkan elemen duplikat. Penggunaan `sorted()` dikombinasikan dengan `set()` pada sekuens adalah cara idiomatis untuk melakukan perulangan atas elemen unik sekuens dalam urutan terurut.\n\nKadang menggoda untuk mengubah list saat kamu melakukan perulangan di atasnya; namun, sering kali lebih sederhana dan aman membuat list baru saja.\nContoh kode (konteks, jangan disalin ke pertanyaan):\nksatria = {\"gallahad\": \"yang murni\", \"robin\": \"yang pemberani\"}\n\nfor k, v in ksatria.items():\n    print(k, v)\n\nfor i, v in enumerate([\"tic\", \"tac\", \"toe\"]):\n    print(i, v)\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana cara mengiterasi dictionary dengan metode items\",\"category\":\"formal\"},{\"query\":\"Apa fungsi enumerate dalam perulangan sekuens\",\"category\":\"formal\"},{\"query\":\"Kapan sebaiknya menggunakan zip untuk menggabungkan sekuens\",\"category\":\"formal\"},{\"query\":\"Mengapa reversed harus diterapkan pada sekuens terurut\",\"category\":\"formal\"},{\"query\":\"Apa kegunaan sorted dalam perulangan tanpa mengubah sumber\",\"category\":\"formal\"},{\"query\":\"Gimana cara loop dict pake metode items\",\"category\":\"santai\"},{\"query\":\"Enak nggak pake enumerate buat dapet indeks\",\"category\":\"santai\"},{\"query\":\"Zip itu buat gabungin dua list sekalian ya\",\"category\":\"santai\"},{\"query\":\"Kalo mau balik urutan pake reversed aja deh\",\"category\":\"santai\"},{\"query\":\"Sorted bikin list baru list lama tetep aman\",\"category\":\"santai\"},{\"query\":\"Mengapa mengubah list saat iterasi sering error\",\"category\":\"error-based\"},{\"query\":\"Apa yang terjadi jika memodifikasi dictionary saat looping\",\"category\":\"error-based\"},{\"query\":\"Kenapa zip berhenti di panjang sekuens terpendek\",\"category\":\"error-based\"},{\"query\":\"Apa kesalahan umum saat pakai reversed pada iterator\",\"category\":\"error-based\"},{\"query\":\"Mengapa sorted tidak mengubah urutan asli sekuens\",\"category\":\"error-based\"},{\"query\":\"Apakah items mengembalikan list atau view\",\"category\":\"confusion\"},{\"query\":\"Bedanya enumerate dan range dalam perulangan apa\",\"category\":\"confusion\"},{\"query\":\"Kapan harus pakai set sebelum sorted\",\"category\":\"confusion\"},{\"query\":\"Mengapa reversed butuh sekuens bukan iterator\",\"category\":\"confusion\"},{\"query\":\"Apakah zip bisa gabungkan lebih dari dua sekuens\",\"category\":\"confusion\"},{\"query\":\"Perbedaan items dan keys saat iterasi dictionary\",\"category\":\"perbandingan\"},{\"query\":\"Mana lebih efisien enumerate atau range len\",\"category\":\"perbandingan\"},{\"query\":\"Kapan zip lebih cocok dibanding loop bersarang\",\"category\":\"perbandingan\"},{\"query\":\"Sorted versus sort mana yang mengubah data asli\",\"category\":\"perbandingan\"},{\"query\":\"Set lalu sorted versus sorted set untuk unik terurut\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 838,
+        "completion_tokens": 3472,
+        "total_tokens": 4310
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T12:03:53+00:00",
+      "duration_s": 59.29
+    }
+  ],
+  "warnings": []
+}

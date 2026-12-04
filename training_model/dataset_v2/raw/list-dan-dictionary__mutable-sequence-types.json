@@ -1,0 +1,67 @@
+{
+  "chapter_slug": "list-dan-dictionary",
+  "chapter_title": "List & Dictionary",
+  "section_id": "mutable-sequence-types",
+  "section_title": "Tipe Sekuens Mutable",
+  "label": "list-dan-dictionary::mutable-sequence-types",
+  "url": "/home/materi/list-dan-dictionary/mutable-sequence-types",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara menambahkan elemen ke akhir list menggunakan method append?",
+      "Apa perbedaan antara method sort dan fungsi sorted pada list?",
+      "Mengapa indeks list dimulai dari nol dalam Python?",
+      "Bagaimana mengakses nilai dictionary menggunakan kunci yang tidak ada?",
+      "Apa fungsi method items pada dictionary saat iterasi?"
+    ],
+    "santai": [
+      "Gimana sih nambahin item di akhir list pake append?",
+      "Kenapa sort mengubah list langsung tapi sorted bikin baru?",
+      "List indeksnya mulai dari nol ya, bener nggak?",
+      "Kalo key ga ada di dict, aksesnya gimana?",
+      "Buat looping key-value di dict pake items kan?"
+    ],
+    "error-based": [
+      "Mengapa list.append mengembalikan None dan bukan list baru?",
+      "Apa yang terjadi jika memanggil sort pada tuple?",
+      "Kenapa dictionary raise KeyError saat key tidak ditemukan?",
+      "Mengapa extend menerima iterable sedangkan append hanya satu objek?",
+      "Apa akibat mengubah list saat sedang diiterasi?"
+    ],
+    "confusion": [
+      "Apakah sorted mengubah list asli atau menghasilkan salinan?",
+      "Bagaimana cara mengurutkan dictionary berdasarkan nilai?",
+      "Mengapa indeks negatif di list mengakses dari akhir?",
+      "Apakah method pop menghapus elemen terakhir secara default?",
+      "Bagaimana membedakan shallow copy dan deep copy pada list?"
+    ],
+    "perbandingan": [
+      "Apa perbedaan list dan tuple dari segi mutabilitas?",
+      "Kapan sebaiknya menggunakan list dibanding dictionary?",
+      "Mana yang lebih cepat, akses list via indeks atau dictionary via key?",
+      "Apakah method extend sama dengan operator + pada list?",
+      "Bagaimana perbedaan iterasi list dan dictionary dengan items?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 25,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Tipe Sekuens Mutable\nBab 5: List & Dictionary\nPoin kunci: List bersifat mutable dan berurutan; indeks dimulai dari 0.; Dictionary menyimpan pasangan key-value dan diakses dengan data[key].; Method seperti append() mengubah list di tempat, sedangkan sorted() menghasilkan list baru.; Gunakan items() untuk menelusuri key dan value sekaligus.\nTujuan bab: Membuat, mengubah, dan mengiris list.; Memakai method list seperti append, extend, pop, dan sort.; Menyimpan dan mengambil nilai dari dictionary berdasarkan key.; Menelusuri list dan dictionary dengan pola yang idiomatis.\nRingkasan bab: Kuasai dua struktur data paling sering dipakai: list yang berurutan dan dictionary yang berbasis key-value, lengkap dengan operasi dan teknik iterasi.\nMateri: Operasi pada tabel berikut didefinisikan pada tipe sekuens mutable. ABC `collections.abc.MutableSequence` disediakan untuk memudahkan implementasi operasi ini dengan benar pada tipe sekuens buatan sendiri.\n\nDalam tabel, *s* adalah instance tipe sekuens mutable, *t* adalah objek iterable apa pun, dan *x* adalah objek arbitrer yang memenuhi batasan tipe dan nilai yang diberlakukan oleh *s* (misalnya, `bytearray` hanya menerima bilangan bulat yang memenuhi batasan nilai `0 <= x <= 255`).\n\nCatatan:\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\n  \"queries\": [\n    {\n      \"query\": \"Bagaimana cara menambahkan elemen ke akhir list menggunakan method append?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Apa perbedaan antara method sort dan fungsi sorted pada list?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Mengapa indeks list dimulai dari nol dalam Python?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Bagaimana mengakses nilai dictionary menggunakan kunci yang tidak ada?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Apa fungsi method items pada dictionary saat iterasi?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Gimana sih nambahin item di akhir list pake append?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Kenapa sort mengubah list langsung tapi sorted bikin baru?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"List indeksnya mulai dari nol ya, bener nggak?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Kalo key ga ada di dict, aksesnya gimana?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Buat looping key-value di dict pake items kan?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Mengapa list.append mengembalikan None dan bukan list baru?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Apa yang terjadi jika memanggil sort pada tuple?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Kenapa dictionary raise KeyError saat key tidak ditemukan?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Mengapa extend menerima iterable sedangkan append hanya satu objek?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Apa akibat mengubah list saat sedang diiterasi?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Apakah sorted mengubah list asli atau menghasilkan salinan?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Bagaimana cara mengurutkan dictionary berdasarkan nilai?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Mengapa indeks negatif di list mengakses dari akhir?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Apakah method pop menghapus elemen terakhir secara default?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Bagaimana membedakan shallow copy dan deep copy pada list?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Apa perbedaan list dan tuple dari segi mutabilitas?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Kapan sebaiknya menggunakan list dibanding dictionary?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Mana yang lebih cepat, akses list via indeks atau dictionary via key?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Apakah method extend sama dengan operator + pada list?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Bagaimana perbedaan iterasi list dan dictionary dengan items?\",\n      \"category\": \"perbandingan\"\n    }\n  ]\n}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 621,
+        "completion_tokens": 2312,
+        "total_tokens": 2933
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T12:07:28+00:00",
+      "duration_s": 75.17
+    }
+  ],
+  "warnings": []
+}

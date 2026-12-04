@@ -1,0 +1,66 @@
+{
+  "chapter_slug": "perulangan",
+  "chapter_title": "Perulangan for & while",
+  "section_id": "the-for-statement",
+  "section_title": "Pernyataan for",
+  "label": "perulangan::the-for-statement",
+  "url": "/home/materi/perulangan/the-for-statement",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara pernyataan for menelusuri setiap elemen dari sebuah iterable?",
+      "Apa fungsi klausa else pada perulangan for jika tidak ada break?",
+      "Mengapa range(start, stop, step) tidak menyertakan nilai stop dalam iterasi?",
+      "Kapan sebaiknya menggunakan perulangan for dibandingkan perulangan while?",
+      "Apa yang terjadi pada variabel target setelah perulangan for selesai?"
+    ],
+    "santai": [
+      "For loop itu kayak ngulang daftar gitu ya, bener nggak?",
+      "Kalau range(3) cuma 0,1,2 kan, kenapa stop nya 3?",
+      "Break di for langsung keluar, continue lanjut ke item berikutnya ya?",
+      "Else di for jalan kalo loop selesai tanpa break, iya kan?",
+      "Variabel di target for tetep ada setelah loop, kecuali list kosong ya?"
+    ],
+    "error-based": [
+      "Kenapa kode saya error saat mengubah variabel target di dalam for?",
+      "Apa penyebab else for tidak dieksekusi meskipun loop selesai normal?",
+      "Mengapa break di dalam nested loop hanya keluar dari loop terdalam?",
+      "Kenapa continue melewati sisa blok tapi tetap lanjut ke iterasi berikutnya?",
+      "Apa yang salah jika range(start, stop) digunakan tanpa step dan hasil tidak seperti diharapkan?"
+    ],
+    "confusion": [
+      "Saya bingung, kapan harus pakai for dan kapan pakai while?",
+      "Mengapa else pada for tidak jalan walaupun loop tidak dihentikan break?",
+      "Apakah variabel target for otomatis terhapus setelah perulangan berakhir?",
+      "Kenapa range(5) menghasilkan 0 sampai 4, bukan 1 sampai 5?",
+      "Saya tidak paham mengapa break tidak menjalankan else for setelah loop berhenti."
+    ],
+    "perbandingan": [
+      "Apa perbedaan utama antara perulangan for dan while dalam penggunaan?",
+      "Bagaimana break dan continue berbeda dalam mengontrol alur perulangan?",
+      "Mengapa else pada for dieksekusi sedangkan else pada while tidak selalu?",
+      "Apakah for dengan iterable string setara dengan while yang memeriksa indeks?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 24,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Pernyataan for\nBab 3: Perulangan for & while\nPoin kunci: for menelusuri item dari sebuah iterable; while mengulang selama kondisi truthy.; range(start, stop, step) tidak memasukkan nilai stop.; break keluar dari loop terdekat; continue langsung ke iterasi berikutnya.; else pada loop berjalan jika loop selesai tanpa break.\nTujuan bab: Membedakan kapan memakai for dan kapan memakai while.; Menggunakan range() untuk membuat urutan angka.; Menghentikan atau melewati iterasi dengan break dan continue.; Memahami else pada loop dan sintaks resmi while/for.\nRingkasan bab: Dari while untuk mengulang selama kondisi benar, for untuk menelusuri urutan, range() untuk membangkitkan angka, sampai break, continue, dan else pada loop.\nMateri: Pernyataan `for` dipakai untuk mengiterasi elemen sebuah sekuens (seperti string, tuple, atau list) atau objek iterable lain:\n\nEkspresi `starred_list` dievaluasi sekali; ekspresi itu harus menghasilkan objek iterable. Sebuah iterator dibuat untuk iterable tersebut. Item pertama yang disediakan iterator kemudian ditugaskan ke daftar target memakai aturan penugasan standar (lihat penugasan), dan suite dijalankan. Proses ini berulang untuk setiap item yang disediakan iterator. Saat iterator habis, suite pada klausa `else`—jika ada—dijalankan, lalu perulangan berhenti.\n\nPernyataan `break` yang dijalankan di suite pertama menghentikan perulangan tanpa menjalankan suite klausa `else`. Pernyataan `continue` yang dijalankan di suite pertama melewati sisa suite dan melanjutkan dengan item berikutnya, atau dengan klausa `else` jika tidak ada item berikutnya.\n\nPerulangan for melakukan penugasan ke variabel-variabel di daftar target. Ini menimpa semua penugasan sebelumnya ke variabel tersebut, termasuk yang dilakukan di dalam suite perulangan for:\n\nNama-nama di daftar target tidak dihapus saat perulangan selesai, tetapi jika sekuensnya kosong, nama-nama itu sama sekali tidak akan diberi nilai oleh perulangan. Petunjuk: tipe bawaan `range()` merepresentasikan sekuens aritmetika bilangan bulat yang tidak dapat diubah. Misalnya, mengiterasi `range(3)` menghasilkan 0, 1, lalu 2.\n\nDiubah pada versi 3.11: Elemen berbintang (starred) kini diperbolehkan dalam daftar ekspresi.\nContoh kode (konteks, jangan disalin ke pertanyaan):\n# Bentuk umum pernyataan for:\n# for target in iterable:\n#     blok_kode\n# else:\n#     blok_kode_setelah_perulangan\n\nfor angka in range(3):\n    print(angka)\nelse:\n    print(\"Perulangan selesai\")\n\nfor i in range(10):\n    print(i)\n    i = 5  # Nilai i akan ditimpa oleh indeks berikutnya dari range\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana cara pernyataan for menelusuri setiap elemen dari sebuah iterable?\",\"category\":\"formal\"},{\"query\":\"Apa fungsi klausa else pada perulangan for jika tidak ada break?\",\"category\":\"formal\"},{\"query\":\"Mengapa range(start, stop, step) tidak menyertakan nilai stop dalam iterasi?\",\"category\":\"formal\"},{\"query\":\"Kapan sebaiknya menggunakan perulangan for dibandingkan perulangan while?\",\"category\":\"formal\"},{\"query\":\"Apa yang terjadi pada variabel target setelah perulangan for selesai?\",\"category\":\"formal\"},{\"query\":\"For loop itu kayak ngulang daftar gitu ya, bener nggak?\",\"category\":\"santai\"},{\"query\":\"Kalau range(3) cuma 0,1,2 kan, kenapa stop nya 3?\",\"category\":\"santai\"},{\"query\":\"Break di for langsung keluar, continue lanjut ke item berikutnya ya?\",\"category\":\"santai\"},{\"query\":\"Else di for jalan kalo loop selesai tanpa break, iya kan?\",\"category\":\"santai\"},{\"query\":\"Variabel di target for tetep ada setelah loop, kecuali list kosong ya?\",\"category\":\"santai\"},{\"query\":\"Kenapa kode saya error saat mengubah variabel target di dalam for?\",\"category\":\"error-based\"},{\"query\":\"Apa penyebab else for tidak dieksekusi meskipun loop selesai normal?\",\"category\":\"error-based\"},{\"query\":\"Mengapa break di dalam nested loop hanya keluar dari loop terdalam?\",\"category\":\"error-based\"},{\"query\":\"Kenapa continue melewati sisa blok tapi tetap lanjut ke iterasi berikutnya?\",\"category\":\"error-based\"},{\"query\":\"Apa yang salah jika range(start, stop) digunakan tanpa step dan hasil tidak seperti diharapkan?\",\"category\":\"error-based\"},{\"query\":\"Saya bingung, kapan harus pakai for dan kapan pakai while?\",\"category\":\"confusion\"},{\"query\":\"Mengapa else pada for tidak jalan walaupun loop tidak dihentikan break?\",\"category\":\"confusion\"},{\"query\":\"Apakah variabel target for otomatis terhapus setelah perulangan berakhir?\",\"category\":\"confusion\"},{\"query\":\"Kenapa range(5) menghasilkan 0 sampai 4, bukan 1 sampai 5?\",\"category\":\"confusion\"},{\"query\":\"Saya tidak paham mengapa break tidak menjalankan else for setelah loop berhenti.\",\"category\":\"confusion\"},{\"query\":\"Apa perbedaan utama antara perulangan for dan while dalam penggunaan?\",\"category\":\"perbandingan\"},{\"query\":\"Kapan lebih efisien menggunakan range() dibandingkan list angka manual?\",\"category\":\"perbandingan\"},{\"query\":\"Bagaimana break dan continue berbeda dalam mengontrol alur perulangan?\",\"category\":\"perbandingan\"},{\"query\":\"Mengapa else pada for dieksekusi sedangkan else pada while tidak selalu?\",\"category\":\"perbandingan\"},{\"query\":\"Apakah for dengan iterable string setara dengan while yang memeriksa indeks?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 1001,
+        "completion_tokens": 2621,
+        "total_tokens": 3622
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:42:10+00:00",
+      "duration_s": 75.2
+    }
+  ],
+  "warnings": []
+}

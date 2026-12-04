@@ -1,0 +1,86 @@
+name: pyjourney-backend
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    command: >
+      sh -c "flask --app wsgi run --host 0.0.0.0 --port 5000 --debug"
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      APP_ENV: development
+      DATABASE_URL: mysql+pymysql://${MYSQL_USER:-pyjourney}:${MYSQL_PASSWORD:-pyjourney}@db:3306/${MYSQL_DATABASE:-pyjourney}?charset=utf8mb4
+      TEST_DATABASE_URL: mysql+pymysql://${MYSQL_USER:-pyjourney}:${MYSQL_PASSWORD:-pyjourney}@db:3306/${MYSQL_DATABASE:-pyjourney}_test?charset=utf8mb4
+      REDIS_URL: redis://redis:6379/0
+      RATELIMIT_STORAGE_URI: redis://redis:6379/1
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      AI_ARTIFACTS_DIR: /app/training_model/output_artifacts
+      CORPUS_METADATA_PATH: /app/training_model/output_artifacts/corpus_metadata_v2.json
+      LLM_MOCK: ${LLM_MOCK:-false}
+    volumes:
+      - ..:/app
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:5000/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-pyjourney}
+      MYSQL_USER: ${MYSQL_USER:-pyjourney}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-pyjourney}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "8081:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  mysql_data:
+  redis_data:

@@ -1,0 +1,67 @@
+{
+  "chapter_slug": "perulangan",
+  "chapter_title": "Perulangan for & while",
+  "section_id": "else-clauses-on-loops",
+  "section_title": "Klausa else pada Perulangan",
+  "label": "perulangan::else-clauses-on-loops",
+  "url": "/home/materi/perulangan/else-clauses-on-loops",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana klausa else berperilaku ketika perulangan for selesai tanpa break?",
+      "Apakah klausa else dieksekusi jika perulangan while dihentikan oleh pernyataan return?",
+      "Mengapa klausa else pada perulangan tidak dijalankan ketika terjadi pengecualian?",
+      "Kapan klausa else pada perulangan for akan dieksekusi sesuai definisi resmi?",
+      "Apa perbedaan eksekusi klausa else antara perulangan for dan while?"
+    ],
+    "santai": [
+      "Else di loop for jalan kalo nggak ada break, ya?",
+      "Kalo while berhenti pakai break, else-nya ikut kelewat gak?",
+      "Gue bingung, else di for itu mirip try-except gak sih?",
+      "Kalau loop selesai normal, else pasti jalan, benar kan?",
+      "Break di dalam for bikin else nggak ke-execute, ya?"
+    ],
+    "error-based": [
+      "Mengapa kode saya menampilkan else meskipun break sudah dijalankan?",
+      "Apakah else pada while tetap jalan setelah return di dalam loop?",
+      "Kenapa else tidak dieksekusi walaupun kondisi while menjadi salah?",
+      "Saya letakkan else di dalam if, mengapa tidak berfungsi seperti loop?",
+      "Apakah pengecualian di dalam loop menyebabkan else dilewati?"
+    ],
+    "confusion": [
+      "Apakah else pada for sama dengan else pada if?",
+      "Mengapa else loop dieksekusi saat tidak ada break, bukan saat break?",
+      "Bagaimana cara membedakan else milik loop dan else milik try?",
+      "Apakah else pada while berjalan setelah kondisi false atau setelah break?",
+      "Saya kira else loop selalu jalan, ternyata tidak kalau ada break."
+    ],
+    "perbandingan": [
+      "Apa bedanya eksekusi else antara for dan while ketika tidak ada break?",
+      "Mana yang lebih cocok pakai else: for atau while?",
+      "Apakah else pada for dieksekusi setelah iterasi terakhir, sedangkan while setelah kondisi salah?",
+      "Bandungkan perilaku else ketika loop dihentikan oleh break versus return.",
+      "Perbedaan else loop dan else try dalam menangani situasi tanpa break atau exception."
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 25,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Klausa else pada Perulangan\nBab 3: Perulangan for & while\nPoin kunci: for menelusuri item dari sebuah iterable; while mengulang selama kondisi truthy.; range(start, stop, step) tidak memasukkan nilai stop.; break keluar dari loop terdekat; continue langsung ke iterasi berikutnya.; else pada loop berjalan jika loop selesai tanpa break.\nTujuan bab: Membedakan kapan memakai for dan kapan memakai while.; Menggunakan range() untuk membuat urutan angka.; Menghentikan atau melewati iterasi dengan break dan continue.; Memahami else pada loop dan sintaks resmi while/for.\nRingkasan bab: Dari while untuk mengulang selama kondisi benar, for untuk menelusuri urutan, range() untuk membangkitkan angka, sampai break, continue, dan else pada loop.\nMateri: Dalam perulangan `for` atau `while`, pernyataan `break` bisa dipasangkan dengan klausa `else`. Jika perulangan selesai tanpa menjalankan `break`, klausa `else` akan dijalankan.\n\nPada perulangan `for`, klausa `else` dijalankan setelah perulangan menyelesaikan iterasi terakhirnya, yaitu jika tidak ada break yang terjadi.\n\nPada perulangan `while`, klausa itu dijalankan setelah kondisi perulangan menjadi salah.\n\nPada kedua jenis perulangan, klausa `else` **tidak** dijalankan jika perulangan dihentikan oleh `break`. Tentu saja, cara lain untuk mengakhiri perulangan lebih awal, seperti `return` atau pengecualian yang dimunculkan, juga akan melewati eksekusi klausa `else`.\n\nHal ini dicontohkan pada perulangan `for` berikut, yang mencari bilangan prima:\n\n(Ya, ini kode yang benar. Perhatikan baik-baik: klausa `else` milik perulangan `for`, **bukan** pernyataan `if`.)\n\nSalah satu cara memahami klausa else adalah membayangkannya dipasangkan dengan `if` di dalam perulangan. Saat perulangan berjalan, ia akan menjalankan urutan seperti if/if/if/else. `if` berada di dalam perulangan dan ditemui beberapa kali. Jika kondisinya pernah benar, `break` akan terjadi. Jika kondisinya tidak pernah benar, klausa `else` di luar perulangan akan dijalankan.\n\nSaat dipakai dengan perulangan, klausa `else` lebih mirip dengan klausa `else` pada pernyataan `try` daripada klausa `else` pada pernyataan `if`: klausa `else` pada `try` berjalan ketika tidak ada pengecualian, dan klausa `else` pada perulangan berjalan ketika tidak ada `break`. Untuk pembahasan lebih lanjut tentang pernyataan `try` dan pengecualian, lihat bagian Penanganan Pengecualian.\nContoh kode (konteks, jangan disalin ke pertanyaan):\nfor n in range(2, 10):\n    for x in range(2, n):\n        if n % x == 0:\n            print(n, \"=\", x, \"*\", n // x)\n            break\n    else:\n        # Perulangan selesai tanpa menemukan faktor\n        print(n, \"adalah bilangan prima\")\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\n  \"queries\": [\n    {\n      \"query\": \"Bagaimana klausa else berperilaku ketika perulangan for selesai tanpa break?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Apakah klausa else dieksekusi jika perulangan while dihentikan oleh pernyataan return?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Mengapa klausa else pada perulangan tidak dijalankan ketika terjadi pengecualian?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Kapan klausa else pada perulangan for akan dieksekusi sesuai definisi resmi?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Apa perbedaan eksekusi klausa else antara perulangan for dan while?\",\n      \"category\": \"formal\"\n    },\n    {\n      \"query\": \"Else di loop for jalan kalo nggak ada break, ya?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Kalo while berhenti pakai break, else-nya ikut kelewat gak?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Gue bingung, else di for itu mirip try-except gak sih?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Kalau loop selesai normal, else pasti jalan, benar kan?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Break di dalam for bikin else nggak ke-execute, ya?\",\n      \"category\": \"santai\"\n    },\n    {\n      \"query\": \"Mengapa kode saya menampilkan else meskipun break sudah dijalankan?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Apakah else pada while tetap jalan setelah return di dalam loop?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Kenapa else tidak dieksekusi walaupun kondisi while menjadi salah?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Saya letakkan else di dalam if, mengapa tidak berfungsi seperti loop?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Apakah pengecualian di dalam loop menyebabkan else dilewati?\",\n      \"category\": \"error-based\"\n    },\n    {\n      \"query\": \"Apakah else pada for sama dengan else pada if?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Mengapa else loop dieksekusi saat tidak ada break, bukan saat break?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Bagaimana cara membedakan else milik loop dan else milik try?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Apakah else pada while berjalan setelah kondisi false atau setelah break?\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Saya kira else loop selalu jalan, ternyata tidak kalau ada break.\",\n      \"category\": \"confusion\"\n    },\n    {\n      \"query\": \"Apa bedanya eksekusi else antara for dan while ketika tidak ada break?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Mana yang lebih cocok pakai else: for atau while?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Apakah else pada for dieksekusi setelah iterasi terakhir, sedangkan while setelah kondisi salah?\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Bandungkan perilaku else ketika loop dihentikan oleh break versus return.\",\n      \"category\": \"perbandingan\"\n    },\n    {\n      \"query\": \"Perbedaan else loop dan else try dalam menangani situasi tanpa break atau exception.\",\n      \"category\": \"perbandingan\"\n    }\n  ]\n}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 1071,
+        "completion_tokens": 2689,
+        "total_tokens": 3760
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:40:11+00:00",
+      "duration_s": 103.62
+    }
+  ],
+  "warnings": []
+}

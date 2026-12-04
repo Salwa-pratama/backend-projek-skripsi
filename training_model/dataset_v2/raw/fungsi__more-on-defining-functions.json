@@ -1,0 +1,67 @@
+{
+  "chapter_slug": "fungsi",
+  "chapter_title": "Fungsi dengan def",
+  "section_id": "more-on-defining-functions",
+  "section_title": "Lebih Lanjut tentang Mendefinisikan Fungsi",
+  "label": "fungsi::more-on-defining-functions",
+  "url": "/home/materi/fungsi/more-on-defining-functions",
+  "model": "nemotron-3-ultra-550b-a55b:free",
+  "generated_at": "2026-12-03T12:41:16+00:00",
+  "categories": {
+    "formal": [
+      "Bagaimana cara mendefinisikan fungsi dengan parameter default yang dievaluasi sekali saat definisi?",
+      "Apakah docstring merupakan string pertama di dalam fungsi dan dapat diakses melalui __doc__?",
+      "Mengapa nilai default argumen hanya dievaluasi sekali pada saat fungsi didefinisikan?",
+      "Bagaimana penggunaan *args dan **kwargs memungkinkan fungsi menerima argumen tak terbatas?",
+      "Apa fungsi dari tanda / dan * dalam definisi parameter khusus?"
+    ],
+    "santai": [
+      "Gimana caranya bikin fungsi yang defaultnya cuma dievaluasi sekali?",
+      "Kenapa docstring harus ditaruh paling atas di dalam fungsi?",
+      "Lho, kok *args dan **kwargs bisa nampung argumen banyak banget?",
+      "Apa bedanya parameter posisional ama keyword argument ya?",
+      "Kenapa default list di fungsi bisa bikin data tercampur antar pemanggilan?"
+    ],
+    "error-based": [
+      "Apa kesalahan yang muncul jika argumen keyword duplikat diberikan saat memanggil fungsi?",
+      "Mengapa mengubah default list di dalam fungsi mempengaruhi pemanggilan berikutnya?",
+      "Apa yang terjadi jika positional argument diletakkan setelah keyword argument?",
+      "Kenapa fungsi tanpa return mengembalikan None secara otomatis?",
+      "Apa error yang muncul saat memanggil fungsi dengan argumen keyword yang tidak dikenali?"
+    ],
+    "confusion": [
+      "Saya bingung kenapa nilai default tidak berubah meski variabel global diubah.",
+      "Mengapa *args harus diletakkan sebelum **kwargs dalam definisi fungsi?",
+      "Apakah argumen default dievaluasi setiap kali fungsi dipanggil atau hanya sekali?",
+      "Saya tidak paham perbedaan antara parameter posisional-only dan keyword-only.",
+      "Kenapa docstring bisa diakses lewat __doc__ tapi tidak dieksekusi?"
+    ],
+    "perbandingan": [
+      "Apa perbedaan antara parameter default dan parameter tanpa default?",
+      "Bagaimana perbedaan perilaku *args dibandingkan **kwargs saat memanggil fungsi?",
+      "Mana yang lebih efisien, positional argument atau keyword argument?",
+      "Apa bedanya fungsi dengan return nilai dan fungsi tanpa return?",
+      "Perbedaan apa antara definisi fungsi menggunakan / dan tanpa tanda tersebut?"
+    ]
+  },
+  "calls": [
+    {
+      "category": "mixed",
+      "requested": 25,
+      "accepted": 25,
+      "status": "ok",
+      "prompt": "Kamu adalah generator dataset pertanyaan siswa berbahasa Indonesia.\n\nTUGAS\nBuat tepat 25 pertanyaan siswa tentang section materi di bawah ini.\nKomposisi yang diinginkan: 5 `formal`, 5 `santai`, 5 `error-based`, 5 `confusion`,\ndan 5 `perbandingan`. Jika jumlah yang diminta bukan 25, bagi secara merata.\nSetiap pertanyaan WAJIB punya field category yang salah satu nilainya:\nformal, santai, error-based, confusion, perbandingan.\n\nKONTEKS MATERI\nSection: Lebih Lanjut tentang Mendefinisikan Fungsi\nBab 4: Fungsi dengan def\nPoin kunci: Fungsi tanpa return mengembalikan None.; Argumen default dievaluasi sekali saat fungsi didefinisikan, bukan setiap pemanggilan.; Keyword argument membuat pemanggilan lebih terbaca; *args dan **kwargs menampung argumen tak terbatas.; Docstring adalah string pertama di dalam fungsi dan bisa diakses lewat __doc__.\nTujuan bab: Mendefinisikan dan memanggil fungsi dengan def.; Menggunakan parameter posisional, keyword, default, dan variadic.; Memahami return, scope lokal, dan docstring.; Membaca sintaks formal function definitions di language reference.\nRingkasan bab: Belajar mendefinisikan fungsi, memberi parameter, mengembalikan nilai, memakai argumen default dan keyword, serta menulis docstring yang baik.\nMateri: Kamu juga bisa mendefinisikan fungsi dengan jumlah argumen yang bervariasi. Ada tiga bentuk, yang bisa dikombinasikan.\n\nNilai Argumen Default\n\nBentuk yang paling berguna adalah menentukan nilai default untuk satu atau lebih argumen. Ini menciptakan fungsi yang bisa dipanggil dengan lebih sedikit argumen daripada yang didefinisikan. Sebagai contoh:\n\nFungsi ini bisa dipanggil dengan beberapa cara:\n\nContoh ini juga memperkenalkan kata kunci `in`. Ini menguji apakah sebuah sekuens mengandung nilai tertentu.\n\nNilai default dievaluasi pada saat definisi fungsi, di lingkup *pendefinisian*, sehingga\n\nakan mencetak `5`.\n\n**Peringatan penting:** Nilai default hanya dievaluasi sekali. Ini membuat perbedaan ketika nilai default berupa objek yang mutable seperti list, dictionary, atau instance sebagian besar kelas. Misalnya, fungsi berikut mengakumulasi argumen yang dilewatkan kepadanya pada pemanggilan berikutnya:\n\nIni akan mencetak\n\nJika kamu tidak ingin nilai default dibagi antar pemanggilan berikutnya, kamu bisa menulis fungsi seperti ini:\n\nArgumen Kata Kunci\n\nFungsi juga bisa dipanggil memakai argumen kata kunci dengan bentuk `kwarg=value`. Misalnya, fungsi berikut:\n\nmenerima satu argumen wajib (`voltage`) dan tiga argumen opsional (`state`, `action`, dan `type`). Fungsi ini bisa dipanggil dengan salah satu cara berikut:\n\ntetapi semua pemanggilan berikut tidak valid:\n\nDalam pemanggilan fungsi, argumen kata kunci harus mengikuti argumen posisional. Semua argumen kata kunci yang dilewatkan harus cocok dengan salah satu argumen yang diterima fungsi (misalnya `actor` bukan argumen yang valid untuk fungsi `parrot`), dan urutannya tidak penting. Ini juga mencakup argumen non-opsional (misalnya `parrot(voltage=1000)` juga valid). Tidak ada argumen yang boleh menerima nilai lebih dari sekali. Berikut contoh yang gagal karena batasan ini:\n\nKetika parameter formal terakhir berbentuk `**name`, ia menerima dictionary (lihat Tipe Mapping — dict) yang berisi semua argumen kata kunci kecuali yang bersesuaian dengan parameter formal. Ini bisa dikombinasikan dengan parameter formal berbentuk `*name` (dijelaskan di subbagian berikutnya) yang menerima tuple berisi argumen posisional di luar daftar parameter formal. (`*name` harus muncul sebelum `**name`.) Misalnya, jika kita mendefinisikan fungsi seperti ini:\n\nIa bisa dipanggil seperti ini:\n\ndan tentu saja ia akan mencetak:\n\nPerhatikan bahwa urutan pencetakan argumen kata kunci dijamin sesuai dengan urutan pemberiannya pada pemanggilan fungsi.\n\nParameter Khusus\n\nSecara bawaan, argumen bisa dilewatkan ke fungsi Python baik berdasarkan posisi maupun secara eksplisit berdasarkan kata kunci. Untuk keterbacaan dan performa, masuk akal membatasi cara argumen dilewatkan sehingga pengembang cukup melihat definisi fungsi untuk menentukan apakah item dilewatkan berdasarkan posisi, berdasarkan posisi atau kata kunci, atau berdasarkan kata kunci.\n\nDefinisi fungsi bisa terlihat seperti:\n\ndi mana `/` dan `*` bersifat opsional. Jika dipa\nContoh kode (konteks, jangan disalin ke pertanyaan):\ndef tanya_ok(daftar_jawaban, percobaan=4, pengingat=\"Coba lagi!\"):\n    for jawaban in daftar_jawaban:\n        if jawaban in {\"y\", \"ye\", \"yes\"}:\n            return True\n        if jawaban in {\"n\", \"no\", \"nop\", \"nope\"}:\n            return False\n        percobaan -= 1\n        if percobaan < 0:\n            raise ValueError(\"jawaban pengguna tidak valid\")\n        print(pengingat)\n    return False\n\nprint(tanya_ok([\"mungkin\", \"y\"]))\nprint(tanya_ok([\"n\"]))\n\nnilai_awal = 5\n\ndef f(arg=nilai_awal):\n    print(arg)\n\nnilai_awal = 6\nf()  # tetap memakai nilai 5 karena default dievaluasi saat fungsi didefinisikan\n\nATURAN\n1. Bahasa Indonesia, sesuai gaya kategori.\n2. Tanpa kode, tanpa markdown, tanpa jawaban.\n3. Panjang 5-25 kata.\n4. Jangan menyalin judul section mentah-mentah.\n5. Setiap pertanyaan harus relevan dengan materi di atas.\n6. Jangan menyebut nama variabel contoh seperti foo, bar, atau baz.\n\nFORMAT OUTPUT\nBalas HANYA JSON valid:\n{\"queries\":[{\"query\":\"...\",\"category\":\"formal\"}]}",
+      "response": "{\"queries\":[{\"query\":\"Bagaimana cara mendefinisikan fungsi dengan parameter default yang dievaluasi sekali saat definisi?\",\"category\":\"formal\"},{\"query\":\"Apakah docstring merupakan string pertama di dalam fungsi dan dapat diakses melalui __doc__?\",\"category\":\"formal\"},{\"query\":\"Mengapa nilai default argumen hanya dievaluasi sekali pada saat fungsi didefinisikan?\",\"category\":\"formal\"},{\"query\":\"Bagaimana penggunaan *args dan **kwargs memungkinkan fungsi menerima argumen tak terbatas?\",\"category\":\"formal\"},{\"query\":\"Apa fungsi dari tanda / dan * dalam definisi parameter khusus?\",\"category\":\"formal\"},{\"query\":\"Gimana caranya bikin fungsi yang defaultnya cuma dievaluasi sekali?\",\"category\":\"santai\"},{\"query\":\"Kenapa docstring harus ditaruh paling atas di dalam fungsi?\",\"category\":\"santai\"},{\"query\":\"Lho, kok *args dan **kwargs bisa nampung argumen banyak banget?\",\"category\":\"santai\"},{\"query\":\"Apa bedanya parameter posisional ama keyword argument ya?\",\"category\":\"santai\"},{\"query\":\"Kenapa default list di fungsi bisa bikin data tercampur antar pemanggilan?\",\"category\":\"santai\"},{\"query\":\"Apa kesalahan yang muncul jika argumen keyword duplikat diberikan saat memanggil fungsi?\",\"category\":\"error-based\"},{\"query\":\"Mengapa mengubah default list di dalam fungsi mempengaruhi pemanggilan berikutnya?\",\"category\":\"error-based\"},{\"query\":\"Apa yang terjadi jika positional argument diletakkan setelah keyword argument?\",\"category\":\"error-based\"},{\"query\":\"Kenapa fungsi tanpa return mengembalikan None secara otomatis?\",\"category\":\"error-based\"},{\"query\":\"Apa error yang muncul saat memanggil fungsi dengan argumen keyword yang tidak dikenali?\",\"category\":\"error-based\"},{\"query\":\"Saya bingung kenapa nilai default tidak berubah meski variabel global diubah.\",\"category\":\"confusion\"},{\"query\":\"Mengapa *args harus diletakkan sebelum **kwargs dalam definisi fungsi?\",\"category\":\"confusion\"},{\"query\":\"Apakah argumen default dievaluasi setiap kali fungsi dipanggil atau hanya sekali?\",\"category\":\"confusion\"},{\"query\":\"Saya tidak paham perbedaan antara parameter posisional-only dan keyword-only.\",\"category\":\"confusion\"},{\"query\":\"Kenapa docstring bisa diakses lewat __doc__ tapi tidak dieksekusi?\",\"category\":\"confusion\"},{\"query\":\"Apa perbedaan antara parameter default dan parameter tanpa default?\",\"category\":\"perbandingan\"},{\"query\":\"Bagaimana perbedaan perilaku *args dibandingkan **kwargs saat memanggil fungsi?\",\"category\":\"perbandingan\"},{\"query\":\"Mana yang lebih efisien, positional argument atau keyword argument?\",\"category\":\"perbandingan\"},{\"query\":\"Apa bedanya fungsi dengan return nilai dan fungsi tanpa return?\",\"category\":\"perbandingan\"},{\"query\":\"Perbedaan apa antara definisi fungsi menggunakan / dan tanpa tanda tersebut?\",\"category\":\"perbandingan\"}]}",
+      "parsed_count": 25,
+      "usage": {
+        "prompt_tokens": 1452,
+        "completion_tokens": 2601,
+        "total_tokens": 4053
+      },
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "timestamp": "2026-12-03T11:44:02+00:00",
+      "duration_s": 87.64
+    }
+  ],
+  "warnings": []
+}

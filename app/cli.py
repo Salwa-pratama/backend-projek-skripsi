@@ -103,6 +103,19 @@ def seed_quests():
         f"{result['unchanged']} tetap."
     )
 
+@click.command("seed-badges")
+@with_appcontext
+def seed_badges():
+    """Sinkronkan 3 badge katalog fase 2B (idempotent)."""
+    from .modules.gamification.seed import seed_badges as _seed
+
+    result = _seed()
+    click.echo(
+        f"Selesai: {result['created']} baru, {result['updated']} diperbarui, "
+        f"{result['unchanged']} tetap."
+    )
+
+
 @click.command("openapi")
 @click.option("--output", default="openapi.json", help="Path file output.")
 @with_appcontext
@@ -116,6 +129,7 @@ def export_openapi(output):
 
 def register_cli(app) -> None:
     app.cli.add_command(seed_quests)
+    app.cli.add_command(seed_badges)
     app.cli.add_command(seed_corpus)
     app.cli.add_command(sync_corpus)
     app.cli.add_command(create_admin)

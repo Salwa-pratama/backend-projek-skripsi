@@ -8,6 +8,7 @@ from ..modules.chat.router import blp as chat_blp
 from ..modules.corpus_sync.router import blp as admin_corpus_blp
 from ..modules.execution.router import blp as execution_blp
 from ..modules.feedback.router import blp as feedback_blp
+from ..modules.gamification.router import blp as gamification_blp
 from ..modules.materi.router import blp as materi_blp
 
 health_bp = Blueprint("health", __name__)
@@ -37,5 +38,13 @@ def readyz():
 
 def register_blueprints(app) -> None:
     app.register_blueprint(health_bp)
-    for blueprint in (auth_blp, materi_blp, chat_blp, feedback_blp, admin_corpus_blp, execution_blp):
+    for blueprint in (
+        auth_blp,
+        materi_blp,
+        chat_blp,
+        feedback_blp,
+        admin_corpus_blp,
+        execution_blp,
+        gamification_blp,
+    ):
         api.register_blueprint(blueprint)

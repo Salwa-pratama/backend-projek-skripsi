@@ -2,6 +2,8 @@
 
 from marshmallow import Schema, fields, validate
 
+from ..store.schema import UTCDateTime
+
 
 class GamificationDataSchema(Schema):
     focus_xp = fields.Integer()
@@ -58,3 +60,49 @@ class BadgeSchema(Schema):
 
 class BadgeListSchema(Schema):
     badges = fields.List(fields.Nested(BadgeSchema))
+
+class DailyRewardSchema(Schema):
+    available = fields.Boolean()
+    reward = fields.Integer()
+    day_in_cycle = fields.Integer()
+    streak = fields.Integer()
+    coins = fields.Integer()
+    next_claim_at = UTCDateTime()
+
+class DailyRewardClaimSchema(Schema):
+    ok = fields.Boolean()
+    claimed = fields.Boolean()
+    coins_awarded = fields.Integer()
+    day_in_cycle = fields.Integer()
+    streak = fields.Integer()
+    coins = fields.Integer()
+    next_claim_at = UTCDateTime()
+
+class ActivityQuerySchema(Schema):
+    weeks = fields.Integer(load_default=4, validate=validate.Range(min=1, max=12))
+
+class ActivityDaySchema(Schema):
+    date = fields.String()
+    count = fields.Integer()
+
+class ActivitySchema(Schema):
+    weeks = fields.List(fields.List(fields.Nested(ActivityDaySchema)))
+
+class PeerSchema(Schema):
+    name = fields.String()
+    level = fields.Integer()
+    focus_xp = fields.Integer()
+    badges_count = fields.Integer()
+
+class PeersSchema(Schema):
+    kelas = fields.String(allow_none=True)
+    peers = fields.List(fields.Nested(PeerSchema))
+
+class DailyQuestSchema(Schema):
+    slug = fields.String()
+    title = fields.String()
+    done_today = fields.Boolean()
+    passed = fields.Boolean()
+
+class DailyQuestsSchema(Schema):
+    quests = fields.List(fields.Nested(DailyQuestSchema))

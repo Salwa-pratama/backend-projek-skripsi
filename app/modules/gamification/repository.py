@@ -165,3 +165,86 @@ def add_user_badge(user_id: int, badge_slug: str) -> UserBadge:
     row = UserBadge(user_id=user_id, badge_slug=badge_slug)
     db.session.add(row)
     return row
+
+
+# --- Fase 2D: daily reward, activity, peers, daily quests ---
+
+
+def daily_reward_refs(user_id: int, limit: int = 400) -> list[str]:
+    """Tanggal-tanggal (ref ISO) klaim daily reward, terbaru dulu."""
+    rows = db.session.execute(
+        db.select(GamificationEvent.ref)
+        .where(
+            GamificationEvent.user_id == user_id,
+            GamificationEvent.kind == "daily_reward",
+        )
+        .order_by(GamificationEvent.created_at.desc())
+        .limit(limit)
+    ).all()
+    return [ref for (ref,) in rows]
+
+
+def activity_counts(user_id: int, start: datetime, end: datetime) -> dict:
+    """Jumlah event aktivitas per tanggal UTC dalam satu GROUP BY."""
+    day = func.date(GamificationEvent.created_at)
+    rows = db.session.execute(
+        db.select(day, func.count(GamificationEvent.id))
+        .where(
+            GamificationEvent.user_id == user_id,
+            GamificationEvent.kind.in_(
+                ("quest_xp", "quest_coins", "purchase", "daily_reward")
+            ),
+            GamificationEvent.created_at >= start,
+            GamificationEvent.created_at < end,
+        )
+        .group_by(day)
+    ).all()
+    return {str(key)[:10]: int(total or 0) for key, total in rows}
+
+
+def peers_for_class(kelas: str, exclude_user_id: int, limit: int = 5):
+    """Teman sekelas (selain diri sendiri), urut XP turun, satu query."""
+    xp = func.coalesce(UserGamification.focus_xp, 0)
+    return db.session.execute(
+        db.select(User, UserGamification)
+        .outerjoin(UserGamification, UserGamification.user_id == User.id)
+        .where(
+            User.kelas == kelas,
+            User.id != exclude_user_id,
+            User.role == "student",
+            User.is_active.is_(True),
+        )
+        .order_by(xp.desc(), User.name, User.id)
+        .limit(limit)
+    ).all()
+
+
+def list_quests():
+    from ...models.quest import Quest
+
+    return list(
+        db.session.scalars(
+            db.select(Quest)
+            .where(Quest.is_active.is_(True))
+            .order_by(Quest.order_index, Quest.id)
+        ).all()
+    )
+
+
+def progress_map(user_id: int) -> dict[str, UserQuestProgress]:
+    rows = db.session.scalars(
+        db.select(UserQuestProgress).where(UserQuestProgress.user_id == user_id)
+    ).all()
+    return {row.quest_slug: row for row in rows}
+
+
+def quest_event_refs_on(user_id: int, day) -> set[str]:
+    """Slug misi yang aktivitas XP-nya tercatat pada tanggal UTC tertentu."""
+    rows = db.session.execute(
+        db.select(func.distinct(GamificationEvent.ref)).where(
+            GamificationEvent.user_id == user_id,
+            GamificationEvent.kind == "quest_xp",
+            func.date(GamificationEvent.created_at) == day.isoformat(),
+        )
+    ).all()
+    return {ref for (ref,) in rows}

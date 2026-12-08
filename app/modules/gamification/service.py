@@ -7,7 +7,7 @@ Aturan fase 2A:
 - User lama mulai dari 0 XP tanpa backfill.
 """
 
-from datetime import timedelta
+from datetime import date, datetime, time, timedelta
 
 from sqlalchemy.exc import IntegrityError
 
@@ -289,3 +289,166 @@ def leaderboard_payload(scope: str = "weekly") -> dict:
         leaderboard.append(row)
 
     return {"leaderboard": leaderboard}
+
+
+# --- Fase 2D: daily reward, aktivitas, peers, daily quests ---
+
+DAILY_REWARDS = (10, 15, 20, 25, 30, 40, 50)
+
+def _today() -> date:
+    return utcnow().date()
+
+def _next_claim_at(today: date) -> datetime:
+    return datetime.combine(today + timedelta(days=1), time.min)
+
+def _reward_dates(user_id: int) -> set[date]:
+    dates: set[date] = set()
+    for ref in repository.daily_reward_refs(user_id):
+        try:
+            dates.add(date.fromisoformat(ref))
+        except ValueError:
+            continue
+    return dates
+
+def _streak_ending(dates: set[date], end: date) -> int:
+    streak = 0
+    current = end
+    while current in dates:
+        streak += 1
+        current -= timedelta(days=1)
+    return streak
+
+def _cycle_day(streak: int) -> int:
+    if streak <= 0:
+        return 1
+    return ((streak - 1) % len(DAILY_REWARDS)) + 1
+
+def _daily_state(user_id: int, today: date) -> dict:
+    dates = _reward_dates(user_id)
+    claimed_today = today in dates
+    # Streak berjalan: kalau sudah klaim hari ini hitung sampai hari ini,
+    # kalau belum berakhir di kemarin.
+    anchor = today if claimed_today else today - timedelta(days=1)
+    streak = _streak_ending(dates, anchor)
+    effective = streak if claimed_today else streak + 1
+    day = _cycle_day(effective)
+    return {
+        "dates": dates,
+        "claimed_today": claimed_today,
+        "streak": streak,
+        "effective": effective,
+        "day_in_cycle": day,
+        "reward": DAILY_REWARDS[day - 1],
+    }
+
+def daily_reward_payload(user) -> dict:
+    profile = ensure_profile(user)
+    today = _today()
+    state = _daily_state(user.id, today)
+    return {
+        "available": not state["claimed_today"],
+        "reward": state["reward"],
+        "day_in_cycle": state["day_in_cycle"],
+        "streak": state["streak"],
+        "coins": profile.coins or 0,
+        "next_claim_at": _next_claim_at(today),
+    }
+
+def claim_daily_reward(user) -> dict:
+    today = _today()
+    profile = ensure_profile(user)
+
+    state = _daily_state(user.id, today)
+    if state["claimed_today"]:
+        return _daily_claim_response(profile, state, claimed=False, awarded=0)
+
+    reward = state["reward"]
+    repository.add_event(user.id, "daily_reward", today.isoformat(), reward)
+    profile.coins = (profile.coins or 0) + reward
+    try:
+        db.session.commit()
+    except IntegrityError:
+        # Replay dari request bersamaan: satu-satunya yang menang menulis.
+        db.session.rollback()
+        profile = repository.get_profile(user.id)
+        state = _daily_state(user.id, today)
+        return _daily_claim_response(profile, state, claimed=False, awarded=0)
+
+    state = _daily_state(user.id, today)
+    return _daily_claim_response(profile, state, claimed=True, awarded=reward)
+
+def _daily_claim_response(profile, state: dict, *, claimed: bool, awarded: int) -> dict:
+    today = _today()
+    return {
+        "ok": True,
+        "claimed": claimed,
+        "coins_awarded": awarded,
+        "day_in_cycle": state["day_in_cycle"],
+        "streak": state["streak"],
+        "coins": (profile.coins or 0) if profile else 0,
+        "next_claim_at": _next_claim_at(today),
+    }
+
+def activity_payload(user, weeks: int = 4) -> dict:
+    weeks = max(1, min(int(weeks), 12))
+    today = _today()
+    this_monday = today - timedelta(days=today.weekday())
+    start_monday = this_monday - timedelta(weeks=weeks - 1)
+    start = datetime.combine(start_monday, time.min)
+    end = start + timedelta(days=weeks * 7)
+    counts = repository.activity_counts(user.id, start, end)
+
+    rows = []
+    cursor = start_monday
+    for _ in range(weeks):
+        week = []
+        for _ in range(7):
+            date_key = cursor.isoformat()
+            week.append({"date": date_key, "count": counts.get(date_key, 0)})
+            cursor += timedelta(days=1)
+        rows.append(week)
+    return {"weeks": rows}
+
+def peers_payload(user) -> dict:
+    kelas = (user.kelas or "").strip()
+    if not kelas:
+        return {"kelas": None, "peers": []}
+
+    rows = repository.peers_for_class(kelas, user.id, limit=5)
+    badge_counts = repository.badge_counts_for([peer.id for peer, _ in rows])
+    peers = []
+    for peer, profile in rows:
+        peers.append(
+            {
+                "name": peer.name,
+                "level": (profile.level if profile else 1) or 1,
+                "focus_xp": (profile.focus_xp if profile else 0) or 0,
+                "badges_count": badge_counts.get(peer.id, 0),
+            }
+        )
+    return {"kelas": kelas, "peers": peers}
+
+def daily_quests_payload(user) -> dict:
+    today = _today()
+    quests = repository.list_quests()
+    progress = repository.progress_map(user.id)
+    today_refs = repository.quest_event_refs_on(user.id, today)
+
+    rows = []
+    for quest in quests:
+        entry = progress.get(quest.slug)
+        passed = bool(entry and entry.status == "passed")
+        done_today = quest.slug in today_refs or bool(
+            entry
+            and entry.best_passed_at is not None
+            and entry.best_passed_at.date() == today
+        )
+        rows.append(
+            {
+                "slug": quest.slug,
+                "title": quest.title,
+                "done_today": done_today,
+                "passed": passed,
+            }
+        )
+    return {"quests": rows}

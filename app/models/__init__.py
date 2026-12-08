@@ -11,6 +11,7 @@ from .gamification import (
     UserQuestProgress,
 )
 from .quest import Quest
+from .store import StoreItem, UserHearts, UserInventory
 from .user import User
 
 __all__ = [
@@ -24,8 +25,11 @@ __all__ = [
     "Quest",
     "RetrievalEvent",
     "Section",
+    "StoreItem",
     "User",
     "UserBadge",
+    "UserHearts",
+    "UserInventory",
     "UserGamification",
     "UserQuestProgress",
 ]

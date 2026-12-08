@@ -13,3 +13,9 @@ def get_leaderboard(scope: str) -> dict:
 
 def get_badges(user) -> dict:
     return service.badges_payload(user)
+
+
+def get_hearts(user) -> dict:
+    from ..store import service as store_service
+
+    return store_service.hearts_payload(user)

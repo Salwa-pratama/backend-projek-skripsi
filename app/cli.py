@@ -116,6 +116,19 @@ def seed_badges():
     )
 
 
+@click.command("seed-store")
+@with_appcontext
+def seed_store():
+    """Sinkronkan 10 item katalog toko fase 2C (idempotent)."""
+    from .modules.store.seed import seed_store_items as _seed
+
+    result = _seed()
+    click.echo(
+        f"Selesai: {result['created']} baru, {result['updated']} diperbarui, "
+        f"{result['unchanged']} tetap."
+    )
+
+
 @click.command("openapi")
 @click.option("--output", default="openapi.json", help="Path file output.")
 @with_appcontext
@@ -130,6 +143,7 @@ def export_openapi(output):
 def register_cli(app) -> None:
     app.cli.add_command(seed_quests)
     app.cli.add_command(seed_badges)
+    app.cli.add_command(seed_store)
     app.cli.add_command(seed_corpus)
     app.cli.add_command(sync_corpus)
     app.cli.add_command(create_admin)

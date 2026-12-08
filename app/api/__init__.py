@@ -10,6 +10,7 @@ from ..modules.execution.router import blp as execution_blp
 from ..modules.feedback.router import blp as feedback_blp
 from ..modules.gamification.router import blp as gamification_blp
 from ..modules.materi.router import blp as materi_blp
+from ..modules.store.router import blp as store_blp
 
 health_bp = Blueprint("health", __name__)
 
@@ -46,5 +47,6 @@ def register_blueprints(app) -> None:
         admin_corpus_blp,
         execution_blp,
         gamification_blp,
+        store_blp,
     ):
         api.register_blueprint(blueprint)

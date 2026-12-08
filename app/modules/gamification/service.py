@@ -137,8 +137,16 @@ def _update_streak(profile) -> None:
         return
     if last is not None and last == today - timedelta(days=1):
         profile.daily_streak = (profile.daily_streak or 0) + 1
-    else:
+    elif last is None:
         profile.daily_streak = 1
+    else:
+        # Lewat lebih dari sehari: pakai streak-freeze bila tersedia.
+        from ..store.service import consume_streak_freeze
+
+        if consume_streak_freeze(profile.user_id):
+            profile.daily_streak = (profile.daily_streak or 0) + 1
+        else:
+            profile.daily_streak = 1
     profile.longest_streak = max(profile.longest_streak or 0, profile.daily_streak)
     profile.last_active_date = today
 
@@ -180,11 +188,14 @@ def award_quest_completion(user, quest_slug: str | None) -> dict:
         evaluate_badges(user.id)
         return _no_award(profile)
 
+    from ..store.service import xp_boost_active
+
+    xp_amount = XP_PER_QUEST * (2 if xp_boost_active(user.id) else 1)
     old_level = profile.level or 1
-    repository.add_event(user.id, "quest_xp", quest_slug, XP_PER_QUEST)
+    repository.add_event(user.id, "quest_xp", quest_slug, xp_amount)
     repository.add_event(user.id, "quest_coins", quest_slug, COINS_PER_QUEST)
-    progress.xp_awarded = (progress.xp_awarded or 0) + XP_PER_QUEST
-    profile.focus_xp = (profile.focus_xp or 0) + XP_PER_QUEST
+    progress.xp_awarded = (progress.xp_awarded or 0) + xp_amount
+    profile.focus_xp = (profile.focus_xp or 0) + xp_amount
     profile.coins = (profile.coins or 0) + COINS_PER_QUEST
     profile.level = level_for(profile.focus_xp)
     _update_streak(profile)
@@ -201,7 +212,7 @@ def award_quest_completion(user, quest_slug: str | None) -> dict:
     evaluate_badges(user.id)
 
     return {
-        "xp_awarded": XP_PER_QUEST,
+        "xp_awarded": xp_amount,
         "coins_awarded": COINS_PER_QUEST,
         "total_xp": profile.focus_xp,
         "level": profile.level,

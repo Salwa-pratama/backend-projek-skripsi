@@ -4,7 +4,8 @@ from flask_jwt_extended import jwt_required
 from flask_smorest import Blueprint
 
 from ...common.security import current_user
-from .controller import get_badges, get_leaderboard, get_profile
+from ..store.schema import HeartsSchema
+from .controller import get_badges, get_hearts, get_leaderboard, get_profile
 from .schema import (
     BadgeListSchema,
     LeaderboardQuerySchema,
@@ -46,3 +47,12 @@ def leaderboard_view(query):
 def badges_view():
     """Katalog badge beserta progres dan status buka user yang login."""
     return get_badges(current_user())
+
+
+@blp.route("/hearts")
+@jwt_required()
+@blp.response(200, HeartsSchema)
+@blp.doc(security=[{"jwt": []}])
+def hearts_view():
+    """State nyawa user; regen lazy 1 per 30 menit sampai maksimum."""
+    return get_hearts(current_user())

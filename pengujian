@@ -1,0 +1,9 @@
+pengujian compare_retrieval 
+
+1. Membandingkan satu query 
+
+-> python3 copare_retrieval.py "pertanyaan"
+
+2. melihat 5 section teratas 
+
+-> python3 copare_retrieval.py "pertanyaan" --top-k 5
